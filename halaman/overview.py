@@ -430,9 +430,9 @@ def _dokumentasi(df: pd.DataFrame) -> None:
             )
         with st.expander("Model yang dipakai"):
             st.markdown(
-                "Model memprediksi peluang `H`, `D`, dan `A` dari 10 fitur dasar per tim. "
-                "Hasil pipeline rekan kelompok berupa ensemble Poisson dan LightGBM; bila "
-                "berkasnya tidak ada, dashboard jatuh ke lapisan Poisson sendiri.\n\n"
+                "Regresi Poisson dengan 35 fitur per laga (Elo, performa terbaru, kandang) "
+                "menduga gol dan statistik tiap tim, lalu koreksi Dixon-Coles mengubah gol "
+                "harapan menjadi peluang `H`, `D`, dan `A`.\n\n"
                 "Data uji dipisah menurut waktu, bukan acak, supaya pembanding odds bisa "
                 "dihitung pada baris yang sama persis."
             )

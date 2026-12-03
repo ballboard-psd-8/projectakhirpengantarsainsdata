@@ -1,6 +1,6 @@
 """Model, prediksi, dan distribusi skor.
 
-Prediksi utama berasal dari model ensemble (Poisson + LightGBM) di folder
+Prediksi utama berasal dari model regresi Poisson di folder
 `pipeline/`, yang hasilnya tersimpan di `pipeline/data/prediksi_laga.csv`.
 `prediksi` berbasis fitur di bawah dipakai sebagai cadangan dan untuk
 mengukur perubahan relatif saat susunan pemain disunting.

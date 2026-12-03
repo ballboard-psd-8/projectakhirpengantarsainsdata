@@ -350,8 +350,8 @@ def _modelling(perbandingan: dict, metrik: dict) -> str:
     <span class="lp-chip lp-chip-terang">Modelling</span>
     <h2>Memperkirakan skor, bukan sekadar menang atau kalah.</h2>
     <p>Model utama adalah regresi Poisson yang menduga jumlah gol tiap tim, lalu mengubahnya
-      menjadi matriks peluang skor. Dari situ keluar peluang menang, seri, dan kalah. Dashboard
-      memakai gabungan Poisson dan LightGBM dengan akurasi {_koma(akurasi_akhir)}%.</p>
+      menjadi matriks peluang skor. Dari situ keluar peluang menang, seri, dan kalah. Akurasinya
+      {_koma(akurasi_akhir)}%; LightGBM dan model lain diuji sebagai pembanding.</p>
     <p class="lp-catatan">Sepak bola memang sulit ditebak: rata-rata peluang bandar pun hanya
       tepat {_koma(akurasi_bandar)}% pada laga yang sama.</p>
   </div>

@@ -35,6 +35,7 @@ MUSIM_UJI = ["2025/26", "2026/27"]
 MUSIM_AWAL_DUGA = "2003/04"
 MAKS_GOL = 10
 SIMULASI = 20000
+PARUH = 6  # bobot laga lama turun setengah setiap PARUH laga (dipilih di musim validasi 2024/25)
 
 STAT = {"gol": "gol", "tembakan": "tembakan", "tembakan_tepat": "tepat",
         "sepak_pojok": "pojok", "pelanggaran": "langgar", "kartu_kuning": "kuning"}
@@ -139,7 +140,7 @@ def bangun_fitur(laga: pd.DataFrame) -> tuple[pd.DataFrame, list[str], dict]:
     for c in dasar:
         geser = per_tim[c].shift(1)
         t[f"bentuk_{c}"] = geser.groupby(t.tim).transform(
-            lambda s: s.ewm(halflife=6, ignore_na=True).mean())
+            lambda s: s.ewm(halflife=PARUH, ignore_na=True).mean())
     t["riwayat"] = per_tim["gol_s"].transform(lambda s: s.notna().cumsum().shift(1).fillna(0))
     t["jeda"] = per_tim["tanggal"].diff().dt.days.clip(2, 30).fillna(7)
 
@@ -172,32 +173,8 @@ def buat_model(jenis: str, alpha: float):
     return make_pipeline(StandardScaler(), PoissonRegressor(alpha=alpha, max_iter=800))
 
 
-SETELAN_LGB = {"n_estimators": 400, "learning_rate": 0.03, "num_leaves": 4, "min_child_samples": 100,
-               "subsample": 0.8, "subsample_freq": 1, "colsample_bytree": 0.7, "reg_lambda": 5.0,
-               "verbose": -1}  # dipilih di musim validasi 2024/25 lewat uji_lightgbm.py
-
-
-class Ensemble:
-    """Rata-rata dugaan model GLM (Poisson atau Ridge) dan LightGBM."""
-
-    def __init__(self, jenis: str, alpha: float):
-        import lightgbm as lgb
-        self.glm = buat_model(jenis, alpha)
-        self.lgb = lgb.LGBMRegressor(objective="poisson" if jenis == "poisson" else "regression_l2",
-                                     **SETELAN_LGB)
-
-    def fit(self, X, y):
-        self.glm.fit(X, y)
-        self.lgb.fit(X, y)
-        return self
-
-    def predict(self, X):
-        return (self.glm.predict(X) + self.lgb.predict(X)) / 2
-
-
-def latih_semua(X: np.ndarray, Y: pd.DataFrame, jenis: dict, alpha: float, ensemble: bool = False) -> dict:
-    pembuat = Ensemble if ensemble else buat_model
-    return {k: pembuat(jenis.get(k, "poisson"), alpha).fit(X, Y[k].to_numpy()) for k in Y.columns}
+def latih_semua(X: np.ndarray, Y: pd.DataFrame, jenis: dict, alpha: float) -> dict:
+    return {k: buat_model(jenis.get(k, "poisson"), alpha).fit(X, Y[k].to_numpy()) for k in Y.columns}
 
 
 def tau(x, y, lk, lt, rho):
@@ -347,8 +324,7 @@ def main() -> None:
         latih = fitur[fitur.sudah_main & (fitur.musim < musim)
                       & (fitur.k_riwayat >= 5) & (fitur.t_riwayat >= 5)]
         median = latih[nama].median()
-        model = latih_semua(latih[nama].fillna(median).to_numpy(), latih[TARGET], {}, alpha,
-                            ensemble=True)
+        model = latih_semua(latih[nama].fillna(median).to_numpy(), latih[TARGET], {}, alpha)
         sasaran = fitur.musim == musim
         Xs = fitur.loc[sasaran, nama].fillna(median).to_numpy()
         for k in TARGET:
@@ -400,7 +376,7 @@ def main() -> None:
                 baris = latih[latih[k].notna()]
                 if len(baris) < MINIMAL_TAMBAHAN:
                     continue
-                model = Ensemble(TARGET_TAMBAHAN[k], alpha).fit(
+                model = buat_model(TARGET_TAMBAHAN[k], alpha).fit(
                     baris[nama_x].fillna(median).to_numpy(), baris[k].to_numpy())
                 fitur.loc[sasaran, f"duga_{k}"] = model.predict(Xs).round(2)
 

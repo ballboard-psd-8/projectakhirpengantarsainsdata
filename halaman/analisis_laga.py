@@ -476,7 +476,7 @@ def tampil_simulasi(df: pd.DataFrame, klub_k: str, klub_t: str, jadwal: str | No
     tanggal = df["tanggal"].max() + pd.Timedelta(days=1)
     p = _prediksi(df, klub_k, klub_t, tanggal)
     wk, wt = _warna_pasangan(klub_k, klub_t)
-    sumber = "model ensemble" if p.get("sumber") == "ensemble" else "model Poisson"
+    sumber = "model Poisson"
     meta = f"Perkiraan {sumber}, laga di kandang {escape(klub_k)}"
     if jadwal:
         meta = f"{escape(jadwal)}, Premier League {MUSIM_BERJALAN}. " + meta

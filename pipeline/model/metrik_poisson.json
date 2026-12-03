@@ -9,199 +9,199 @@
   ],
   "uji": {
     "laga": 490,
-    "akurasi_hasil": 0.4837,
-    "log_loss": 1.0246,
-    "mae_gol": 0.9023,
-    "mae_statistik": 2.158,
-    "skor_tepat": 0.1265,
+    "akurasi_hasil": 0.4857,
+    "log_loss": 1.0227,
+    "mae_gol": 0.9025,
+    "mae_statistik": 2.1583,
+    "skor_tepat": 0.1224,
     "akurasi_bandar": 0.4918,
     "log_loss_bandar": 1.0173
   },
   "per_musim": {
     "2003/04": {
       "laga": 335,
-      "akurasi_hasil": 0.4866,
-      "log_loss": 1.017,
-      "mae_gol": 0.9405,
-      "mae_statistik": 2.2882,
-      "skor_tepat": 0.1104
+      "akurasi_hasil": 0.4896,
+      "log_loss": 1.0107,
+      "mae_gol": 0.9426,
+      "mae_statistik": 2.2987,
+      "skor_tepat": 0.0925
     },
     "2004/05": {
       "laga": 335,
       "akurasi_hasil": 0.4985,
-      "log_loss": 1.0036,
-      "mae_gol": 0.891,
-      "mae_statistik": 2.2886,
-      "skor_tepat": 0.1045
+      "log_loss": 0.9999,
+      "mae_gol": 0.8924,
+      "mae_statistik": 2.2973,
+      "skor_tepat": 0.1134
     },
     "2005/06": {
       "laga": 380,
-      "akurasi_hasil": 0.5579,
-      "log_loss": 0.9433,
-      "mae_gol": 0.8701,
-      "mae_statistik": 2.254,
+      "akurasi_hasil": 0.5553,
+      "log_loss": 0.945,
+      "mae_gol": 0.8746,
+      "mae_statistik": 2.2548,
       "skor_tepat": 0.1132
     },
     "2006/07": {
       "laga": 380,
-      "akurasi_hasil": 0.5105,
-      "log_loss": 0.9798,
-      "mae_gol": 0.8431,
-      "mae_statistik": 2.3045,
-      "skor_tepat": 0.1263
+      "akurasi_hasil": 0.5053,
+      "log_loss": 0.9796,
+      "mae_gol": 0.8489,
+      "mae_statistik": 2.3141,
+      "skor_tepat": 0.1105
     },
     "2007/08": {
       "laga": 380,
-      "akurasi_hasil": 0.5711,
-      "log_loss": 0.9326,
-      "mae_gol": 0.8784,
-      "mae_statistik": 2.2838,
+      "akurasi_hasil": 0.5763,
+      "log_loss": 0.93,
+      "mae_gol": 0.8806,
+      "mae_statistik": 2.2959,
       "skor_tepat": 0.1605
     },
     "2008/09": {
       "laga": 380,
-      "akurasi_hasil": 0.55,
-      "log_loss": 0.9566,
-      "mae_gol": 0.8924,
-      "mae_statistik": 2.3253,
-      "skor_tepat": 0.1342
+      "akurasi_hasil": 0.5474,
+      "log_loss": 0.9552,
+      "mae_gol": 0.8957,
+      "mae_statistik": 2.343,
+      "skor_tepat": 0.1316
     },
     "2009/10": {
       "laga": 380,
-      "akurasi_hasil": 0.5526,
-      "log_loss": 0.9454,
-      "mae_gol": 0.9012,
-      "mae_statistik": 2.2601,
-      "skor_tepat": 0.1237
+      "akurasi_hasil": 0.5605,
+      "log_loss": 0.9431,
+      "mae_gol": 0.8991,
+      "mae_statistik": 2.2718,
+      "skor_tepat": 0.1368
     },
     "2010/11": {
       "laga": 380,
-      "akurasi_hasil": 0.5026,
-      "log_loss": 1.0126,
-      "mae_gol": 0.8939,
-      "mae_statistik": 2.3025,
-      "skor_tepat": 0.1263
+      "akurasi_hasil": 0.5,
+      "log_loss": 1.0112,
+      "mae_gol": 0.8922,
+      "mae_statistik": 2.3012,
+      "skor_tepat": 0.1237
     },
     "2011/12": {
       "laga": 380,
-      "akurasi_hasil": 0.5263,
-      "log_loss": 0.9941,
-      "mae_gol": 0.9276,
-      "mae_statistik": 2.371,
-      "skor_tepat": 0.1
+      "akurasi_hasil": 0.5211,
+      "log_loss": 0.9917,
+      "mae_gol": 0.9259,
+      "mae_statistik": 2.3781,
+      "skor_tepat": 0.0947
     },
     "2012/13": {
       "laga": 380,
-      "akurasi_hasil": 0.5237,
-      "log_loss": 0.9751,
-      "mae_gol": 0.9146,
-      "mae_statistik": 2.2906,
-      "skor_tepat": 0.1158
+      "akurasi_hasil": 0.5263,
+      "log_loss": 0.9748,
+      "mae_gol": 0.9153,
+      "mae_statistik": 2.3008,
+      "skor_tepat": 0.1184
     },
     "2013/14": {
       "laga": 380,
-      "akurasi_hasil": 0.5895,
-      "log_loss": 0.9346,
-      "mae_gol": 0.9615,
-      "mae_statistik": 2.3139,
-      "skor_tepat": 0.1158
+      "akurasi_hasil": 0.5868,
+      "log_loss": 0.9366,
+      "mae_gol": 0.9734,
+      "mae_statistik": 2.3424,
+      "skor_tepat": 0.1132
     },
     "2014/15": {
       "laga": 380,
-      "akurasi_hasil": 0.5105,
-      "log_loss": 0.9805,
-      "mae_gol": 0.8722,
-      "mae_statistik": 2.2409,
-      "skor_tepat": 0.1447
+      "akurasi_hasil": 0.5316,
+      "log_loss": 0.9784,
+      "mae_gol": 0.873,
+      "mae_statistik": 2.2493,
+      "skor_tepat": 0.1395
     },
     "2015/16": {
       "laga": 380,
       "akurasi_hasil": 0.4737,
-      "log_loss": 1.0318,
-      "mae_gol": 0.9252,
-      "mae_statistik": 2.2361,
-      "skor_tepat": 0.1237
+      "log_loss": 1.0303,
+      "mae_gol": 0.9244,
+      "mae_statistik": 2.2369,
+      "skor_tepat": 0.1263
     },
     "2016/17": {
       "laga": 380,
-      "akurasi_hasil": 0.6,
-      "log_loss": 0.928,
-      "mae_gol": 0.9222,
-      "mae_statistik": 2.1913,
-      "skor_tepat": 0.1421
+      "akurasi_hasil": 0.5789,
+      "log_loss": 0.9309,
+      "mae_gol": 0.9231,
+      "mae_statistik": 2.1953,
+      "skor_tepat": 0.1447
     },
     "2017/18": {
       "laga": 380,
-      "akurasi_hasil": 0.5474,
-      "log_loss": 0.9553,
-      "mae_gol": 0.9072,
-      "mae_statistik": 2.1294,
-      "skor_tepat": 0.1474
+      "akurasi_hasil": 0.5447,
+      "log_loss": 0.9584,
+      "mae_gol": 0.9109,
+      "mae_statistik": 2.1331,
+      "skor_tepat": 0.1447
     },
     "2018/19": {
       "laga": 380,
-      "akurasi_hasil": 0.6026,
-      "log_loss": 0.9036,
-      "mae_gol": 0.8814,
-      "mae_statistik": 2.159,
-      "skor_tepat": 0.0974
+      "akurasi_hasil": 0.5868,
+      "log_loss": 0.9024,
+      "mae_gol": 0.883,
+      "mae_statistik": 2.1624,
+      "skor_tepat": 0.0895
     },
     "2019/20": {
       "laga": 380,
-      "akurasi_hasil": 0.5395,
-      "log_loss": 0.9732,
-      "mae_gol": 0.8707,
-      "mae_statistik": 2.2238,
-      "skor_tepat": 0.1526,
+      "akurasi_hasil": 0.5342,
+      "log_loss": 0.9736,
+      "mae_gol": 0.8708,
+      "mae_statistik": 2.2277,
+      "skor_tepat": 0.1605,
       "akurasi_bandar": 0.5316,
       "log_loss_bandar": 0.9726
     },
     "2020/21": {
       "laga": 380,
-      "akurasi_hasil": 0.4947,
-      "log_loss": 1.0261,
-      "mae_gol": 0.9457,
-      "mae_statistik": 2.1789,
-      "skor_tepat": 0.1289,
+      "akurasi_hasil": 0.4921,
+      "log_loss": 1.0256,
+      "mae_gol": 0.946,
+      "mae_statistik": 2.1788,
+      "skor_tepat": 0.1316,
       "akurasi_bandar": 0.5158,
       "log_loss_bandar": 1.0042
     },
     "2021/22": {
       "laga": 380,
       "akurasi_hasil": 0.5711,
-      "log_loss": 0.9583,
-      "mae_gol": 0.9268,
-      "mae_statistik": 2.2421,
+      "log_loss": 0.957,
+      "mae_gol": 0.9266,
+      "mae_statistik": 2.2559,
       "skor_tepat": 0.1237,
       "akurasi_bandar": 0.5789,
       "log_loss_bandar": 0.936
     },
     "2022/23": {
       "laga": 380,
-      "akurasi_hasil": 0.5395,
-      "log_loss": 0.9706,
-      "mae_gol": 0.945,
-      "mae_statistik": 2.192,
-      "skor_tepat": 0.0895,
+      "akurasi_hasil": 0.5342,
+      "log_loss": 0.9768,
+      "mae_gol": 0.9463,
+      "mae_statistik": 2.203,
+      "skor_tepat": 0.0947,
       "akurasi_bandar": 0.5605,
       "log_loss_bandar": 0.9658
     },
     "2023/24": {
       "laga": 380,
-      "akurasi_hasil": 0.5789,
-      "log_loss": 0.9286,
-      "mae_gol": 0.9607,
-      "mae_statistik": 2.3285,
-      "skor_tepat": 0.1158,
+      "akurasi_hasil": 0.5895,
+      "log_loss": 0.9268,
+      "mae_gol": 0.9649,
+      "mae_statistik": 2.3424,
+      "skor_tepat": 0.1079,
       "akurasi_bandar": 0.5895,
       "log_loss_bandar": 0.9093
     },
     "2024/25": {
       "laga": 380,
-      "akurasi_hasil": 0.5263,
-      "log_loss": 0.9846,
-      "mae_gol": 0.9211,
-      "mae_statistik": 2.3084,
+      "akurasi_hasil": 0.5316,
+      "log_loss": 0.9828,
+      "mae_gol": 0.9252,
+      "mae_statistik": 2.3092,
       "skor_tepat": 0.1158,
       "akurasi_bandar": 0.5421,
       "log_loss_bandar": 0.9706
@@ -209,20 +209,20 @@
     "2025/26": {
       "laga": 380,
       "akurasi_hasil": 0.4895,
-      "log_loss": 1.0224,
+      "log_loss": 1.0188,
       "mae_gol": 0.8847,
-      "mae_statistik": 2.13,
-      "skor_tepat": 0.1316,
+      "mae_statistik": 2.1306,
+      "skor_tepat": 0.1237,
       "akurasi_bandar": 0.4947,
       "log_loss_bandar": 1.0153
     },
     "2026/27": {
       "laga": 110,
-      "akurasi_hasil": 0.4636,
-      "log_loss": 1.032,
-      "mae_gol": 0.9631,
-      "mae_statistik": 2.2549,
-      "skor_tepat": 0.1091,
+      "akurasi_hasil": 0.4727,
+      "log_loss": 1.0366,
+      "mae_gol": 0.9641,
+      "mae_statistik": 2.2542,
+      "skor_tepat": 0.1182,
       "akurasi_bandar": 0.4818,
       "log_loss_bandar": 1.0242
     }
@@ -239,58 +239,58 @@
   "evaluasi_tambahan": {
     "penguasaan_bola_kandang": {
       "laga": 110,
-      "mae": 7.738,
+      "mae": 7.691,
       "mae_tebakan_rata_rata": 10.81,
-      "perbaikan": 0.2842,
+      "perbaikan": 0.2885,
       "rata_rata_asli": 50.98
     },
     "umpan_kandang": {
       "laga": 110,
-      "mae": 79.301,
-      "mae_tebakan_rata_rata": 112.168,
-      "perbaikan": 0.293,
+      "mae": 77.788,
+      "mae_tebakan_rata_rata": 112.105,
+      "perbaikan": 0.3061,
       "rata_rata_asli": 456.5
     },
     "umpan_tandang": {
       "laga": 110,
-      "mae": 73.855,
-      "mae_tebakan_rata_rata": 99.115,
-      "perbaikan": 0.2549,
+      "mae": 74.843,
+      "mae_tebakan_rata_rata": 99.122,
+      "perbaikan": 0.2449,
       "rata_rata_asli": 436.04
     },
     "akurasi_umpan_kandang": {
       "laga": 110,
-      "mae": 3.867,
-      "mae_tebakan_rata_rata": 5.383,
-      "perbaikan": 0.2816,
+      "mae": 3.879,
+      "mae_tebakan_rata_rata": 5.393,
+      "perbaikan": 0.2808,
       "rata_rata_asli": 81.43
     },
     "akurasi_umpan_tandang": {
       "laga": 110,
-      "mae": 4.308,
-      "mae_tebakan_rata_rata": 5.306,
-      "perbaikan": 0.1881,
+      "mae": 4.299,
+      "mae_tebakan_rata_rata": 5.321,
+      "perbaikan": 0.192,
       "rata_rata_asli": 80.37
     },
     "penyelamatan_kiper_kandang": {
       "laga": 110,
-      "mae": 1.295,
-      "mae_tebakan_rata_rata": 1.273,
-      "perbaikan": -0.0171,
+      "mae": 1.279,
+      "mae_tebakan_rata_rata": 1.276,
+      "perbaikan": -0.0023,
       "rata_rata_asli": 2.6
     },
     "penyelamatan_kiper_tandang": {
       "laga": 110,
-      "mae": 1.561,
-      "mae_tebakan_rata_rata": 1.631,
-      "perbaikan": 0.0429,
+      "mae": 1.595,
+      "mae_tebakan_rata_rata": 1.63,
+      "perbaikan": 0.0214,
       "rata_rata_asli": 3.25
     },
     "penguasaan_bola_tandang": {
       "laga": 110,
-      "mae": 7.738,
+      "mae": 7.691,
       "mae_tebakan_rata_rata": 10.81,
-      "perbaikan": 0.2842,
+      "perbaikan": 0.2885,
       "rata_rata_asli": 49.02
     }
   },
