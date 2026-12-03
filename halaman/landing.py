@@ -199,14 +199,14 @@ def _hero(f: dict, lambang: str) -> str:
 
 def _overview() -> str:
     kartu = [
-        ("Overview", "overview", "Gambaran seluruh liga atau satu klub: KPI, profil performa skala 1–5, "
-         "tren per musim, kandang dibanding tandang, dan klub dengan gelar terbanyak.", "?buka=overview"),
-        ("Match Analysis", "analisis", "Simulasikan dua klub untuk melihat perkiraan skor dan peluang "
-         "menang, atau buka statistik lengkap laga yang sudah dimainkan.", "?buka=analisis"),
-        ("History", "history", "Rekor pertemuan dua klub, bentuk sepuluh laga terakhir, dan klasemen "
-         "musim berjalan dengan zona empat besar dan degradasi.", "?buka=history"),
-        ("Team Styles", "gaya", "Peta gaya bermain tiap klub hasil clustering K-Means, lima kategori "
-         "gaya, dan peringkat lima besar dari serangan sampai disiplin.", "?buka=gaya"),
+        ("Overview", "overview", "Menampilkan gambaran performa klub melalui indikator utama, tren per musim, "
+         "perbandingan kandang dan tandang, serta pencapaian gelar.", "?buka=overview"),
+        ("Match Analysis", "analisis", "Membandingkan dua klub melalui prediksi skor dan peluang kemenangan, "
+         "dilengkapi statistik pertandingan untuk analisis lebih lanjut.", "?buka=analisis"),
+        ("History", "history", "Menyajikan riwayat pertemuan antar klub, performa sepuluh pertandingan terakhir, "
+         "serta posisi klub dalam klasemen musim berjalan.", "?buka=history"),
+        ("Team Styles", "gaya", "Mengelompokkan karakteristik permainan klub menggunakan K-Means ke dalam "
+         "lima tipe permainan dan membandingkan kekuatan masing-masing klub berdasarkan berbagai aspek.", "?buka=gaya"),
     ]
     isi = "".join(
         f'<a class="lp-tab lp-muncul" href="{href}" target="_self">'
