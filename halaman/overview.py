@@ -1,5 +1,6 @@
 """Halaman Overview: papan ringkas satu layar untuk liga, menyempit ke satu klub bila difilter."""
 from html import escape
+from pathlib import Path
 
 import altair as alt
 import pandas as pd
@@ -25,23 +26,23 @@ from inti.sesi import JALUR_DATA
 
 SEMUA = "Semua klub"
 # isi kotak kosong di tiap panel; penjelasan lengkapnya ada di pemberitahuan di atas KPI
-PESAN_KOSONG = "Tidak ada laga di rentang ini."
+PESAN_KOSONG = "No games in this range."
 
 
 def _angka(n: int) -> str:
-    return f"{n:,}".replace(",", ".")
+    return f"{n:,}"
 
 
 def _koma(v: float, desimal: int = 1) -> str:
-    """Angka desimal bergaya Indonesia: koma sebagai pemisah pecahan."""
-    return f"{v:.{desimal}f}".replace(".", ",")
+    """Angka desimal dengan titik (tampilan berbahasa Inggris)."""
+    return f"{v:.{desimal}f}"
 
 # nama kolom di tren_musim -> label pilihan, satuan untuk liga, satuan untuk satu klub
 METRIK = [
-    ("tembakan", "Tembakan", "tembakan di liga per laga", "tembakan per laga"),
-    ("poin", "Poin per Laga", "poin di liga per laga", "poin per laga"),
-    ("pelanggaran", "Pelanggaran", "pelanggaran di liga per laga", "pelanggaran per laga"),
-    ("pojok", "Sepak Pojok", "sepak pojok di liga per laga", "sepak pojok per laga"),
+    ("tembakan", "Shots", "league shots per game", "shots per game"),
+    ("poin", "Points per game", "league points per game", "points per game"),
+    ("pelanggaran", "Fouls", "league fouls per game", "fouls per game"),
+    ("pojok", "Corners", "league corners per game", "corners per game"),
 ]
 # metrik yang membaik saat angkanya turun; warnanya dibalik seperti kartu kuning di KPI
 LEBIH_BAIK_TURUN = {"pelanggaran"}
@@ -49,7 +50,7 @@ MERAH_TURUN = "#B91C1C"  # sama dengan delta turun di kartu KPI
 FORMAT_METRIK = {"tembakan": ".1f", "poin": ".2f",
                  "pelanggaran": ".1f", "pojok": ".1f"}
 # angka di grafik Altair memakai koma desimal, sama seperti KPI
-LOKAL_ID = {"number": {"decimal": ",", "thousands": ".", "grouping": [3], "currency": ["Rp", ""]}}
+LOKAL_ID = {"number": {"decimal": ".", "thousands": ",", "grouping": [3], "currency": ["", ""]}}
 
 
 def _musim_awal(df: pd.DataFrame, kolom: str) -> str:
@@ -66,27 +67,26 @@ def tabel_kelengkapan(df: pd.DataFrame) -> pd.DataFrame:
     cakupan = {k: round(100.0 * float(df[v].notna().to_numpy().mean()), 1)
                for k, v in KELOMPOK_KOLOM.items()}
     laga = _angka(len(df))
-    dasar = (f"terisi {_koma(cakupan['statistik_dasar'])}% pada seluruh {laga} pertandingan"
-             + (" tanpa data bolong." if cakupan["statistik_dasar"] == 100.0 else "."))
+    dasar = (f"{_koma(cakupan['statistik_dasar'])}% filled across all {laga} games"
+             + (", no gaps." if cakupan["statistik_dasar"] == 100.0 else "."))
     alasan_dict = {
         "identitas": (
-            "Hanya penanda identitas laga, jadwal, wasit, dan pemisah temporal; "
-            "bukan fitur masukan model."
+            "Match identity, date, referee, and season markers only; "
+            "not model inputs."
         ),
         "hasil": (
-            "Target label klasifikasi (menang/seri/kalah) dan skor aktual; "
-            "bukan variabel prediktor."
+            "The result (win/draw/loss) and score the model predicts; "
+            "not inputs."
         ),
-        "statistik_dasar": f"Fitur utama agregasi 10 laga terakhir, {dasar}",
+        "statistik_dasar": f"Main inputs, averaged over recent games, {dasar}",
         "odds": (
-            f"Hanya tersedia untuk laga lampau (sejak {_musim_awal(df, 'odds_kandang')}); "
-            "dilarang sebagai fitur agar model dapat memprediksi laga mendatang."
+            f"Only for past games (since {_musim_awal(df, 'odds_kandang')}); "
+            "not used so the model can predict upcoming games."
         ),
         "statistik_lanjutan": (
-            f"Cakupan tipis ({_koma(cakupan['statistik_lanjutan'])}% sel terisi; statistik "
-            f"lanjutan baru ada sejak {_musim_awal(df, 'tembakan_melenceng_kandang')}, xG sejak "
-            f"{_musim_awal(df, 'xg_bbc_kandang')}); dilarang sebagai fitur agar model tidak "
-            "belajar dari data bolong."
+            f"Patchy ({_koma(cakupan['statistik_lanjutan'])}% filled; advanced stats start in "
+            f"{_musim_awal(df, 'tembakan_melenceng_kandang')}, xG in "
+            f"{_musim_awal(df, 'xg_bbc_kandang')}); not used as model inputs."
         ),
     }
 
@@ -122,7 +122,7 @@ def _delta_badge(seri: list[float], lebih_baik_naik: bool = True) -> tuple[str, 
 
 def _kpi(ringkas: dict, tren: dict[str, list[float]]) -> str:
     if ringkas["laga"] == 0:
-        label = ["Gol per Laga", "Efisiensi Tembakan", "Akurasi Tembakan", "Kartu Kuning per Laga"]
+        label = ["Goals per game", "Shot conversion", "Shot accuracy", "Yellow cards per game"]
         return '<div class="kpi">' + "".join(
             f'<div class="kpi-sel"><div class="label">{escape(teks)}</div>'
             f'<div class="nilai">-</div></div>' for teks in label
@@ -136,10 +136,10 @@ def _kpi(ringkas: dict, tren: dict[str, list[float]]) -> str:
 
     # (label, nilai_html, kunci_tren, lebih_baik_naik)
     sel = [
-        ("Gol per Laga",          angka_hitung(gol_pl, 2),                       "gol_per_laga",   True),
-        ("Efisiensi Tembakan",    angka_hitung(efisiensi, 1) + "<small>%</small>", "efisiensi",      True),
-        ("Akurasi Tembakan",      angka_hitung(akurasi, 1) + "<small>%</small>",   "akurasi",        True),
-        ("Kartu Kuning per Laga", angka_hitung(krt_pl, 2),                       "kartu_per_laga", False),
+        ("Goals per game",        angka_hitung(gol_pl, 2),                       "gol_per_laga",   True),
+        ("Shot conversion",       angka_hitung(efisiensi, 1) + "<small>%</small>", "efisiensi",      True),
+        ("Shot accuracy",         angka_hitung(akurasi, 1) + "<small>%</small>",   "akurasi",        True),
+        ("Yellow cards per game", angka_hitung(krt_pl, 2),                       "kartu_per_laga", False),
     ]
     bagian = []
     for label, nilai_html, kunci, lebih_baik_naik in sel:
@@ -189,20 +189,20 @@ def _kartu(judul: str, ket: str, isi: str) -> str:
 def _panel_radar(df: pd.DataFrame, klub: str | None, musim: str | None, aksen: str) -> str:
     seri = radar(df, musim, klub)
     if not seri:
-        return _kartu("Profil Performa", "", _kosong(PESAN_KOSONG))
+        return _kartu("Performance profile", "", _kosong(PESAN_KOSONG))
     grafik = panel.radar(seri, SUMBU_RADAR, aksen)
     if klub is None:
         ket_html = '<div class="ket">Premier League</div>'
         kaki = (f'<div class="radar-kaki">'
                 f'<span><i style="background:{aksen}"></i>Premier League</span></div>')
     else:
-        ket_html = f'<div class="ket">{escape(klub)} dibanding Premier League</div>'
+        ket_html = f'<div class="ket">{escape(klub)} vs Premier League</div>'
         kaki = (f'<div class="radar-kaki">'
                 f'<span><i style="background:{aksen}"></i>{escape(klub)}</span>'
                 f'<span><i style="background:{panel.KABUT}"></i>Premier League</span></div>')
     isi = (f'<div class="radar-isi">{_lencana_besar(klub, aksen)}'
            f'<div class="radar-grafik">{grafik}</div></div>')
-    return (f'<div class="kartu"><div class="judul">Profil Performa</div>'
+    return (f'<div class="kartu"><div class="judul">Performance profile</div>'
             f'{ket_html}'
             f'<div class="isi">{isi}</div>{kaki}</div>')
 
@@ -215,7 +215,7 @@ def _panel_tren(df: pd.DataFrame, klub: str | None) -> None:
 def _isi_panel_tren(df: pd.DataFrame, klub: str | None) -> None:
     """Grafik tren interaktif; rentang musim mengikuti filter global dashboard."""
     tren = tren_musim(laga_klub(df, klub), klub)
-    judul_tren = "Tren Liga" if klub is None else f"Tren {escape(klub)}"
+    judul_tren = "League trend" if klub is None else f"{escape(klub)} trend"
     if tren.empty:
         st.markdown(f'<div class="judul-tren">{judul_tren}</div>{_kosong(PESAN_KOSONG)}',
                     unsafe_allow_html=True)
@@ -230,7 +230,7 @@ def _isi_panel_tren(df: pd.DataFrame, klub: str | None) -> None:
         st.session_state["tren_metrik"] = label_metrik[0]
     with kolom_metrik:
         label_terpilih = st.selectbox(
-            "Metrik", label_metrik, key="tren_metrik",
+            "Metric", label_metrik, key="tren_metrik",
             label_visibility="collapsed",
         )
     metrik = next(item for item in METRIK if item[1] == label_terpilih)
@@ -248,12 +248,12 @@ def _isi_panel_tren(df: pd.DataFrame, klub: str | None) -> None:
         # satuan pindah ke subjudul, jadi sumbu Y tidak perlu judul miring
         st.markdown(
             f'<div class="judul-tren"><span class="judul-baris">{judul_tren}{lencana}</span>'
-            f'<span class="sub-tren" title="{n_musim} musim, {escape(satuan)}">'
-            f'{n_musim} musim, {escape(satuan)}</span></div>',
+            f'<span class="sub-tren" title="{n_musim} seasons, {escape(satuan)}">'
+            f'{n_musim} seasons, {escape(satuan)}</span></div>',
             unsafe_allow_html=True,
         )
     if pilihan.empty:
-        st.info("Tidak ada musim pada rentang yang dipilih.")
+        st.info("No seasons in the selected range.")
         return
 
     st.vega_lite_chart(_spek_tren(pilihan, kolom, satuan, format_angka, warna),
@@ -308,9 +308,9 @@ def grafik_tren(data: pd.DataFrame, kolom: str, satuan: str, format_angka: str,
                             strokeCap="round", strokeJoin="round")
     # titik tak terlihat selebar kolom: penangkap kursor dan pembawa tooltip
     penangkap = dasar.mark_point(size=400, opacity=0).encode(
-        tooltip=[alt.Tooltip("musim:N", title="Musim"),
+        tooltip=[alt.Tooltip("musim:N", title="Season"),
                  alt.Tooltip(f"{kolom}:Q", title=satuan, format=format_angka),
-                 alt.Tooltip("laga:Q", title="Laga")],
+                 alt.Tooltip("laga:Q", title="Games")],
     ).add_params(bidik)
     garis_bidik = alt.Chart(data).mark_rule(color=panel.KABUT, strokeWidth=1, strokeDash=[4, 4]).encode(
         x=x).transform_filter(bidik)
@@ -339,23 +339,23 @@ def grafik_tren(data: pd.DataFrame, kolom: str, satuan: str, format_angka: str,
 
 def _panel_kandang(df: pd.DataFrame, klub: str | None, aksen: str) -> str:
     """Kandang dibanding tandang: liga dari sisi tuan rumah dan tamu, klub dari sisinya sendiri."""
-    judul = "Kandang vs Tandang"
+    judul = "Home vs away"
     baris = kandang_tandang(df, klub)
     if not baris:
         return _kartu(judul, "", _kosong(PESAN_KOSONG))
-    poin = next(b for b in baris if b["label"] == "Poin per laga")
+    poin = next(b for b in baris if b["label"] == "Points per game")
     pk, pt = _koma(poin["kandang"], 2), _koma(poin["tandang"], 2)
     if klub is None:
-        ket = f"Kandang {pk} poin/laga, tandang {pt}"
+        ket = f"Home {pk} pts per game, away {pt}"
     else:
-        ket = f"Kandang {pk} poin/laga, tandang {pt}"
+        ket = f"Home {pk} pts per game, away {pt}"
     return _kartu(judul, ket, panel.kandang_tandang(baris, aksen))
 
 
 def _panel_hasil(df: pd.DataFrame, klub: str | None, musim: str | None, aksen: str) -> str:
     laga = laga_klub(df if musim is None else df[df["musim"] == musim], klub)
     if laga.empty:
-        return _kartu("Proporsi Hasil", "", _kosong(PESAN_KOSONG))
+        return _kartu("Results split", "", _kosong(PESAN_KOSONG))
     irisan = proporsi_hasil(df, musim, klub)
     warna = [aksen, "#5A8FA3", panel.PUDAR]
     legenda = "".join(
@@ -366,17 +366,17 @@ def _panel_hasil(df: pd.DataFrame, klub: str | None, musim: str | None, aksen: s
     isi = (f'<div class="donat-isi"><div class="donat-grafik">{panel.donat(irisan, aksen)}</div>'
            f'<div class="legenda">{legenda}</div></div>')
     jumlah_musim = laga["musim"].nunique()  # musim yang benar-benar dimainkan klub
-    rentang = f"{jumlah_musim} musim, {_angka(len(laga))} laga" if musim is None else f"musim {musim}"
-    ket = f"Liga, {rentang}" if klub is None else f"Hasil {klub}, {rentang}"
-    return _kartu("Proporsi Hasil", ket, isi)
+    rentang = f"{jumlah_musim} seasons, {_angka(len(laga))} games" if musim is None else f"season {musim}"
+    ket = f"League, {rentang}" if klub is None else f"{klub}, {rentang}"
+    return _kartu("Results split", ket, isi)
 
 
 def _panel_juara(df: pd.DataFrame, klub: str | None, aksen: str) -> str:
     """Lima gelar terbanyak. Klub terfilter di luar lima besar ditambahkan di bawah garis."""
     data = juara(df)
     if data.empty:
-        return _kartu("Gelar Terbanyak", "0 musim penuh",
-                      _kosong("Belum ada musim yang selesai di rentang ini."))
+        return _kartu("Most titles", "0 full seasons",
+                      _kosong("No finished seasons in this range."))
     lima = [{"klub": r["klub"], "nilai": int(r["gelar"])} for r in data.head(5).to_dict("records")]
     tambahan = None
     if klub is not None and klub not in [b["klub"] for b in lima]:
@@ -384,20 +384,20 @@ def _panel_juara(df: pd.DataFrame, klub: str | None, aksen: str) -> str:
         tambahan = {"klub": klub,
                     "nilai": int(punya.iloc[0]["gelar"]) if not punya.empty else 0}
     html = panel.batang_mendatar(lima, aksen, sorot=klub, tambahan=tambahan)
-    ket = f"{int(data['gelar'].sum())} musim penuh"
-    return _kartu("Gelar Terbanyak", ket, html)
+    ket = f"{int(data['gelar'].sum())} full seasons"
+    return _kartu("Most titles", ket, html)
 
 
 def _panel_gol(df: pd.DataFrame, klub: str | None, musim: str | None, aksen: str) -> str:
-    judul = "Presentase Gol" if klub is None else f"Gol per laga {klub}"
+    judul = "Goals per game" if klub is None else f"{klub} goals per game"
     if laga_klub(df if musim is None else df[df["musim"] == musim], klub).empty:
         return _kartu(judul, "", _kosong(PESAN_KOSONG))
     data = distribusi_gol(df, klub, musim)
     items = data.to_dict("records")
     tertinggi = max(items, key=lambda b: b["persen"])
     isi = panel.batang_tegak(items, aksen)
-    persen = f'{tertinggi["persen"]:.1f}'.replace(".", ",")
-    ket = f'Skor paling sering: total {tertinggi["gol"]} gol ({persen}%)'
+    persen = f'{tertinggi["persen"]:.1f}'
+    ket = f'Most common: {tertinggi["gol"]} goals in total ({persen}%)'
     return _kartu(judul, ket, isi)
 
 
@@ -406,35 +406,33 @@ def _panel_gol(df: pd.DataFrame, klub: str | None, musim: str | None, aksen: str
 def _dokumentasi(df: pd.DataFrame) -> None:
     """Materi rubrik 2 dan 4 dipindah ke sidebar supaya kisi tetap muat satu layar."""
     with st.sidebar:
-        with st.expander("Gambaran data"):
+        with st.expander("About the data"):
             tabel = tabel_kelengkapan(df)
             for row in tabel.itertuples():
-                tanda = "dipakai model" if row.dipakai_model else "tidak dipakai"
+                tanda = "used by the model" if row.dipakai_model else "not used"
                 st.markdown(
                     f"**{row.kelompok}** — {row.cakupan}% · {tanda}  \n"
                     f'<span style="font-size:13px;color:var(--teks-2)">{row.alasan}</span>',
                     unsafe_allow_html=True,
                 )
-        with st.expander("Bagaimana data dibersihkan"):
+        with st.expander("How the data was cleaned"):
             st.markdown(
-                "1. **Jendela 10 laga melintasi batas musim.** Fitur tim dihitung dari 10 laga "
-                "terakhir sebelum tanggal pertandingan; untuk klub promosi, jendela itu menjangkau "
-                "musim-musim sebelumnya.\n\n"
-                "2. **Musim tak utuh.** 2003/04 dan 2004/05 masing-masing hanya 335 laga, jadi "
-                "seluruh tren memakai ukuran per laga, bukan total musiman.\n\n"
-                "3. **Kolom pekan dibuang.** Hanya terisi 102 baris; seluruh waktu disebut dengan tanggal.\n\n"
-                "4. **Odds dan statistik lanjutan tidak jadi fitur.** Odds tidak ada untuk laga "
-                "mendatang, dan statistik lanjutan terlalu tipis untuk melatih 27 musim.\n\n"
-                "5. **Tembakan tepat diklem.** Tiga baris mencatat tembakan tepat melebihi total "
-                "tembakan, jadi dibatasi agar rasio akurasi tidak melampaui 1,0."
+                "1. **Form crosses seasons.** Team form uses games before each match date; "
+                "for promoted clubs it reaches back into earlier seasons.\n\n"
+                "2. **Short seasons.** 2003/04 and 2004/05 have 335 games each, so every trend "
+                "is shown per game, not as a season total.\n\n"
+                "3. **Matchweek column dropped.** Only 102 rows had it; dates are used instead.\n\n"
+                "4. **Odds and advanced stats are not inputs.** Odds don't exist for upcoming "
+                "games, and advanced stats are too patchy across 27 seasons.\n\n"
+                "5. **Shots on target capped.** Three rows had more shots on target than shots, "
+                "so they were capped at the shot total."
             )
-        with st.expander("Model yang dipakai"):
+        with st.expander("The model"):
             st.markdown(
-                "Regresi Poisson dengan 35 fitur per laga (Elo, performa terbaru, kandang) "
-                "menduga gol dan statistik tiap tim, lalu koreksi Dixon-Coles mengubah gol "
-                "harapan menjadi peluang `H`, `D`, dan `A`.\n\n"
-                "Data uji dipisah menurut waktu, bukan acak, supaya pembanding odds bisa "
-                "dihitung pada baris yang sama persis."
+                "A Poisson regression with 35 inputs per game (Elo, recent form, home "
+                "advantage) predicts each team's goals and stats. A Dixon-Coles correction "
+                "turns expected goals into home win, draw, and away win odds.\n\n"
+                "Test games are split by date, not at random."
             )
 
 
@@ -472,11 +470,11 @@ def _simpan_rentang(kunci: str, musim_daftar: list[str]) -> None:
 def _musim_klub(df: pd.DataFrame, klub: str) -> str:
     musim = sorted(laga_klub(df, klub)["musim"].astype(str).unique())
     if not musim:
-        return f"{klub} tidak ada di data ini."
+        return f"{klub} isn't in this data."
     if len(musim) <= 3:
-        daftar = musim[0] if len(musim) == 1 else ", ".join(musim[:-1]) + f" dan {musim[-1]}"
-        return f"{klub} main di Premier League pada {daftar}."
-    return f"{klub} main di {len(musim)} musim Premier League, antara {musim[0]} dan {musim[-1]}."
+        daftar = musim[0] if len(musim) == 1 else ", ".join(musim[:-1]) + f" and {musim[-1]}"
+        return f"{klub} played in the Premier League in {daftar}."
+    return f"{klub} played {len(musim)} Premier League seasons, between {musim[0]} and {musim[-1]}."
 
 
 def _pemberitahuan_absen(df: pd.DataFrame, df_rentang: pd.DataFrame, klub: str | None) -> str:
@@ -484,9 +482,9 @@ def _pemberitahuan_absen(df: pd.DataFrame, df_rentang: pd.DataFrame, klub: str |
     if klub is None or not laga_klub(df_rentang, klub).empty or df_rentang.empty:
         return ""
     musim = df_rentang["musim"].astype(str)
-    return (f'<div class="pemberitahuan"><b>{escape(klub)} tidak main di rentang '
-            f'{escape(musim.min())} sampai {escape(musim.max())}.</b> '
-            f'{escape(_musim_klub(df, klub))} Geser rentang musim untuk melihat datanya.</div>')
+    return (f'<div class="pemberitahuan"><b>{escape(klub)} did not play between '
+            f'{escape(musim.min())} and {escape(musim.max())}.</b> '
+            f'{escape(_musim_klub(df, klub))} Move the season range to see their data.</div>')
 
 
 def _kepala(df: pd.DataFrame) -> tuple[str | None, pd.DataFrame]:
@@ -497,7 +495,7 @@ def _kepala(df: pd.DataFrame) -> tuple[str | None, pd.DataFrame]:
     judul_kol, klub_kol, musim_kol = st.columns([3.7, 1.35, 2.2], vertical_alignment="top")
     with klub_kol:
         st.selectbox(
-            "Klub", [SEMUA] + klub_daftar,
+            "Club", [SEMUA] + klub_daftar,
             format_func=lambda nama: "Premier League" if nama == SEMUA else nama,
             key="fokus",
         )
@@ -510,7 +508,7 @@ def _kepala(df: pd.DataFrame) -> tuple[str | None, pd.DataFrame]:
         rentang = rentang_minimal(st.session_state.get("rentang_overview"), None, musim_daftar)
         kunci = f"rentang_musim_global_{st.session_state.get('versi_rentang', 0)}"
         awal, akhir = st.select_slider(
-            "Rentang musim",
+            "Season range",
             options=musim_daftar,
             value=rentang,
             key=kunci,
@@ -521,9 +519,12 @@ def _kepala(df: pd.DataFrame) -> tuple[str | None, pd.DataFrame]:
     klub = None if pilihan == SEMUA else pilihan
     with judul_kol:
         lingkup = "Premier League" if klub is None else klub
+        jalur_logo = (JALUR_DATA.parent / "premier league logo.png") if klub is None else logo_klub(klub)
+        logo_judul = (f'<img class="logo-judul" src="{_uri_logo(str(jalur_logo), 96)}" width="64" height="64" alt="">'
+                      if jalur_logo is not None and Path(jalur_logo).is_file() else "")
         st.markdown(
-            f'<div class="dasbor-kepala"><h2>{escape(lingkup)}</h2>'
-            f'<span class="ruang">Musim {escape(awal)} sampai {escape(akhir)}</span></div>',
+            f'<div class="kepala-berlogo">{logo_judul}<div class="dasbor-kepala"><h2>{escape(lingkup)}</h2>'
+            f'<span class="ruang">Seasons {escape(awal)} to {escape(akhir)}</span></div></div>',
             unsafe_allow_html=True,
         )
 
@@ -537,31 +538,35 @@ def tampil() -> None:
     klub, df_aktif = _kepala(df)
     aksen = panel.TEAL if klub is None else warna_aksen(warna_klub(klub))
 
-    ringkas = ringkas_kpi(df_aktif, None, klub)
-    tren_kpi = kpi_tren_per_musim(df_aktif, klub)
+    from halaman import overview_musim as om
+    from halaman.klasemen_liga import panel_klasemen, pilih_musim
     with st.container(key="dasbor-overview"):
-        st.markdown(_pemberitahuan_absen(df, df_aktif, klub) + _kpi(ringkas, tren_kpi), unsafe_allow_html=True)
-        from halaman.overview_musim import perburuan
-        st.markdown(perburuan(), unsafe_allow_html=True)
-        with st.container(key="baris-radar-tren"):
-            radar_col, tren_col = st.columns(2, gap="small", vertical_alignment="top")
-            with radar_col:
-                st.markdown(_panel_radar(df_aktif, klub, None, aksen), unsafe_allow_html=True)
-            with tren_col:
-                _panel_tren(df_aktif, klub)
-        with st.container(key="baris-kandang-hasil"):
-            kandang_col, hasil_col = st.columns(2, gap="small", vertical_alignment="top")
-            with kandang_col:
-                st.markdown(_panel_kandang(df_aktif, klub, aksen), unsafe_allow_html=True)
-            with hasil_col:
-                st.markdown(_panel_hasil(df_aktif, klub, None, aksen), unsafe_allow_html=True)
-        with st.container(key="baris-juara-gol"):
-            juara_col, gol_col = st.columns(2, gap="small", vertical_alignment="top")
-            with juara_col:
-                st.markdown(_panel_juara(df_aktif, klub, aksen), unsafe_allow_html=True)
-            with gol_col:
-                st.markdown(_panel_gol(df_aktif, klub, None, aksen), unsafe_allow_html=True)
-        from halaman.klasemen_liga import panel_klasemen, pilih_musim
+        if klub is None:
+            st.markdown(om.akhir_pekan(), unsafe_allow_html=True)
+            st.markdown(om.perburuan(), unsafe_allow_html=True)
+            with st.container(key="baris-pekan-form"):
+                kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
+                with kiri:
+                    st.markdown(om.pekan_lalu(), unsafe_allow_html=True)
+                with kanan:
+                    st.markdown(om.form_dan_xg(df), unsafe_allow_html=True)
+        else:
+            st.markdown(_pemberitahuan_absen(df, df_aktif, klub) + om.kepala_klub(df, klub)
+                        + om.kpi_klub(df, klub), unsafe_allow_html=True)
+            with st.container(key="baris-proyeksi-xg"):
+                kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
+                with kiri:
+                    st.markdown(om.proyeksi_klub(klub), unsafe_allow_html=True)
+                with kanan:
+                    with st.container(key="panel-gol-xg"):
+                        om.gol_vs_xg(df, klub)
+            with st.container(key="baris-jadwal-tren"):
+                kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
+                with kiri:
+                    st.markdown(om.laga_berikut(klub), unsafe_allow_html=True)
+                with kanan:
+                    with st.container(key="panel-posisi"):
+                        om.posisi_per_pekan(df, klub)
         with st.container(key="klasemen-overview"):
             musim_kl = pilih_musim(df, "ov_musim_klasemen")
             st.markdown(panel_klasemen(df, musim_kl, sorot=klub), unsafe_allow_html=True)

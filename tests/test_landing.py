@@ -61,6 +61,6 @@ def test_kaki_landing_memuat_kelompok_dan_tidak_tersembunyi():
     h = _kaki()
     # <footer> disembunyikan tema (kaki bawaan Streamlit), jadi kaki landing harus div
     assert "<footer" not in h and 'class="lp-kaki"' in h
-    assert "&copy; " in h and "Kelompok 8" in h
+    assert "&copy; " in h and "Group 8" in h
     for nama, nim in ANGGOTA:
         assert nim in h

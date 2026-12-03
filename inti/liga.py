@@ -186,25 +186,25 @@ def proporsi_hasil(df: pd.DataFrame, musim: str | None, klub: str | None = None)
     if klub is None:
         n = len(sub) or 1
         return [
-            {"label": "Kandang menang", "nilai": round(100 * float((sub["hasil"] == "H").sum()) / n, 1)},
-            {"label": "Seri", "nilai": round(100 * float((sub["hasil"] == "D").sum()) / n, 1)},
-            {"label": "Tandang menang", "nilai": round(100 * float((sub["hasil"] == "A").sum()) / n, 1)},
+            {"label": "Home win", "nilai": round(100 * float((sub["hasil"] == "H").sum()) / n, 1)},
+            {"label": "Draw", "nilai": round(100 * float((sub["hasil"] == "D").sum()) / n, 1)},
+            {"label": "Away win", "nilai": round(100 * float((sub["hasil"] == "A").sum()) / n, 1)},
         ]
     papan = klasemen(laga_klub(sub, klub))
     baris = papan[papan["klub"] == klub]
     if baris.empty:
-        return [{"label": "Menang", "nilai": 0.0}, {"label": "Seri", "nilai": 0.0},
-                {"label": "Kalah", "nilai": 0.0}]
+        return [{"label": "Win", "nilai": 0.0}, {"label": "Draw", "nilai": 0.0},
+                {"label": "Loss", "nilai": 0.0}]
     r = baris.iloc[0]
     n = max(int(r["main"]), 1)
     return [
-        {"label": "Menang", "nilai": round(100 * int(r["menang"]) / n, 1)},
-        {"label": "Seri", "nilai": round(100 * int(r["seri"]) / n, 1)},
-        {"label": "Kalah", "nilai": round(100 * int(r["kalah"]) / n, 1)},
+        {"label": "Win", "nilai": round(100 * int(r["menang"]) / n, 1)},
+        {"label": "Draw", "nilai": round(100 * int(r["seri"]) / n, 1)},
+        {"label": "Loss", "nilai": round(100 * int(r["kalah"]) / n, 1)},
     ]
 
 
-SUMBU_RADAR = ["Serangan", "Ketajaman", "Pertahanan", "Disiplin", "Bola mati"]
+SUMBU_RADAR = ["Attack", "Finishing", "Defence", "Discipline", "Set pieces"]
 
 
 def _profil(df: pd.DataFrame, klub: str) -> dict:
@@ -217,12 +217,12 @@ def _profil(df: pd.DataFrame, klub: str) -> dict:
     kartu = int(k["kartu_kuning_kandang"].sum() + t["kartu_kuning_tandang"].sum())
     pojok = int(k["sepak_pojok_kandang"].sum() + t["sepak_pojok_tandang"].sum())
     return {
-        "Serangan": tembakan / n,
-        "Ketajaman": (100 * dicetak / tembakan) if tembakan else 0.0,
+        "Attack": tembakan / n,
+        "Finishing": (100 * dicetak / tembakan) if tembakan else 0.0,
         # pertahanan dan disiplin dibalik: makin sedikit kebobolan dan kartu, makin tinggi
-        "Pertahanan": -kebobolan / n,
-        "Disiplin": -kartu / n,
-        "Bola mati": pojok / n,
+        "Defence": -kebobolan / n,
+        "Discipline": -kartu / n,
+        "Set pieces": pojok / n,
     }
 
 
@@ -296,10 +296,10 @@ def kpi_tren_per_musim(df: pd.DataFrame, klub: str | None = None) -> dict[str, l
 # label, kolom dasar, jumlah desimal; poin dihitung dari kolom hasil
 # sama dengan pilihan metrik di grafik Tren Overview
 UKURAN_KANDANG_TANDANG = [
-    ("Tembakan per laga", "tembakan", 1),
-    ("Poin per laga", "poin", 2),
-    ("Pelanggaran per laga", "pelanggaran", 1),
-    ("Sepak pojok per laga", "sepak_pojok", 1),
+    ("Shots per game", "tembakan", 1),
+    ("Points per game", "poin", 2),
+    ("Fouls per game", "pelanggaran", 1),
+    ("Corners per game", "sepak_pojok", 1),
 ]
 # ukuran yang membaik saat angkanya turun
 LEBIH_BAIK_TURUN_KT = {"pelanggaran"}

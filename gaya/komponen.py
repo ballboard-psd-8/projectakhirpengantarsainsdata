@@ -64,13 +64,14 @@ def warna_aksen(hex: str) -> str:
     if _kontras(hex) >= BATAS_KONTRAS:
         return hex
     rgb = [int(hex[i:i + 2], 16) for i in (1, 3, 5)]
-    faktor = 1.0
-    while faktor > 0:
-        faktor -= 0.01
-        kandidat = "#" + "".join(f"{round(c * faktor):02X}" for c in rgb)
+    gelap = _luminans(LATAR) < 0.2  # latar gelap: warna dicerahkan ke arah putih
+    for langkah in range(1, 101):
+        t = langkah / 100
+        kandidat = "#" + "".join(
+            f"{round(c + (255 - c) * t) if gelap else round(c * (1 - t)):02X}" for c in rgb)
         if _kontras(kandidat) >= BATAS_KONTRAS:
             return kandidat
-    return "#000000"
+    return "#FFFFFF" if gelap else "#000000"
 
 
 def pasang_tema(aksen: str) -> None:
@@ -173,13 +174,14 @@ def angka_hitung(nilai: float, desimal: int = 0, tunda_ms: int | None = None) ->
     isi = f'{tanda}<span class="hitung" style="--akhir:{int(bulat)}{tunda}"></span>'
     if desimal:
         kelas = "hitung dua" if desimal == 2 else "hitung"
-        isi += f',<span class="{kelas}" style="--akhir:{int(pecahan)}{tunda}"></span>'
-    terbaca = tanda + teks.replace(".", ",")
+        isi += f'.<span class="{kelas}" style="--akhir:{int(pecahan)}{tunda}"></span>'
+    terbaca = tanda + teks
     return f'<span class="sr">{terbaca}</span><span aria-hidden="true">{isi}</span>'
 
 
-_BULAN_PENDEK = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
-_KATA_HASIL = {"M": "Menang", "S": "Seri", "K": "Kalah"}
+_BULAN_PENDEK = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+_KATA_HASIL = {"M": "Won", "S": "Drew", "K": "Lost"}
+_HURUF_HASIL = {"M": "W", "S": "D", "K": "L"}  # kode internal M/S/K, tampil W/D/L
 
 
 def lencana_laga(klub: str, laga, i: int = 0) -> str:
@@ -200,11 +202,11 @@ def lencana_laga(klub: str, laga, i: int = 0) -> str:
         hasil = "M" if kandang == (laga.hasil == "H") else "K"
     tgl = laga.tanggal
     tanggal = f"{tgl.day} {_BULAN_PENDEK[tgl.month - 1]} {tgl.year}"
-    tempat = "kandang" if kandang else "tandang"
+    tempat = "home" if kandang else "away"
     kata = _KATA_HASIL[hasil]
-    label = f"{kata} {sendiri}-{kemasukan} melawan {lawan}, {tempat}, {tanggal}"
+    label = f"{kata} {sendiri}-{kemasukan} against {lawan}, {tempat}, {tanggal}"
     return (
-        f'<span class="{hasil}" style="--i:{i}" tabindex="0" aria-label="{escape(label)}">{hasil}'
+        f'<span class="{hasil}" style="--i:{i}" tabindex="0" aria-label="{escape(label)}">{_HURUF_HASIL[hasil]}'
         f'<span class="tip" aria-hidden="true">'
         f'<small>{tanggal}</small>'
         f'<span class="tip-laga"><b>{escape(laga.tim_kandang)}</b>{logo_kecil(laga.tim_kandang)}'
@@ -215,12 +217,12 @@ def lencana_laga(klub: str, laga, i: int = 0) -> str:
 
 # nama dan NIM ditulis persis seperti yang diberikan kelompok
 ANGGOTA = [
-    ("Nadine Kinanti Azzahra", "M0401241025"),
-    ("Yasmin Aufaahani Abdullah", "M0401241129"),
-    ("Rizky Arif Wicaksono", "M0401241054"),
-    ("Abdullah' ammar rabbaniyyin", "M0401241066"),
     ("Muhammad Shira Pramudita", "M0401241094"),
+    ("Abdullah' ammar rabbaniyyin", "M0401241066"),
+    ("Yasmin Aufaahani Abdullah", "M0401241129"),
+    ("Nadine Kinanti Azzahra", "M0401241025"),
     ("Muhammad Alvaro Satria Priyambada", "M0401241100"),
+    ("Rizky Arif Wicaksono", "M0401241054"),
 ]
 
 
@@ -233,8 +235,8 @@ def kaki_kelompok(kelas: str) -> str:
     daftar = "".join(f"<li><b>{escape(nama)}</b><span>{escape(nim)}</span></li>" for nama, nim in ANGGOTA)
     return (
         f'<div class="{kelas}">&copy; '
-        f'<span class="kelompok" tabindex="0" aria-describedby="anggota-{kelas}">Kelompok 8'
-        f'<span class="anggota" id="anggota-{kelas}" role="tooltip"><small>Anggota kelompok</small>'
+        f'<span class="kelompok" tabindex="0" aria-describedby="anggota-{kelas}">Group 8'
+        f'<span class="anggota" id="anggota-{kelas}" role="tooltip"><small>Members</small>'
         f'<ul>{daftar}</ul></span></span></div>'
     )
 

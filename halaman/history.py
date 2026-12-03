@@ -1,11 +1,15 @@
 """Halaman History: rekor pertemuan historis, bentuk permainan, dan klasemen."""
 from html import escape
+from urllib.parse import quote
+
+import altair as alt
 import pandas as pd
 import streamlit as st
 
 from gaya.komponen import LOGO_SEDANG, angka_hitung, atribut_logo, lencana_laga, logo_kecil, warna_aksen
 from inti.data import klub_musim, muat_pertandingan
 from inti.klub import logo_klub, singkatan, warna_klub
+from inti.model import prediksi_ensemble
 from inti.sesi import BULAN, JALUR_DATA
 
 MUSIM_BERJALAN = "2026/27"
@@ -116,6 +120,47 @@ def _daftar_pertemuan(df: pd.DataFrame, klub_a: str, klub_b: str, n: int = 10) -
     return sub
 
 
+def fakta_pertemuan(df: pd.DataFrame, klub: str, lawan: str) -> list[str]:
+    """Kalimat singkat tentang seluruh pertemuan dua klub, dari sisi `klub`."""
+    semua = _daftar_pertemuan(df, klub, lawan, n=10_000)
+    if semua.empty:
+        return [f"{escape(klub)} and {escape(lawan)} have never met in the Premier League."]
+    k, t = escape(klub), escape(lawan)
+    sendiri = semua.gol_kandang.where(semua.tim_kandang == klub, semua.gol_tandang)
+    kemasukan = semua.gol_tandang.where(semua.tim_kandang == klub, semua.gol_kandang)
+    selisih = sendiri - kemasukan
+    fakta = []
+
+    rekor = rekor_pertemuan(df, klub, lawan)
+    unggul = k if rekor["menang"] > rekor["kalah"] else t if rekor["kalah"] > rekor["menang"] else None
+    fakta.append(f"<b>{unggul}</b> lead the head-to-head, {max(rekor['menang'], rekor['kalah'])} wins "
+                 f"to {min(rekor['menang'], rekor['kalah'])}." if unggul
+                 else f"The head-to-head is level at {rekor['menang']} wins each.")
+
+    kandang = semua[semua.tim_kandang == klub]
+    if len(kandang):
+        m = int((kandang.hasil == "H").sum())
+        fakta.append(f"At home, {k} have won {m} of {len(kandang)} meetings.")
+
+    fakta.append(f"{_koma_satu((sendiri + kemasukan).mean())} goals per game on average.")
+
+    # rentetan saat ini dari sisi klub
+    hasil = ["M" if x > 0 else "S" if x == 0 else "K" for x in selisih]
+    akhir, n = hasil[-1], 0
+    for h in reversed(hasil):
+        if (akhir == "K") != (h == "K"):
+            break
+        n += 1
+    if n >= 2:
+        fakta.append(f"{k} are unbeaten in the last {n} meetings." if akhir != "K"
+                     else f"{t} are unbeaten in the last {n} meetings.")
+    return fakta
+
+
+def _koma_satu(v: float) -> str:
+    return f"{v:.1f}"
+
+
 # ------------------------------------------------------------- potongan HTML
 
 def _tgl(ts: pd.Timestamp) -> str:
@@ -143,17 +188,17 @@ def _duel(df: pd.DataFrame, klub: str, lawan: str, aksen: str) -> str:
     if warna_lawan == aksen:
         warna_lawan = KABUT
     if status == "kosong":
-        angka = '<div class="duel-angka"><div><b>0</b><small>pertemuan</small></div></div>'
+        angka = '<div class="duel-angka"><div><b>0</b><small>meetings</small></div></div>'
         batang = ""
-        catatan = '<div class="duel-catatan">Belum pernah bertemu di Premier League.</div>'
+        catatan = '<div class="duel-catatan">Never met in the Premier League.</div>'
     else:
         angka = (
             '<div class="duel-angka">'
             f'<div><b>{angka_hitung(rekor["menang"])}</b>'
-            f'<small>{escape(singkatan(klub))} menang</small></div>'
-            f'<div><b>{angka_hitung(rekor["seri"], tunda_ms=200)}</b><small>seri</small></div>'
+            f'<small>{escape(singkatan(klub))} wins</small></div>'
+            f'<div><b>{angka_hitung(rekor["seri"], tunda_ms=200)}</b><small>draws</small></div>'
             f'<div><b>{angka_hitung(rekor["kalah"], tunda_ms=280)}</b>'
-            f'<small>{escape(singkatan(lawan))} menang</small></div>'
+            f'<small>{escape(singkatan(lawan))} wins</small></div>'
             '</div>'
         )
         bagian = [(rekor["menang"], aksen), (rekor["seri"], "#7FA6B5"), (rekor["kalah"], warna_lawan)]
@@ -162,11 +207,11 @@ def _duel(df: pd.DataFrame, klub: str, lawan: str, aksen: str) -> str:
             for i, (n, w) in enumerate(bagian) if n > 0
         ) + "</div>"
         if status == "tipis":
-            catatan = (f'<div class="duel-catatan peringatan">Baru {rekor["total"]} kali bertemu, '
-                       'terlalu sedikit untuk dibaca sebagai pola.</div>')
+            catatan = (f'<div class="duel-catatan peringatan">Only {rekor["total"]} meetings, '
+                       'too few to read much into.</div>')
         else:
-            catatan = (f'<div class="duel-catatan">{rekor["total"]} pertemuan di Premier League '
-                       'sejak 2000/01.</div>')
+            catatan = (f'<div class="duel-catatan">{rekor["total"]} Premier League meetings '
+                       'since 2000/01.</div>')
     return (
         '<div class="duel"><div class="duel-baris">'
         f'<div class="duel-tim">{_logo_duel(klub)}<div><b>{escape(klub)}</b>'
@@ -174,48 +219,30 @@ def _duel(df: pd.DataFrame, klub: str, lawan: str, aksen: str) -> str:
         f'{angka}'
         f'<div class="duel-tim kanan">{_logo_duel(lawan)}<div><b>{escape(lawan)}</b>'
         '</div></div>'
-        f'</div>{batang}{catatan}</div>'
+        f'</div>{batang}{catatan}{_lima_terakhir(df, klub, lawan)}</div>'
+        f'{_pertemuan_berikut(klub, lawan)}'
     )
 
 
 def _lini_pertemuan(df: pd.DataFrame, klub: str, lawan: str) -> str:
     laga = _daftar_pertemuan(df, klub, lawan, 10).iloc[::-1]  # terbaru di atas
     if laga.empty:
-        isi = '<div class="kartu-kosong">Belum ada pertemuan untuk ditampilkan.</div>'
+        isi = '<div class="kartu-kosong">No meetings yet.</div>'
     else:
         baris = []
         for i, r in enumerate(laga.itertuples()):
             hasil = _hasil_klub(r, klub)
             baris.append(
-                f'<div class="lini-baris" style="--i:{i}"><time>{_tgl(r.tanggal)}</time>'
+                f'<a class="lini-baris lini-tautan" href="?buka=analisis&laga={r.Index}" target="_self" '
+                f'style="--i:{i}"><time>{_tgl(r.tanggal)}</time>'
                 f'<div class="tuan"><span>{escape(r.tim_kandang)}</span>{logo_kecil(r.tim_kandang)}</div>'
                 f'<span class="lini-skor {hasil}">{int(r.gol_kandang)} - {int(r.gol_tandang)}</span>'
                 f'<div class="tamu">{logo_kecil(r.tim_tandang)}<span>{escape(r.tim_tandang)}</span></div>'
-                '</div>'
+                '</a>'
             )
         isi = f'<div class="lini">{"".join(baris)}</div>'
-    return (f'<div class="blok" style="--urutan:1"><div class="blok-judul"><b>Pertemuan terakhir</b>'
-            f'</div>{isi}</div>')
-
-
-def _blok_bentuk(df: pd.DataFrame, klub: str, lawan: str) -> str:
-    baris = []
-    for nama in (klub, lawan):
-        hasil = bentuk_permainan(df, nama, 10)
-        poin = sum(3 if h == "M" else 1 if h == "S" else 0 for h in hasil)
-        # sorot lencana untuk melihat lawan, skor, dan tanggal laganya
-        lencana = "".join(lencana_laga(nama, r, i)
-                          for i, r in enumerate(laga_terakhir(df, nama, 10).itertuples()))
-        baris.append(
-            f'<div class="bentuk-baris"><div class="bentuk-nama">{logo_kecil(nama)}'
-            f'<span>{escape(nama)}</span></div><span class="bentuk-poin">{poin} poin</span></div>'
-            f'<div class="bentuk">{lencana}</div>'
-        )
-    return (f'<div class="blok" style="--urutan:2"><div class="blok-judul"><b>Form</b>'
-            f'<span>10 laga terakhir</span></div>{"".join(baris)}'
-            '<div class="klasemen-legenda"><span><i style="background:#15803D"></i>M menang</span>'
-            '<span><i style="background:#CFD6CC"></i>S seri</span>'
-            '<span><i style="background:#A4161A"></i>K kalah</span></div></div>')
+    return (f'<div class="blok" style="--urutan:1"><div class="blok-judul"><b>Match history</b>'
+            f'<span>Tap a game for its stats</span></div>{isi}</div>')
 
 
 def _blok_klasemen(df: pd.DataFrame, klub: str, lawan: str, aksen: str) -> str:
@@ -252,6 +279,153 @@ def _blok_klasemen(df: pd.DataFrame, klub: str, lawan: str, aksen: str) -> str:
     )
 
 
+# ------------------------------------------------------------- tambahan Match History
+
+def _hasil_semua(df: pd.DataFrame, klub: str, lawan: str) -> pd.DataFrame:
+    """Semua pertemuan dengan kolom gol klub, gol lawan, dan hasil dari sisi klub."""
+    semua = _daftar_pertemuan(df, klub, lawan, n=10_000).copy()
+    kandang = semua.tim_kandang == klub
+    semua["gol_a"] = semua.gol_kandang.where(kandang, semua.gol_tandang).astype(int)
+    semua["gol_b"] = semua.gol_tandang.where(kandang, semua.gol_kandang).astype(int)
+    semua["h"] = ["M" if x > y else "S" if x == y else "K" for x, y in zip(semua.gol_a, semua.gol_b)]
+    return semua
+
+
+def _lima_terakhir(df: pd.DataFrame, klub: str, lawan: str) -> str:
+    semua = _hasil_semua(df, klub, lawan).tail(5)
+    if semua.empty:
+        return ""
+    huruf = {"M": "W", "S": "D", "K": "L"}
+    bulat = "".join(f'<span class="{r.h}" title="{_tgl(r.tanggal)}: {int(r.gol_kandang)}-{int(r.gol_tandang)}">'
+                    f'{huruf[r.h]}</span>' for r in semua.itertuples())
+    return (f'<div class="duel-lima"><small>Last {len(semua)} meetings for {escape(klub)}</small>'
+            f'<div class="bentuk">{bulat}</div></div>')
+
+
+def _pertemuan_berikut(klub: str, lawan: str) -> str:
+    """Strip di bawah kepala duel kalau dua klub masih akan bertemu musim ini."""
+    from halaman.klasemen_liga import JALUR_JADWAL
+    from halaman.overview_musim import _baca
+    j = _baca(str(JALUR_JADWAL), tanggal=True)
+    if j.empty:
+        return ""
+    j = j[(j.musim == MUSIM_BERJALAN) & ~j.sudah_main.astype(str).str.lower().eq("true")
+          & (((j.tim_kandang == klub) & (j.tim_tandang == lawan))
+             | ((j.tim_kandang == lawan) & (j.tim_tandang == klub)))].sort_values("tanggal")
+    if j.empty:
+        return ""
+    r = j.iloc[0]
+    p = prediksi_ensemble(r.tim_kandang, r.tim_tandang)
+    peluang = ""
+    if p:
+        peluang = (f'<span>{escape(r.tim_kandang)} <b>{round(100 * p["p_menang_kandang"])}%</b></span>'
+                   f'<span>Draw <b>{round(100 * p["p_seri"])}%</b></span>'
+                   f'<span>{escape(r.tim_tandang)} <b>{round(100 * p["p_menang_tandang"])}%</b></span>')
+    tautan = f'?buka=analisis&sim={quote(r.tim_kandang)}|{quote(r.tim_tandang)}'
+    return (f'<a class="duel-berikut" href="{tautan}" target="_self"><div><small>Next meeting</small>'
+            f'<b>{_tgl(r.tanggal)}, at {escape(r.tim_kandang)}</b></div>'
+            f'<div class="duel-berikut-peluang">{peluang}</div><span class="duel-berikut-buka">Prediction →</span></a>')
+
+
+def _runtun(hasil: list[str], aman) -> tuple[int, int]:
+    """Panjang dan posisi akhir rentetan terpanjang yang memenuhi `aman`."""
+    terbaik, akhir, n = 0, -1, 0
+    for i, h in enumerate(hasil):
+        n = n + 1 if aman(h) else 0
+        if n > terbaik:
+            terbaik, akhir = n, i
+    return terbaik, akhir
+
+
+def _sorotan(df: pd.DataFrame, klub: str, lawan: str) -> str:
+    """Empat kartu cerita: kemenangan terbesar tiap klub, laga paling banyak gol, rentetan terpanjang."""
+    semua = _hasil_semua(df, klub, lawan).reset_index(drop=True)
+    if semua.empty:
+        return ""
+
+    def kartu(label: str, angka: str, ket: str, i: int) -> str:
+        return (f'<div class="h2h-sorot" style="--i:{i}"><small>{label}</small><b>{angka}</b>'
+                f'<span>{ket}</span></div>')
+
+    def laga(r) -> str:
+        return f'{_tgl(r.tanggal)}, at {escape(r.tim_kandang)}'
+
+    isi = []
+    for nama, kol_a, kol_b in ((klub, "gol_a", "gol_b"), (lawan, "gol_b", "gol_a")):
+        selisih = semua[kol_a] - semua[kol_b]
+        if (selisih > 0).any():
+            r = semua.loc[selisih.idxmax()]
+            isi.append(kartu(f"Biggest {escape(nama)} win", f'{r[kol_a]}-{r[kol_b]}', laga(r), len(isi)))
+        else:
+            isi.append(kartu(f"Biggest {escape(nama)} win", "None", "No wins in this fixture yet", len(isi)))
+
+    total = semua.gol_a + semua.gol_b
+    r = semua.loc[total.idxmax()]
+    isi.append(kartu("Most goals in a game", f'{int(total.max())} goals',
+                     f'{escape(r.tim_kandang)} {int(r.gol_kandang)}-{int(r.gol_tandang)} '
+                     f'{escape(r.tim_tandang)}, {_tgl(r.tanggal)}', len(isi)))
+
+    hasil = list(semua.h)
+    n_a, i_a = _runtun(hasil, lambda h: h != "K")
+    n_b, i_b = _runtun(hasil, lambda h: h != "M")
+    nama, n, i = (klub, n_a, i_a) if n_a >= n_b else (lawan, n_b, i_b)
+    awal = semua.tanggal.iloc[i - n + 1].year
+    akhir = semua.tanggal.iloc[i].year
+    rentang = f"{awal}" if awal == akhir else f"{awal} to {akhir}"
+    isi.append(kartu("Longest unbeaten run", f'{n} games', f'{escape(nama)}, {rentang}', len(isi)))
+    return f'<div class="h2h-sorotan">{"".join(isi)}</div>'
+
+
+def _kandang_tandang(df: pd.DataFrame, klub: str, lawan: str, aksen: str, warna_lawan: str) -> str:
+    """Rekor pertemuan dipisah menurut tuan rumah."""
+    semua = _hasil_semua(df, klub, lawan)
+    baris = []
+    for tuan in (klub, lawan):
+        sub = semua[semua.tim_kandang == tuan]
+        if sub.empty:
+            continue
+        m, s_, k = (int((sub.h == x).sum()) for x in ("M", "S", "K"))
+        batang = "".join(f'<span style="flex:{n};background:{w}"></span>'
+                         for n, w in ((m, aksen), (s_, "#B8C4C9"), (k, warna_lawan)) if n)
+        baris.append(
+            f'<div class="kt-h2h"><div class="kt-h2h-kepala">{logo_kecil(tuan)}<b>At {escape(tuan)}</b>'
+            f'<span>{len(sub)} games</span></div>'
+            f'<div class="kt-h2h-batang">{batang}</div>'
+            f'<div class="kt-h2h-angka"><span>{escape(singkatan(klub))} {m}</span><span>Draw {s_}</span>'
+            f'<span>{escape(singkatan(lawan))} {k}</span></div>'
+            f'<small>Goals {int(sub.gol_a.sum())}-{int(sub.gol_b.sum())} for {escape(klub)}</small></div>')
+    if not baris:
+        return ""
+    return (f'<div class="blok" style="--urutan:2"><div class="blok-judul"><b>Home and away</b>'
+            f'<span>Who wins where</span></div>{"".join(baris)}</div>')
+
+
+def _grafik_musim(df: pd.DataFrame, klub: str, lawan: str, aksen: str, warna_lawan: str):
+    """Batang bertumpuk: hasil pertemuan per musim."""
+    semua = _hasil_semua(df, klub, lawan)
+    if semua.empty:
+        return None
+    nama = {"M": f"{klub} win", "S": "Draw", "K": f"{lawan} win"}
+    data = semua.assign(hasil_label=semua.h.map(nama), urut=semua.h.map({"M": 0, "S": 1, "K": 2}))
+    data["musim_pendek"] = data.musim.str[2:]
+    return (alt.Chart(data).mark_bar(cornerRadius=2, size=14)
+            .encode(x=alt.X("musim_pendek:N", title=None, sort=None, axis=alt.Axis(labelAngle=-45)),
+                    y=alt.Y("count():Q", title=None, axis=alt.Axis(values=[0, 1, 2], format="d")),
+                    color=alt.Color("hasil_label:N", title=None,
+                                    scale=alt.Scale(domain=list(nama.values()),
+                                                    range=[aksen, "#B8C4C9", warna_lawan]),
+                                    legend=alt.Legend(orient="top")),
+                    order=alt.Order("urut:Q"),
+                    tooltip=[alt.Tooltip("musim:N", title="Season"),
+                             alt.Tooltip("hasil_label:N", title="Result"),
+                             alt.Tooltip("count():Q", title="Games")])
+            .properties(height=200, background="transparent")
+            .configure_view(strokeWidth=0)
+            .configure_axis(labelColor="#65736C", titleColor="#65736C", gridColor="#E1E6DF",
+                            domainColor="#CFD6CC", tickColor="#CFD6CC", labelFont="inherit")
+            .configure_legend(labelColor="#0E1F18", symbolType="circle"))
+
+
 def tampil() -> None:
     df = muat_pertandingan(str(JALUR_DATA))
     semua_klub = klub_musim(df, MUSIM_BERJALAN)
@@ -262,27 +436,40 @@ def tampil() -> None:
     kol_judul, kol_klub, kol_lawan = st.columns([3, 1.3, 1.3], vertical_alignment="top")
     with kol_judul:
         st.markdown(
-            '<div class="kepala-hal"><div><h2>History</h2>'
-            '<p>Head-to-head dan klasemen</p></div></div>',
+            '<div class="kepala-hal"><div><h2>Match History</h2>'
+            '<p>Head-to-head and the table</p></div></div>',
             unsafe_allow_html=True,
         )
     with kol_klub:
-        klub = st.selectbox("Klub", semua_klub, key="hist_klub")
+        klub = st.selectbox("Club", semua_klub, key="hist_klub")
     daftar_lawan = [k for k in semua_klub if k != klub]
     if st.session_state.get("history_lawan") not in daftar_lawan:
         st.session_state["history_lawan"] = daftar_lawan[0]
     with kol_lawan:
-        lawan = st.selectbox("Lawan", daftar_lawan, key="history_lawan")
+        lawan = st.selectbox("Opponent", daftar_lawan, key="history_lawan")
     aksen = warna_aksen(warna_klub(klub))
 
+    warna_lawan = warna_aksen(warna_klub(lawan))
+    if warna_lawan == aksen:
+        warna_lawan = KABUT
+
     st.markdown(_duel(df, klub, lawan, aksen), unsafe_allow_html=True)
+    st.markdown(_sorotan(df, klub, lawan), unsafe_allow_html=True)
     with st.container(key="hist-grid"):
         kol_a, kol_b = st.columns([1.25, 1])
         with kol_a:
             st.markdown(_lini_pertemuan(df, klub, lawan), unsafe_allow_html=True)
         with kol_b:
-            st.markdown(_blok_bentuk(df, klub, lawan), unsafe_allow_html=True)
+            st.markdown(_kandang_tandang(df, klub, lawan, aksen, warna_lawan), unsafe_allow_html=True)
+            grafik = _grafik_musim(df, klub, lawan, aksen, warna_lawan)
+            if grafik is not None:
+                with st.container(key="hist-tren"):
+                    st.markdown('<div class="blok-judul"><b>Season by season</b>'
+                                '<span>Results of each meeting</span></div>', unsafe_allow_html=True)
+                    st.altair_chart(grafik, use_container_width=True)
     from halaman.klasemen_liga import panel_klasemen, pilih_musim
     with st.container(key="klasemen-history"):
         musim_kl = pilih_musim(df, "hist_musim_klasemen")
         st.markdown(panel_klasemen(df, musim_kl, sorot=klub, lawan=lawan), unsafe_allow_html=True)
+    from halaman.overview import _panel_juara
+    st.markdown(_panel_juara(df, klub, aksen), unsafe_allow_html=True)

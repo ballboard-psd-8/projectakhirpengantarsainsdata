@@ -43,11 +43,11 @@ def _gaya() -> None:
 HALAMAN = {
     "Overview": _overview,
     "Match Analysis": _analisis,
-    "History": _history,
+    "Match History": _history,
     "Team Styles": _gaya,
 }
 # nilai ?buka=... dari tombol landing page -> tab dashboard yang dibuka
-PINTU = {"overview": "Overview", "analisis": "Match Analysis", "history": "History", "gaya": "Team Styles"}
+PINTU = {"overview": "Overview", "analisis": "Match Analysis", "history": "Match History", "gaya": "Team Styles"}
 
 
 def _baca_tautan() -> None:
@@ -59,6 +59,9 @@ def _baca_tautan() -> None:
         laga = st.query_params.get("laga")  # kotak form klasemen: buka laga itu di Match Analysis
         if laga and laga.isdigit():
             st.session_state["buka_laga"] = int(laga)
+        sim = st.query_params.get("sim")  # kartu "This weekend" di Overview
+        if sim and "|" in sim:
+            st.session_state["buka_sim"] = sim.split("|", 1)
         st.query_params.clear()
     elif st.query_params.get("beranda") is not None:
         st.session_state["masuk"] = False
@@ -101,7 +104,7 @@ def _navigasi(df) -> None:
     with st.container(key="navigasi-kiri"):
         # logo dan nama sekaligus tautan kembali ke landing page
         st.markdown(
-            f'<a class="nav-merek" href="?beranda=1" target="_self" title="Kembali ke beranda">'
+            f'<a class="nav-merek" href="?beranda=1" target="_self" title="Back to home">'
             f'{gambar}<span>Premier League: Dashboard Analysis</span></a>',
             unsafe_allow_html=True,
         )

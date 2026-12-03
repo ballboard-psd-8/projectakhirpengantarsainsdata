@@ -1109,7 +1109,7 @@ table.klasemen td.poin { font-weight: 700; }
 }
 .peta-sumbu-x { grid-row: 2; grid-column: 2; justify-self: center; font-size: 12px; color: var(--teks-2); }
 .peta-bidang {
-  grid-row: 1; grid-column: 2; position: relative; min-height: 360px;
+  grid-row: 1; grid-column: 2; position: relative; min-height: 480px;
   border-radius: var(--radius-dalam); background: var(--sumur);
   display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
   animation: pudar 480ms ease both;
@@ -1392,3 +1392,150 @@ a.form-kotak, a.form-kotak:hover { color: #fff; text-decoration: none; cursor: p
 .stat-judul .leg-model { opacity: .45; }
 .ov-jadwal-kepala { padding: 0 0 4px; font-size: 12px; color: var(--teks-2); border-bottom: 0; }
 .ov-jadwal-kepala b { font-weight: 500; }
+
+
+/* Daftar laga Match Analysis: "Next up" dan "Latest results" tingginya dibatasi,
+   sisanya digulir di dalam kartu supaya kolom kiri tidak lebih panjang dari panel kanan */
+.stApp .st-key-daftar-laga, .stApp .st-key-daftar-mendatang {
+  overflow-y: auto; overflow-x: hidden; padding: 4px 4px 4px 0;
+  scrollbar-width: thin; scrollbar-color: var(--tepi) transparent;
+}
+.stApp .st-key-daftar-mendatang { max-height: 280px; }
+/* "Latest results" mengisi sisa tinggi kolom kiri supaya ujung bawahnya sejajar dengan panel kanan */
+[data-testid="stHorizontalBlock"]:has(.st-key-kolom-laga) { align-items: stretch !important; }
+[data-testid="stColumn"]:has(.st-key-kolom-laga) { display: flex; flex-direction: column; }
+[data-testid="stColumn"]:has(.st-key-kolom-laga) > [data-testid="stVerticalBlock"],
+[data-testid="stLayoutWrapper"]:has(> .st-key-kolom-laga),
+.stApp .st-key-kolom-laga,
+[data-testid="stLayoutWrapper"]:has(> .st-key-kartu-daftar),
+.stApp .st-key-kartu-daftar { flex: 1 1 auto; min-height: 0; }
+[data-testid="stLayoutWrapper"]:has(> .st-key-daftar-laga),
+.stApp .st-key-daftar-laga { flex: 1 1 0; min-height: 240px; }
+.stApp .st-key-daftar-laga::-webkit-scrollbar, .stApp .st-key-daftar-mendatang::-webkit-scrollbar { width: 8px; }
+.stApp .st-key-daftar-laga::-webkit-scrollbar-thumb, .stApp .st-key-daftar-mendatang::-webkit-scrollbar-thumb {
+  background: var(--tepi); border-radius: 999px; }
+
+
+/* History: History facts di dalam kartu Form, daftar ringkas tanpa kotak */
+.fakta-h2h { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--tepi); }
+.fakta-judul { display: flex; justify-content: space-between; align-items: baseline; }
+.fakta-judul span { font-size: 12px; color: var(--teks-2); }
+.fakta-daftar { list-style: none; margin: 8px 0 0; padding: 0; }
+.fakta-daftar li { padding: 8px 0; border-bottom: 1px solid var(--tepi); font-size: 14px; line-height: 1.4; color: var(--teks); }
+.fakta-daftar li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* Overview: This weekend dan hasil pekan terakhir */
+.ov-pekan { margin-bottom: 16px; }
+.ov-pekan-judul { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.ov-pekan-judul b { font-size: 20px; }
+.ov-pekan-judul span { font-size: 13px; color: var(--teks-2); }
+.ov-pekan-isi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .ov-pekan-isi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+a.ov-laga { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: var(--radius-kartu);
+  background: var(--permukaan); border: 1px solid var(--tepi); color: var(--teks); text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms var(--kurva); }
+a.ov-laga:hover { border-color: var(--teal); transform: translateY(-2px); color: var(--teks); }
+.ov-laga small { font-size: 12px; color: var(--teks-2); }
+.ov-laga-tim { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.ov-laga-tim span { display: inline-flex; align-items: center; gap: 8px; }
+.ov-laga-bar { display: flex; gap: 4px; height: 4px; margin-top: 4px; }
+.ov-laga-bar i { border-radius: 999px; background: var(--teal); }
+.ov-laga-bar i.s { background: #94A3B8; }
+.ov-laga-bar i.t { background: var(--tepi); }
+.ov-laga em { font-style: normal; font-size: 12px; color: var(--teks-2); }
+.ov-hasil { display: grid; grid-template-columns: 1fr 48px 1fr; align-items: center; gap: 8px;
+  padding: 8px 0; border-bottom: 1px solid var(--tepi); font-size: 14px; }
+.ov-hasil:last-child { border-bottom: 0; }
+.ov-hasil span { display: inline-flex; align-items: center; gap: 8px; }
+.ov-hasil span.k { justify-content: flex-end; }
+.ov-hasil b { text-align: center; }
+.ov-hasil em.ov-upset { grid-column: 1 / -1; justify-self: center; font-style: normal; font-size: 12px;
+  color: #F59E0B; margin-top: -4px; }
+
+/* Overview: Form guide + Sharpest vs most wasteful satu kartu, tingginya sama dengan Matchweek results */
+.st-key-baris-pekan-form [data-testid="stHorizontalBlock"] { align-items: stretch !important; }
+.st-key-baris-pekan-form [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+.st-key-baris-pekan-form [data-testid="stElementContainer"],
+.st-key-baris-pekan-form [data-testid="stMarkdownContainer"],
+.st-key-baris-pekan-form [data-testid="stMarkdownContainer"] > div,
+.st-key-baris-pekan-form [data-testid="stMarkdown"],
+.st-key-baris-pekan-form [data-testid="stMarkdown"] > div { height: 100%; }
+.st-key-baris-pekan-form .kartu { height: 100%; }
+.kartu.ov-gabung { gap: 0; }
+.ov-gabung .ov-bagian { flex: 1 1 0; display: flex; flex-direction: column; }
+.ov-gabung .ov-bagian + .ov-bagian { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--tepi); }
+.ov-gabung .ov-dua { flex: 1; margin-top: 12px; }
+.ov-gabung .ov-dua > div { display: flex; flex-direction: column; justify-content: space-around; }
+
+/* Next 5 games: tiap baris membuka prediksi di Match Analysis */
+a.ov-jadwal-tautan { color: inherit; text-decoration: none; cursor: pointer; border-radius: 8px; transition: background .15s; }
+a.ov-jadwal-tautan:hover { background: var(--latar); }
+a.ov-jadwal-tautan:focus-visible { outline: 2px solid var(--aksen, #157D7B); outline-offset: 2px; }
+
+/* Match History: kepala lebih besar, 5 pertemuan terakhir, pertemuan berikutnya */
+.duel-tim img { width: 80px; height: 80px; padding: 12px; }
+.duel-tim b { font-size: 24px; }
+.duel-angka b { font-size: 56px; }
+.duel-lima { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 16px; }
+.duel-lima small { font-size: 12px; color: #A9C2CC; }
+.duel-lima .bentuk > span { width: 28px; height: 28px; font-size: 12px; }
+.duel-berikut {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-top: -8px; padding: 12px 20px; border-radius: var(--radius-kartu);
+  background: var(--permukaan); border: 1px solid var(--tepi); box-shadow: var(--bayangan);
+  color: inherit; text-decoration: none; transition: border-color .15s;
+}
+.duel-berikut:hover { border-color: var(--teal); }
+.duel-berikut small { display: block; font-size: 12px; color: var(--teks-2); }
+.duel-berikut b { font-size: 15px; font-weight: 600; }
+.duel-berikut-peluang { display: flex; gap: 16px; font-size: 13px; color: var(--teks-2); }
+.duel-berikut-peluang b { color: var(--teks); font-size: 14px; }
+.duel-berikut-buka { font-size: 13px; font-weight: 600; color: var(--teal); }
+.duel + .duel-berikut { margin-top: 12px; }
+
+/* Match History: empat kartu sorotan */
+.h2h-sorotan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.h2h-sorot {
+  background: var(--permukaan); border: 1px solid var(--tepi); border-radius: var(--radius-kartu);
+  box-shadow: var(--bayangan); padding: 16px 20px; display: flex; flex-direction: column; gap: 4px;
+  animation: muncul 520ms var(--kurva) both; animation-delay: calc(120ms + var(--i, 0) * 60ms);
+}
+.h2h-sorot small { font-size: 12px; color: var(--teks-2); }
+.h2h-sorot b { font-family: var(--huruf-sempit); font-size: 28px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.h2h-sorot span { font-size: 13px; color: var(--teks-2); }
+@media (max-width: 900px) { .h2h-sorotan { grid-template-columns: repeat(2, 1fr); } }
+
+/* Match History: baris laga bisa diklik */
+a.lini-tautan { color: inherit; text-decoration: none; border-radius: 8px; transition: background .15s; }
+a.lini-tautan:hover { background: var(--sumur); }
+a.lini-tautan:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* Match History: kandang dan tandang */
+.kt-h2h + .kt-h2h { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--lajur); }
+.kt-h2h-kepala { display: flex; align-items: center; gap: 8px; }
+.kt-h2h-kepala b { font-size: 14px; font-weight: 600; }
+.kt-h2h-kepala span { margin-left: auto; font-size: 12px; color: var(--teks-2); }
+.kt-h2h-batang { display: flex; gap: 4px; height: 8px; margin: 12px 0 8px; }
+.kt-h2h-batang span { border-radius: 999px; }
+.kt-h2h-angka { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.kt-h2h small { display: block; margin-top: 4px; font-size: 12px; color: var(--teks-2); }
+
+/* Match History: kolom kanan dua kartu bertumpuk, grafik per musim di kartu sendiri */
+.st-key-hist-grid [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlock"] { gap: 24px; height: auto; }
+.st-key-hist-grid [data-testid="stColumn"]:last-child [data-testid="stElementContainer"],
+.st-key-hist-grid [data-testid="stColumn"]:last-child [data-testid="stMarkdown"],
+.st-key-hist-grid [data-testid="stColumn"]:last-child [data-testid="stMarkdown"] > div,
+.st-key-hist-grid [data-testid="stColumn"]:last-child [data-testid="stMarkdownContainer"],
+.st-key-hist-grid [data-testid="stColumn"]:last-child [data-testid="stMarkdownContainer"] > div { height: auto; }
+.st-key-hist-tren {
+  background: var(--permukaan); border: 1px solid var(--tepi); border-radius: var(--radius-kartu);
+  box-shadow: var(--bayangan); padding: 20px; gap: 0;
+}
+.stApp [data-testid="stMarkdownContainer"] a.duel-berikut, .stApp [data-testid="stMarkdownContainer"] a.duel-berikut *,
+.stApp [data-testid="stMarkdownContainer"] a.lini-tautan, .stApp [data-testid="stMarkdownContainer"] a.lini-tautan *,
+.stApp [data-testid="stMarkdownContainer"] a.ov-jadwal-tautan, .stApp [data-testid="stMarkdownContainer"] a.ov-jadwal-tautan * { text-decoration: none; color: inherit; }
+.stApp [data-testid="stMarkdownContainer"] a.duel-berikut .duel-berikut-buka { color: var(--teal); }
+
+/* Overview: logo liga atau klub di kiri, setinggi judul dan baris musim */
+.kepala-berlogo { display: flex; align-items: center; gap: 16px; }
+.kepala-berlogo .logo-judul { width: 64px; height: 64px; object-fit: contain; flex: none; }

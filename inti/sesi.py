@@ -16,8 +16,8 @@ JALUR_DATA = AKAR / "data" / "liga_inggris_gabungan.csv"
 JALUR_MODEL = AKAR / "model" / "model.joblib"
 JALUR_METRIK = AKAR / "model" / "metrik.json"
 
-BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
-         "Agustus", "September", "Oktober", "November", "Desember"]
+BULAN = ["January", "February", "March", "April", "May", "June", "July",
+         "August", "September", "October", "November", "December"]
 
 
 def skuad_klub(keadaan, df: pd.DataFrame, klub: str) -> list:
@@ -36,4 +36,4 @@ def keterangan_cakupan(df: pd.DataFrame) -> str:
     """Satu baris: rentang musim dan tanggal laga terakhir."""
     akhir = df["tanggal"].max()
     tanggal = f"{akhir.day} {BULAN[akhir.month - 1]} {akhir.year}"
-    return f"{df['musim'].min()} sampai {df['musim'].max()}, laga terakhir {tanggal}"
+    return f"{df['musim'].min()} to {df['musim'].max()}, last game {tanggal}"

@@ -19,7 +19,7 @@ from inti.klub import NETRAL, WARNA, logo_klub, singkatan, warna_klub
 
 LATAR = "#F4F6F2"
 GARIS = "#CFD6CC"
-ARSENAL = warna_aksen("#EF0107")  # sudah lolos 4,5:1 setelah digelapkan
+ARSENAL = warna_aksen("#EF0107")  # lolos 4,5:1 setelah dicerahkan
 
 
 def _luminans(heks: str) -> float:
@@ -73,11 +73,15 @@ def test_warna_yang_sudah_lolos_tidak_diubah():
 
 
 def test_warna_pucat_digelapkan_dengan_rona_tetap():
-    for klub in ["Watford", "Hull", "Man City", "Wolves", "Norwich"]:
+    gelap = [k for k in sorted(WARNA) if kontras(warna_klub(k)) < 4.5]
+    assert gelap, "harus ada klub yang warnanya terlalu pucat untuk latar"
+    for klub in gelap:
         asli = warna_klub(klub)
         aksen = warna_aksen(asli)
         assert aksen != asli
-        assert abs(_hue(aksen) - _hue(asli)) < 0.02
+        r, g, b = (int(asli[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        if colorsys.rgb_to_hls(r, g, b)[2] > 0.15:  # rona warna yang nyaris abu-abu tidak bermakna
+            assert abs(_hue(aksen) - _hue(asli)) < 0.02
         assert _luminans(aksen) < _luminans(asli)
 
 
@@ -490,11 +494,11 @@ def test_lencana_laga_menampilkan_lawan_dan_skor_dari_sisi_klub():
     # kartu ditulis seperti papan skor: tuan rumah, skor, tamu
     assert "<b>Chelsea</b>" in h and "<em>1 - 3</em>" in h and "<b>Arsenal</b>" in h
     assert h.index("Chelsea") < h.index("1 - 3") < h.index("<b>Arsenal</b>")
-    assert "<small>4 Okt 2026</small>" in h
-    assert 'aria-label="Menang 3-1 melawan Chelsea, tandang, 4 Okt 2026"' in h
+    assert "<small>4 Oct 2026</small>" in h
+    assert 'aria-label="Won 3-1 against Chelsea, away, 4 Oct 2026"' in h
     assert 'tabindex="0"' in h  # bisa difokus dengan Tab, bukan hanya disorot mouse
     seri = lencana_laga("Chelsea", laga._replace(gol_kandang=2, gol_tandang=2, hasil="D"))
-    assert "<em>2 - 2</em>" in seri and 'aria-label="Seri 2-2 melawan Arsenal, kandang' in seri
+    assert "<em>2 - 2</em>" in seri and 'aria-label="Drew 2-2 against Arsenal, home' in seri
 
 
 def test_logo_dikirim_sekali_per_halaman():

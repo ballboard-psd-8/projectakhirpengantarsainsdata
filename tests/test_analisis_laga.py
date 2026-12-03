@@ -19,7 +19,7 @@ def df():
 
 def test_angka_hitung_memecah_bulat_dan_pecahan_dengan_nilai_terbaca():
     h = angka_hitung(2.72, 2)
-    assert '<span class="sr">2,72</span>' in h
+    assert '<span class="sr">2.72</span>' in h
     assert "--akhir:2" in h and "--akhir:72" in h
     assert 'class="hitung dua"' in h  # pecahan dua digit memakai nol di depan
 
@@ -71,4 +71,4 @@ def test_panel_laga_memuat_skor_dan_statistik(df):
     html = panel_laga(df, indeks)
     r = df.loc[indeks]
     assert f'<span class="sr">{int(r["gol_kandang"])}</span>' in html
-    assert "Total tembakan" in html and "Statistik pertandingan" in html
+    assert "Shots" in html and "Match stats" in html

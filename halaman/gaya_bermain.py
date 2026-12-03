@@ -41,48 +41,82 @@ def muat() -> pd.DataFrame:
 
 # (judul, kolom, kecil lebih baik?, format nilai, satuan singkat)
 PERINGKAT = {
-    "Serangan": [
-        ("Serangan terbaik", "indeks_serangan", False, "{:+.2f}", "skor"),
-        ("Paling produktif", "gol", False, "{:.2f}", "gol per laga"),
-        ("Paling rajin menembak", "tembakan", False, "{:.1f}", "tembakan per laga"),
-        ("Paling banyak sepak pojok", "sepak_pojok", False, "{:.1f}", "per laga"),
+    "Attack": [
+        ("Best attack", "indeks_serangan", False, "{:+.2f}", "score"),
+        ("Most goals", "gol", False, "{:.2f}", "goals per game"),
+        ("Most shots", "tembakan", False, "{:.1f}", "shots per game"),
+        ("Most corners", "sepak_pojok", False, "{:.1f}", "per game"),
     ],
-    "Pertahanan": [
-        ("Pertahanan terbaik", "indeks_pertahanan", False, "{:+.2f}", "skor"),
-        ("Paling jarang kebobolan", "gol_kebobolan", True, "{:.2f}", "gol per laga"),
-        ("Clean sheet terbanyak", "clean_sheet", False, "{:.0f}", "laga"),
-        ("Benteng kandang terkuat", "poin_kandang", False, "{:.2f}", "poin per laga"),
+    "Defence": [
+        ("Best defence", "indeks_pertahanan", False, "{:+.2f}", "score"),
+        ("Fewest conceded", "gol_kebobolan", True, "{:.2f}", "goals per game"),
+        ("Most clean sheets", "clean_sheet", False, "{:.0f}", "games"),
+        ("Best at home", "poin_kandang", False, "{:.2f}", "points per game"),
     ],
-    "Efisiensi": [
-        ("Penyelesaian paling klinis", "gol_per_tepat", False, "{:.2f}", "gol per tembakan tepat"),
-        ("Paling boros peluang", "tembakan_per_gol", False, "{:.1f}", "tembakan per gol"),
-        ("Raja penguasaan bola", "penguasaan_bola", False, "{:.1f}", "% penguasaan"),
-        ("Akurasi umpan terbaik", "akurasi_umpan", False, "{:.1f}", "% umpan tepat"),
+    "Finishing": [
+        ("Most clinical", "gol_per_tepat", False, "{:.2f}", "goals per shot on target"),
+        ("Most wasteful", "tembakan_per_gol", False, "{:.1f}", "shots per goal"),
+        ("Most possession", "penguasaan_bola", False, "{:.1f}", "% possession"),
+        ("Best passing", "akurasi_umpan", False, "{:.1f}", "% passes completed"),
     ],
-    "Mental": [
-        ("Raja comeback", "poin_comeback", False, "{:.0f}", "poin saat tertinggal di jeda"),
-        ("Paling sering kehilangan keunggulan", "hilang_unggul", False, "{:.0f}", "laga"),
-        ("Tim babak kedua", "selisih_babak2", False, "{:+.0f}", "selisih gol babak kedua"),
-        ("Jago tandang", "poin_tandang", False, "{:.2f}", "poin per laga"),
+    "Momentum": [
+        ("Comeback kings", "poin_comeback", False, "{:.0f}", "points after trailing at half time"),
+        ("Most leads dropped", "hilang_unggul", False, "{:.0f}", "games"),
+        ("Best second half", "selisih_babak2", False, "{:+.0f}", "second-half goal difference"),
+        ("Best away", "poin_tandang", False, "{:.2f}", "points per game"),
     ],
-    "Disiplin": [
-        ("Tim paling bersih", "kartu", True, "{:.2f}", "kartu per laga"),
-        ("Tim paling kasar", "kartu", False, "{:.2f}", "kartu per laga"),
+    "Discipline": [
+        ("Fewest cards", "kartu", True, "{:.2f}", "cards per game"),
+        ("Most cards", "kartu", False, "{:.2f}", "cards per game"),
     ],
-    "Terlemah": [
-        ("Serangan terlemah", "indeks_serangan", True, "{:+.2f}", "skor"),
-        ("Pertahanan terlemah", "indeks_pertahanan", True, "{:+.2f}", "skor"),
+    "Weakest": [
+        ("Weakest attack", "indeks_serangan", True, "{:+.2f}", "score"),
+        ("Weakest defence", "indeks_pertahanan", True, "{:+.2f}", "score"),
     ],
 }
 
 
-def _posisi(v: float) -> float:
+def _posisi(v: float, batas: float = BATAS) -> float:
     """Indeks ke persen sumbu (0-100), dijepit supaya logo tidak keluar bidang."""
-    return min(max((v + BATAS) / (2 * BATAS) * 100, 4.0), 96.0)
+    return min(max((v + batas) / (2 * batas) * 100, 4.0), 96.0)
+
+
+def _renggangkan(titik: list[list[float]], jarak: float = 7.5, rasio: float = 1.8,
+                 putaran: int = 80) -> list[list[float]]:
+    """Dorong logo yang saling tumpuk menjauh sedikit demi sedikit.
+
+    Koordinat dalam persen bidang; `rasio` = lebar bidang dibagi tingginya, supaya jarak
+    mendatar dan tegak dihitung dalam ukuran yang sama. Titik tidak menyeberang garis
+    rata-rata (50%), jadi kuadran tiap klub tetap benar."""
+    t = [list(q) for q in titik]
+    asal = [list(q) for q in titik]
+    for _ in range(putaran):
+        geser = False
+        for i in range(len(t)):
+            for j in range(i + 1, len(t)):
+                dx = (t[j][0] - t[i][0]) * rasio
+                dy = t[j][1] - t[i][1]
+                d = (dx * dx + dy * dy) ** 0.5
+                if d >= jarak:
+                    continue
+                if d < 1e-6:
+                    dx, dy, d = 1.0, 0.0, 1.0
+                dorong = (jarak - d) / 2
+                ux, uy = dx / d / rasio, dy / d
+                t[i][0] -= ux * dorong; t[i][1] -= uy * dorong
+                t[j][0] += ux * dorong; t[j][1] += uy * dorong
+                geser = True
+        for q, a in zip(t, asal):
+            for k in (0, 1):
+                bawah, atas = (4.0, 49.0) if a[k] < 50 else (51.0, 96.0)
+                q[k] = min(max(q[k], bawah), atas)
+        if not geser:
+            break
+    return t
 
 
 def _koma(teks: str) -> str:
-    return teks.replace(".", ",")
+    return teks
 
 
 def peta(sub: pd.DataFrame, musim: str) -> str:
@@ -92,14 +126,20 @@ def peta(sub: pd.DataFrame, musim: str) -> str:
     # sama dan transisi CSS pada left/bottom membuatnya meluncur ke posisi musim baru.
     # Urutan kemunculan pertama (--i) tetap mengikuti poin, dari yang tertinggi.
     urut = sub.sort_values("klub").reset_index(drop=True)
+    # skala per musim: sumbu memakai rentang data musim itu (tetap simetris di nol), lalu logo
+    # yang bertumpuk direnggangkan
+    bx = max(float(urut.indeks_serangan.abs().max()) * 1.15, 1.0)
+    by = max(float(urut.indeks_pertahanan.abs().max()) * 1.15, 1.0)
+    posisi = _renggangkan([[_posisi(r.indeks_serangan, bx), _posisi(r.indeks_pertahanan, by)]
+                           for r in urut.itertuples()])
     peringkat_poin = urut["poin"].rank(ascending=False, method="first").astype(int) - 1
     titik = []
     for _, r in urut.iterrows():
         i = int(peringkat_poin[_])
-        x, y = _posisi(r.indeks_serangan), _posisi(r.indeks_pertahanan)
+        x, y = posisi[_]
         warna = WARNA.get(r.kategori, "#5F7883")
-        label = (f"{r.klub}, {r.kategori}. Indeks serangan {_koma(f'{r.indeks_serangan:+.2f}')}, "
-                 f"pertahanan {_koma(f'{r.indeks_pertahanan:+.2f}')}, {int(r.poin)} poin dari {int(r.main)} laga")
+        label = (f"{r.klub}, {r.kategori}. attack {_koma(f'{r.indeks_serangan:+.2f}')}, "
+                 f"defence {_koma(f'{r.indeks_pertahanan:+.2f}')}, {int(r.poin)} points from {int(r.main)} games")
         sisi = "kiri" if x > 60 else "kanan"  # kartu keterangan membuka ke ruang yang lapang
         titik.append(
             f'<span class="peta-titik {sisi}" tabindex="0" aria-label="{escape(label)}" '
@@ -107,27 +147,26 @@ def peta(sub: pd.DataFrame, musim: str) -> str:
             f'{logo_kecil(r.klub, "peta-logo")}'
             f'<span class="peta-tip" aria-hidden="true"><b>{escape(r.klub)}</b>'
             f'<i style="color:{warna}">{escape(r.kategori)}</i>'
-            f'<small>Serangan {_koma(f"{r.indeks_serangan:+.1f}")} · '
-            f'Pertahanan {_koma(f"{r.indeks_pertahanan:+.1f}")}</small>'
-            f'<small>{int(r.poin)} poin dari {int(r.main)} laga</small></span></span>'
+            f'<small>Attack {_koma(f"{r.indeks_serangan:+.1f}")} · '
+            f'Defence {_koma(f"{r.indeks_pertahanan:+.1f}")}</small>'
+            f'<small>{int(r.poin)} points from {int(r.main)} games</small></span></span>'
         )
     kuadran = (
-        '<div class="peta-kuadran ka">Strong both ends</div>'
-        '<div class="peta-kuadran ki">Defence-first</div>'
-        '<div class="peta-kuadran ba">Attack-minded</div>'
-        '<div class="peta-kuadran bi">Struggling</div>'
+        # label pojok sengaja kosong: kelompok berasal dari K-Means, bukan dari kuadran
+        '<div class="peta-kuadran ka"></div><div class="peta-kuadran ki"></div>'
+        '<div class="peta-kuadran ba"></div><div class="peta-kuadran bi"></div>'
     )
     return (
-        '<div class="blok gaya-peta"><div class="blok-judul"><b>Peta gaya bermain</b>'
-        f'<span>{len(urut)} klub, musim {escape(musim)}</span></div>'
+        '<div class="blok gaya-peta"><div class="blok-judul"><b>Style map</b>'
+        f'<span>{len(urut)} clubs, {escape(musim)}</span></div>'
         '<div class="peta-bingkai">'
-        '<span class="peta-sumbu-y">Pertahanan, makin atas makin rapat</span>'
-        f'<div class="peta-bidang" role="group" aria-label="Peta gaya bermain musim {escape(musim)}">'
+        '<span class="peta-sumbu-y">Defence, higher is tighter</span>'
+        f'<div class="peta-bidang" role="group" aria-label="Style map {escape(musim)}">'
         f'{kuadran}<i class="peta-garis datar"></i><i class="peta-garis tegak"></i>'
         f'{"".join(titik)}</div>'
-        '<span class="peta-sumbu-x">Serangan, makin kanan makin tajam</span>'
+        '<span class="peta-sumbu-x">Attack, further right is sharper</span>'
         '</div>'
-        '<p class="peta-ket">Garis putus-putus adalah rata-rata liga musim ini.</p></div>'
+        '<p class="peta-ket">Dashed lines show the league average. Ring colour shows the style group of each club.</p></div>'
     )
 
 
@@ -142,15 +181,15 @@ def kategori(sub: pd.DataFrame, musim: str, putar: str = "") -> str:
                 f'<span class="sr">{escape(n)}</span></span>'
                 for k, n in enumerate(klub))
         else:
-            logo = '<span class="kat-kosong">Tidak ada klub musim ini</span>'
+            logo = '<span class="kat-kosong">No clubs this season</span>'
         baris.append(
             f'<div class="kat-baris" style="--warna:{warna};--j:{j}">'
             f'<div class="kat-kepala"><b style="color:{warna}">{nama}</b>'
-            f'<span class="kat-jumlah">{len(klub)} klub</span></div>'
+            f'<span class="kat-jumlah">{len(klub)} club{"" if len(klub) == 1 else "s"}</span></div>'
             f'<p>{ARTI[nama]}</p><div class="kat-logo-baris">{logo}</div></div>'
         )
-    return (f'<div class="blok gaya-kategori{putar}"><div class="blok-judul"><b>Kategori gaya</b>'
-            f'<span>musim {escape(musim)}</span></div>{"".join(baris)}</div>')
+    return (f'<div class="blok gaya-kategori{putar}"><div class="blok-judul"><b>Style groups</b>'
+            f'<span>{escape(musim)}</span></div>{"".join(baris)}</div>')
 
 
 def _peringkat(sub: pd.DataFrame, judul: str, kolom: str, naik: bool, fmt: str, satuan: str,
@@ -202,9 +241,9 @@ def tampil() -> None:
     kol_judul, kol_musim = st.columns([4, 1.3], vertical_alignment="top")
     with kol_judul:
         st.markdown('<div class="kepala-hal"><div><h2>Team Styles</h2>'
-                    '<p>Gaya bermain tiap klub</p></div></div>', unsafe_allow_html=True)
+                    '<p>How every club plays</p></div></div>', unsafe_allow_html=True)
     with kol_musim:
-        musim = st.selectbox("Musim", daftar, key="gaya_musim")
+        musim = st.selectbox("Season", daftar, key="gaya_musim")
     sub = df[df.musim == musim].copy()
 
     with st.container(key="gaya-atas"):
@@ -216,12 +255,12 @@ def tampil() -> None:
             st.markdown(kategori(sub, musim, _putaran("gaya_kat", (musim,))), unsafe_allow_html=True)
 
     with st.container(key="gaya-peringkat"):
-        st.markdown('<div class="rk-kepala"><b>Peringkat klub</b></div>', unsafe_allow_html=True)
-        tema = st.pills("Tema peringkat", list(PERINGKAT), default="Serangan", key="gaya_tema",
-                        label_visibility="collapsed") or "Serangan"
+        st.markdown('<div class="rk-kepala"><b>Club rankings</b></div>', unsafe_allow_html=True)
+        tema = st.pills("Ranking theme", list(PERINGKAT), default="Attack", key="gaya_tema",
+                        label_visibility="collapsed") or "Attack"
         kartu = "".join(_peringkat(sub, *p, urutan=i) for i, p in enumerate(PERINGKAT[tema]))
         if not kartu:
-            kartu = '<div class="kartu-kosong">Data untuk tema ini belum tersedia di musim ini.</div>'
+            kartu = '<div class="kartu-kosong">No data for this theme this season.</div>'
         # ganti tema atau musim: kartu naik dan batang tumbuh lagi
         putar = _putaran("gaya_rk", (tema, musim))
         st.markdown(f'<div class="rk-grid{putar}">{kartu}</div>', unsafe_allow_html=True)

@@ -90,7 +90,7 @@ def test_radar_menampilkan_angka_asli_saat_disorot():
     assert [round(x, 2) for x in seri[0]["mentah"]][2] == round(29 / 38, 2)  # kebobolan Arsenal
     svg = gambar_radar(seri, SUMBU_RADAR, "#C8102E")
     assert svg.count('class="radar-info"') == 5 and svg.count('class="radar-tip"') == 5
-    assert "gol kebobolan per laga" in svg and "Premier League" in svg
+    assert "goals conceded per game" in svg and "Premier League" in svg
     assert "0,76" in svg  # angka ditulis dengan koma desimal
 
 
@@ -102,7 +102,7 @@ def test_radar_skala_satu_sampai_lima():
     svg = gambar_radar(seri, SUMBU_RADAR, "#C8102E")
     assert 'class="radar-skor"' not in svg  # skor tidak ditulis di sudut, hanya di kotak hover
     for v in seri[0]["nilai"]:
-        assert f"{skor_lima(v):.1f}".replace(".", ",") in svg
+        assert f"{skor_lima(v):.1f}" in svg
     assert "/ 5" in svg and "Profil" not in svg  # judul kartu ditulis halaman, bukan SVG
 
 
@@ -112,15 +112,15 @@ def test_kandang_tandang_liga_dan_klub():
     sub = df[df["musim"] == "2023/24"]
     liga = {b["label"]: b for b in kandang_tandang(sub)}
     h, d, a = ((sub["hasil"] == x).mean() for x in "HDA")
-    assert round(liga["Poin per laga"]["kandang"], 6) == round(3 * h + d, 6)
-    assert round(liga["Poin per laga"]["tandang"], 6) == round(3 * a + d, 6)
+    assert round(liga["Points per game"]["kandang"], 6) == round(3 * h + d, 6)
+    assert round(liga["Points per game"]["tandang"], 6) == round(3 * a + d, 6)
     klub = {b["label"]: b for b in kandang_tandang(sub, "Arsenal")}
     kandang = sub[sub["tim_kandang"] == "Arsenal"]
-    assert klub["Tembakan per laga"]["kandang"] == kandang["tembakan_kandang"].mean()
-    assert klub["Sepak pojok per laga"]["kandang"] == kandang["sepak_pojok_kandang"].mean()
-    assert klub["Pelanggaran per laga"]["lebih_baik_naik"] is False
-    assert list(klub) == ["Tembakan per laga", "Poin per laga", "Pelanggaran per laga",
-                          "Sepak pojok per laga"]
+    assert klub["Shots per game"]["kandang"] == kandang["tembakan_kandang"].mean()
+    assert klub["Corners per game"]["kandang"] == kandang["sepak_pojok_kandang"].mean()
+    assert klub["Fouls per game"]["lebih_baik_naik"] is False
+    assert list(klub) == ["Shots per game", "Points per game", "Fouls per game",
+                          "Corners per game"]
     assert kandang_tandang(sub, "Bradford") == []  # tidak main di musim itu
 
 
@@ -129,7 +129,7 @@ def test_kartu_kandang_tandang_dan_tren_tanpa_menang_kandang():
     from halaman.overview import METRIK
     from inti.liga import kandang_tandang
     html = gambar(kandang_tandang(_df()), "#157D7B")
-    assert html.count('class="kt-baris"') == 4 and "Kandang" in html and "Tandang" in html
+    assert html.count('class="kt-baris"') == 4 and "Home" in html and "Away" in html
     assert "Menang Kandang" not in [m[1] for m in METRIK]
 
 
@@ -158,7 +158,7 @@ def test_pemberitahuan_klub_yang_tidak_main_di_rentang():
     df = _df()
     sub = df[df["musim"].isin(["2025/26", "2026/27"])]
     teks = _pemberitahuan_absen(df, sub, "Bradford")
-    assert "Bradford tidak main di rentang 2025/26 sampai 2026/27" in teks
+    assert "Bradford did not play between 2025/26 and 2026/27" in teks
     assert "2000/01" in teks
     assert _pemberitahuan_absen(df, sub, "Arsenal") == ""
 
@@ -173,4 +173,4 @@ def test_donat_menulis_persen_menang_bukan_irisan_terbesar():
 def test_kelengkapan_memakai_jumlah_laga_sebenarnya():
     df = _df()
     t = tabel_kelengkapan(df).set_index("kelompok")
-    assert f"{len(df):,}".replace(",", ".") in t.loc["statistik_dasar", "alasan"]
+    assert f"{len(df):,}" in t.loc["statistik_dasar", "alasan"]

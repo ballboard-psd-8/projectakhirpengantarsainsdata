@@ -87,7 +87,7 @@ def garis_tren(nilai: list[float], label: str) -> str:
 # ------------------------------------------------------- kandang vs tandang
 
 def _koma(v: float, desimal: int) -> str:
-    return f"{v:.{desimal}f}".replace(".", ",")
+    return f"{v:.{desimal}f}"
 
 
 def kandang_tandang(baris: list[dict], aksen: str, tandang: str = "#5A8FA3") -> str:
@@ -101,14 +101,14 @@ def kandang_tandang(baris: list[dict], aksen: str, tandang: str = "#5A8FA3") -> 
 
     isi = [
         '<div class="kt-kepala" aria-hidden="true">'
-        f'<span><i style="background:{aksen}"></i>Kandang</span>'
-        f'<span>Tandang<i style="background:{tandang}"></i></span></div>'
+        f'<span><i style="background:{aksen}"></i>Home</span>'
+        f'<span>Away<i style="background:{tandang}"></i></span></div>'
     ]
     for i, b in enumerate(baris):
         k, t, d = b["kandang"], b["tandang"], b["desimal"]
         puncak = max(k, t) or 1
         unggul_k = (k >= t) if b["lebih_baik_naik"] else (k <= t)
-        besar = "Kandang" if k >= t else "Tandang"
+        besar = "Home" if k >= t else "Away"
         selisih = f"{besar} +{_koma(abs(k - t), d)}"
         teks = f'{b["label"]}: kandang {_koma(k, d)}, tandang {_koma(t, d)}'
         isi.append(
@@ -122,7 +122,7 @@ def kandang_tandang(baris: list[dict], aksen: str, tandang: str = "#5A8FA3") -> 
             f'<b class="kt-angka kanan{"" if unggul_k else " kuat"}">{angka_hitung(t, d, 260 + 90 * i)}</b>'
             '</div>'
         )
-    return f'<div class="kt" role="group" aria-label="Kandang dibanding tandang">{"".join(isi)}</div>'
+    return f'<div class="kt" role="group" aria-label="Home vs away">{"".join(isi)}</div>'
 
 
 # ------------------------------------------------------------------ donat
@@ -156,7 +156,7 @@ def donat(irisan: list[dict], aksen: str) -> str:
         f'<text x="{w / 2}" y="{w / 2 + 16}" text-anchor="middle" font-family="{_HURUF}" '
         f'font-size="7.5" fill="{KABUT}">{escape(utama["label"].lower())}</text></g>'
     )
-    label = "Proporsi hasil pertandingan"
+    label = "Results split"
     return _bingkai_pas("".join(bentuk), w, w, label)
 
 
@@ -183,7 +183,7 @@ def batang_tegak(items: list[dict], aksen: str, sorot: str | None = None) -> str
         if sisa >= per_titik / 2:  # setengah titik ke atas digambar pudar
             titik.append(f'<i class="lebih" style="--i:{utuh}"></i>')
         persen = f'{b["persen"]:.1f}'.replace(".", ",")
-        info = f'{b["gol"]} gol: {persen}% laga ({b["laga"]} laga)'
+        info = f'{b["gol"]} goals: {persen}% of games ({b["laga"]} games)'
         kelas = "matriks-kol puncak" if kuat else "matriks-kol"
         kolom.append(
             f'<div class="{kelas}" title="{escape(info)}" style="--warna:{warna};--k:{k}">'
@@ -191,8 +191,8 @@ def batang_tegak(items: list[dict], aksen: str, sorot: str | None = None) -> str
             f'<span class="matriks-nilai">{b["persen"]:.0f}%</span></span>'
             f'<span class="matriks-label">{escape(b["gol"])}</span></div>'
         )
-    return (f'<div class="matriks" role="img" aria-label="Distribusi jumlah gol per pertandingan, '
-            f'satu titik sama dengan dua persen laga">{"".join(kolom)}</div>')
+    return (f'<div class="matriks" role="img" aria-label="Goals per game, '
+            f'one dot is two percent of games">{"".join(kolom)}</div>')
 
 
 # -------------------------------------------------------------------- radar
@@ -203,7 +203,7 @@ def skor_lima(v: float) -> float:
 
 
 def _koma1(v: float) -> str:
-    return f"{v:.1f}".replace(".", ",")
+    return f"{v:.1f}"
 
 
 def _d_radar(titik: str) -> str:
@@ -287,16 +287,16 @@ def radar(seri: list[dict], sumbu: list[str], aksen: str) -> str:
         )
         kotak_info.append(_kotak_radar(nama, seri, warna_seri, i, lx, ly, w, h, pusat_y))
     # kotak angka digambar paling akhir supaya tidak tertutup label sumbu lain
-    return _bingkai_pas("".join(bentuk + kotak_info), w, h, "Radar lima ukuran performa")
+    return _bingkai_pas("".join(bentuk + kotak_info), w, h, "Five-part performance radar")
 
 
 # satuan angka asli tiap sumbu radar dan jumlah desimalnya
 SATUAN_RADAR = {
-    "Serangan": ("tembakan per laga", 1, ""),
-    "Ketajaman": ("tembakan jadi gol", 1, "%"),
-    "Pertahanan": ("gol kebobolan per laga", 2, ""),
-    "Disiplin": ("kartu kuning per laga", 2, ""),
-    "Bola mati": ("sepak pojok per laga", 1, ""),
+    "Attack": ("shots per game", 1, ""),
+    "Finishing": ("shots turned into goals", 1, "%"),
+    "Defence": ("goals conceded per game", 2, ""),
+    "Discipline": ("yellow cards per game", 2, ""),
+    "Set pieces": ("corners per game", 1, ""),
 }
 
 
@@ -339,7 +339,7 @@ def _kotak_radar(nama: str, seri: list[dict], warna: list[str], i: int,
         )
     isi.append(
         f'<text x="14" y="{tinggi - 11}" font-family="{_HURUF}" font-size="12.5" fill="{KABUT}">'
-        'Skor 1–5 dibanding klub lain</text>'
+        'Score 1–5 vs other clubs</text>'
     )
     return f'<g class="radar-tip" data-i="{i}" transform="translate({x:.1f},{y:.1f})">{"".join(isi)}</g>'
 

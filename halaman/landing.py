@@ -51,7 +51,7 @@ def fakta(df: pd.DataFrame) -> dict:
         | ((unggul["gol_kandang_babak1"] < unggul["gol_tandang_babak1"]) & (unggul["hasil"] == "A"))
     )
     total_gol = gol.clip(upper=6).value_counts(normalize=True)
-    poin = next(b for b in kandang_tandang(df) if b["label"] == "Poin per laga")
+    poin = next(b for b in kandang_tandang(df) if b["label"] == "Points per game")
     gelar = juara(df)
     terakhir = df["tanggal"].max()
     lengkap = df.notna().mean()
