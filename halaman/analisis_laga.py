@@ -265,15 +265,112 @@ def _catatan(baris: list[str]) -> str:
     return f'<div class="catatan">{isi}</div>'
 
 
-def _kesimpulan(musim: str, klub_k: str, klub_t: str, status: str) -> str:
-    """Kotak paragraf kesimpulan; kosong kalau paragrafnya belum ada atau statusnya tidak cocok."""
-    isi = kesimpulan_laga(musim, klub_k, klub_t)
-    if not isi or isi.get("status") != status:
-        return ""
-    judul = "Match report" if status == "selesai" else "Preview"
-    sumber = "AI summary" if isi.get("sumber") == "gemini" else "Auto summary"
-    return (f'<div class="kesimpulan"><div class="stat-judul">{judul}<span>{sumber}</span></div>'
-            f'<p>{escape(isi["teks"])}</p></div>')
+def laporan_inggris(df: pd.DataFrame, r: pd.Series) -> str:
+    """Paragraf Match report berbahasa Inggris dari angka yang tampil di panel laga.
+
+    Skor, babak pertama, tembakan, penguasaan bola, dan umpan sama dengan papan skor dan
+    "Match stats"; bentuk sama dengan kartu Form (lima laga sebelum laga ini).
+    """
+    k, t = escape(r["tim_kandang"]), escape(r["tim_tandang"])
+    gk, gt = int(r["gol_kandang"]), int(r["gol_tandang"])
+    if gk == gt:
+        kalimat = [f"{k} and {t} drew {gk}-{gt}."]
+    else:
+        menang, kalah = (k, t) if gk > gt else (t, k)
+        tempat = "at home" if gk > gt else "away"
+        kalimat = [f"{menang} beat {kalah} {max(gk, gt)}-{min(gk, gt)} {tempat}."]
+
+    hk, ht = r.get("gol_kandang_babak1"), r.get("gol_tandang_babak1")
+    if _ada(hk) and _ada(ht):
+        hk, ht = int(hk), int(ht)
+        if (hk, ht) == (gk, gt):
+            kalimat.append(f"The score was already {hk}-{ht} at half time and stayed that way.")
+        elif hk == ht:
+            kalimat.append(f"It was {hk}-{ht} at half time, so the second half decided it."
+                           if gk != gt else f"It was {hk}-{ht} at half time.")
+        else:
+            unggul = k if hk > ht else t
+            balik = (gk > gt) != (hk > ht) and gk != gt
+            sisa = ("but the lead was turned around after the break" if balik
+                    else "but the lead slipped after the break" if gk == gt
+                    else "and pulled further clear after the break" if abs(gk - gt) > abs(hk - ht)
+                    else "and kept the margin in the second half" if abs(gk - gt) == abs(hk - ht)
+                    else "and held on in the second half")
+            kalimat.append(f"{unggul} led {max(hk, ht)}-{min(hk, ht)} at half time, {sisa}.")
+
+    tk, tt = int(r["tembakan_kandang"]), int(r["tembakan_tandang"])
+    pk, pt = int(r["tembakan_tepat_kandang"]), int(r["tembakan_tepat_tandang"])
+    stat = f"{k} had {tk} shots ({pk} on target) to {t}'s {tt} ({pt} on target)"
+    if _ada(r.get("penguasaan_bola_kandang")) and _ada(r.get("penguasaan_bola_tandang")):
+        bk, bt = round(float(r["penguasaan_bola_kandang"])), round(float(r["penguasaan_bola_tandang"]))
+        stat += f", with possession split {bk}% to {bt}%"
+    kalimat.append(stat + ".")
+    if _ada(r.get("umpan_kandang")) and _ada(r.get("umpan_tandang")):
+        uk, ut = int(r["umpan_kandang"]), int(r["umpan_tandang"])
+        if uk != ut:
+            kalimat.append(f"{k if uk > ut else t} kept the ball moving more, with "
+                           f"{max(uk, ut)} passes against {min(uk, ut)}.")
+
+    bentuk_k = bentuk_sebelum(df, r["tim_kandang"], r["tanggal"])
+    bentuk_t = bentuk_sebelum(df, r["tim_tandang"], r["tanggal"])
+    if bentuk_k and bentuk_t:
+        mk, mt = sum(h == "M" for h in bentuk_k), sum(h == "M" for h in bentuk_t)
+        kalimat.append(f"Going in, {k} had won {mk} of their last {len(bentuk_k)} "
+                       f"and {t} {mt} of their last {len(bentuk_t)}.")
+    return " ".join(kalimat)
+
+
+def _laporan(df: pd.DataFrame, r: pd.Series) -> str:
+    """Kotak Match report, selalu berbahasa Inggris.
+
+    Paragraf dari pipeline dipakai bila sudah berbahasa Inggris (kunci "bahasa": "en");
+    selain itu paragraf disusun dari angka panel laga.
+    """
+    isi = kesimpulan_laga(str(r["musim"]), r["tim_kandang"], r["tim_tandang"])
+    if isi and isi.get("status") == "selesai" and isi.get("bahasa") == "en":
+        teks = escape(isi["teks"])
+    else:
+        teks = laporan_inggris(df, r)
+    return f'<div class="kesimpulan"><div class="stat-judul">Match report</div><p>{teks}</p></div>'
+
+
+def pratinjau_inggris(df: pd.DataFrame, klub_k: str, klub_t: str, p: dict, tanggal: pd.Timestamp) -> str:
+    """Paragraf Preview berbahasa Inggris dari angka yang tampil di panel simulasi.
+
+    Peluang dibulatkan sama seperti batang peluang, skor sama dengan papan skor, dan bentuk
+    dari lima laga terakhir yang tampil di kartu Form.
+    """
+    k, t = escape(klub_k), escape(klub_t)
+    pk, ps, pt = (round(100 * p[x]) for x in ("p_menang_kandang", "p_seri", "p_menang_tandang"))
+    gk, gt = (int(x) for x in p["skor"])
+    if abs(pk - pt) <= 5:
+        kalimat = f"{k} and {t} look evenly matched"
+    else:
+        unggul = k if pk > pt else t
+        kalimat = f"{unggul} go in as favourites"
+    kalimat += (f": the model gives {k} a {pk}% chance to win, {ps}% for a draw and {pt}% for {t}. "
+                f"The most likely score is {gk}-{gt}.")
+    menang = lambda klub: sum(h == "M" for h in bentuk_sebelum(df, klub, tanggal))
+    n_k, n_t = len(bentuk_sebelum(df, klub_k, tanggal)), len(bentuk_sebelum(df, klub_t, tanggal))
+    if n_k and n_t:
+        mk, mt = menang(klub_k), menang(klub_t)
+        kalimat += (f" On form, {k} won {mk} of their last {n_k} and {t} won {mt} of their last {n_t}"
+                    + (f", so {k if mk > mt else t} arrive in better shape." if mk != mt else "."))
+    return kalimat
+
+
+def _pratinjau(df: pd.DataFrame, klub_k: str, klub_t: str, p: dict, tanggal: pd.Timestamp) -> str:
+    """Kotak Preview laga mendatang, selalu berbahasa Inggris.
+
+    Paragraf dari pipeline dipakai bila sudah ditulis dalam bahasa Inggris (kunci "bahasa": "en");
+    selain itu paragraf disusun dari angka panel simulasi.
+    """
+    isi = kesimpulan_laga(MUSIM_BERJALAN, klub_k, klub_t)
+    if isi and isi.get("status") == "mendatang" and isi.get("bahasa") == "en":
+        teks = escape(isi["teks"])
+    else:
+        teks = pratinjau_inggris(df, klub_k, klub_t, p, tanggal)
+    return f'<div class="kesimpulan"><div class="stat-judul">Preview</div><p>{teks}</p></div>'
 
 
 def _sorotan(klub_k: str, klub_t: str, skor: tuple[int, int], lencana: str, kelas_lencana: str,
@@ -295,6 +392,14 @@ def _sorotan(klub_k: str, klub_t: str, skor: tuple[int, int], lencana: str, kela
 
 # ------------------------------------------------------------ analisis laga
 
+def _xg_laga(r: pd.Series, sisi: str):
+    """xG satu sisi laga: sumber utama, lalu API, lalu BBC (2025/26 hanya punya xG BBC)."""
+    for kol in (f"xg_{sisi}", f"xg_api_{sisi}", f"xg_bbc_{sisi}"):
+        if _ada(r.get(kol)):
+            return r.get(kol)
+    return None
+
+
 def catatan_laga(r: pd.Series) -> list[str]:
     """Hingga tiga kalimat temuan dari satu laga yang sudah selesai."""
     k, t = escape(r["tim_kandang"]), escape(r["tim_tandang"])
@@ -311,8 +416,7 @@ def catatan_laga(r: pd.Series) -> list[str]:
     else:
         catatan.append(f"Even on shots, {_koma(tk)}–{_koma(tt)}")
 
-    xk = r.get("xg_kandang") if _ada(r.get("xg_kandang")) else r.get("xg_api_kandang")
-    xt = r.get("xg_tandang") if _ada(r.get("xg_tandang")) else r.get("xg_api_tandang")
+    xk, xt = _xg_laga(r, "kandang"), _xg_laga(r, "tandang")
     if _ada(xk) and _ada(xt):
         xk, xt = float(xk), float(xt)
         if gk - xk >= 0.8 or gt - xt >= 0.8:
@@ -365,8 +469,7 @@ def panel_laga(df: pd.DataFrame, indeks: int) -> str:
     ens = prediksi_ensemble(k, t, str(r["musim"]))
     duga = (ens or {}).get("statistik", {})
     baris = []
-    xk = r.get("xg_kandang") if _ada(r.get("xg_kandang")) else r.get("xg_api_kandang")
-    xt = r.get("xg_tandang") if _ada(r.get("xg_tandang")) else r.get("xg_api_tandang")
+    xk, xt = _xg_laga(r, "kandang"), _xg_laga(r, "tandang")
     if _ada(xk) and _ada(xt):
         baris.append(("Expected goals (xG)", float(xk), float(xt), 2, "", "gol"))
     if _ada(r.get("penguasaan_bola_kandang")) and _ada(r.get("penguasaan_bola_tandang")):
@@ -391,7 +494,7 @@ def panel_laga(df: pd.DataFrame, indeks: int) -> str:
         f'{sorotan}'
         f'{ringkas}'
         f'<div class="bagian-stat"><div class="stat-judul">Match stats<span>{ket}</span></div>{stat}</div>'
-        f'{_kesimpulan(str(r["musim"]), k, t, "selesai")}'
+        f'{_laporan(df, r)}'
         f'{_bentuk_duo(df, k, t, r["tanggal"])}'
         f'{_catatan(catatan_laga(r))}'
         '</div>'
@@ -495,7 +598,7 @@ def tampil_simulasi(df: pd.DataFrame, klub_k: str, klub_t: str, jadwal: str | No
         st.markdown(
             '<div class="bagian-stat"><div class="stat-judul">Predicted stats</div>'
             f'{stat}</div>'
-            f'{_kesimpulan(MUSIM_BERJALAN, klub_k, klub_t, "mendatang")}'
+            f'{_pratinjau(df, klub_k, klub_t, p, tanggal)}'
             f'{_bentuk_duo(df, klub_k, klub_t, tanggal)}'
             f'{_catatan(catatan_simulasi(df, klub_k, klub_t, p, tanggal))}',
             unsafe_allow_html=True,

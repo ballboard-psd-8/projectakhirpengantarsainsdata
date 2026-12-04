@@ -46,9 +46,11 @@ Data:
 {data}"""
 FOKUS_SELESAI = ("Laga sudah selesai: ceritakan jalannya laga seperti laporan pertandingan, yaitu hasil akhir, "
                  "perubahan dari babak pertama ke babak kedua, statistik yang paling menentukan, dan konteks "
-                 "performa kedua tim sebelum laga. Jangan membahas model, prediksi, peluang, atau rating.")
+                 "performa kedua tim sebelum laga. Jangan membahas model, prediksi, peluang, atau rating. "
+                 "TULIS PARAGRAF INI DALAM BAHASA INGGRIS (English), bukan bahasa Indonesia.")
 FOKUS_MENDATANG = ("Laga belum dimainkan: jelaskan siapa yang diunggulkan model dan alasannya "
-                   "dari performa terbaru, lalu sebut skor dan statistik yang diperkirakan.")
+                   "dari performa terbaru, lalu sebut skor dan statistik yang diperkirakan. "
+                   "TULIS PARAGRAF INI DALAM BAHASA INGGRIS (English), bukan bahasa Indonesia.")
 
 
 def _bulat(x, n=0):
@@ -182,6 +184,9 @@ def main(ulang: bool = False) -> None:
         if sumber == "template":
             teks, gagal = template(d), gagal + 1
         hasil[kunci_laga] = {"status": status, "sumber": sumber, "teks": teks, "sidik": sidik}
+        if sumber == "gemini":
+            # dashboard hanya memakai paragraf Gemini yang sudah berbahasa Inggris
+            hasil[kunci_laga]["bahasa"] = "en"
         KELUAR.write_text(json.dumps(hasil, ensure_ascii=False, indent=1), encoding="utf-8")
         baru += 1
         time.sleep(JEDA_DETIK)

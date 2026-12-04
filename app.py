@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from gaya.komponen import (_uri_logo, kaki_kelompok, mulai_kumpul_logo, pasang_tema,
+from gaya.komponen import (_uri_logo, kaki_kelompok, kerangka, mulai_kumpul_logo, pasang_tema,
                            selesai_kumpul_logo, warna_aksen)
 from gaya.panel import TEAL
 from halaman import landing
@@ -43,11 +43,11 @@ def _gaya() -> None:
 HALAMAN = {
     "Overview": _overview,
     "Match Analysis": _analisis,
-    "Match History": _history,
     "Team Styles": _gaya,
+    "History": _history,
 }
 # nilai ?buka=... dari tombol landing page -> tab dashboard yang dibuka
-PINTU = {"overview": "Overview", "analisis": "Match Analysis", "history": "Match History", "gaya": "Team Styles"}
+PINTU = {"overview": "Overview", "analisis": "Match Analysis", "history": "History", "gaya": "Team Styles"}
 
 
 def _baca_tautan() -> None:
@@ -121,7 +121,13 @@ def main() -> None:
     _baca_tautan()
     if not st.session_state.get("masuk"):
         pasang_tema(TEAL)  # font, header Streamlit tersembunyi, dan token warna yang sama
-        landing.tampil()
+        # skeleton hanya terlihat bila landing butuh lebih dari satu detik (lihat kerangka())
+        tutup = st.empty()
+        tutup.markdown(kerangka("landing"), unsafe_allow_html=True)
+        try:
+            landing.tampil()
+        finally:
+            tutup.empty()
         return
     df = muat_pertandingan(str(JALUR_DATA))
     _siapkan_sesi(df)
@@ -144,6 +150,9 @@ def main() -> None:
         # seperti pop up. st.empty() yang dibuat di awal langsung mengganti isi slot lama
         # dengan kosong, jadi sisa halaman sebelumnya hilang seketika.
         aktif = st.session_state["halaman"]
+        # skeleton di atas area halaman selama skrip berjalan; tak terlihat di detik pertama
+        tutup = st.empty()
+        tutup.markdown(kerangka(), unsafe_allow_html=True)
         with st.container(key="isi-halaman"):
             slot = {nama: st.empty() for nama in HALAMAN}
         # logo klub dikirim sekali per halaman (lihat atribut_logo di gaya/komponen.py)
@@ -153,6 +162,7 @@ def main() -> None:
                 HALAMAN[aktif]()
         finally:
             gaya_logo = selesai_kumpul_logo()
+            tutup.empty()
         if gaya_logo:
             st.markdown(gaya_logo, unsafe_allow_html=True)
 

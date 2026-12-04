@@ -1,4 +1,5 @@
 """Identitas klub: warna aksen, singkatan tiga huruf, dan logo."""
+from functools import lru_cache
 from pathlib import Path
 
 NETRAL = "#65736C"
@@ -126,6 +127,7 @@ LOGO_LAMA = {
 FOLDER_LOGO_LAMA = Path(__file__).resolve().parent.parent / "data" / "logo"
 
 
+@lru_cache(maxsize=None)
 def logo_klub(nama: str) -> Path | None:
     """Berkas logo klub, atau None bila tidak ada. Pemanggil memakai singkatan() sebagai cadangan."""
     if nama in LOGO:

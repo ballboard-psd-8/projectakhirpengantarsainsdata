@@ -371,9 +371,17 @@ def _panel_hasil(df: pd.DataFrame, klub: str | None, musim: str | None, aksen: s
     return _kartu("Results split", ket, isi)
 
 
+@st.cache_data(show_spinner=False)
+def _juara_musim(musim: tuple[str, ...]) -> pd.DataFrame:
+    """Daftar gelar untuk sekumpulan musim. Menghitung klasemen tiap musim butuh sekitar satu
+    detik, jadi hasilnya disimpan per kumpulan musim, bukan dihitung ulang setiap filter diganti."""
+    semua = muat_pertandingan(str(JALUR_DATA))
+    return juara(semua[semua["musim"].astype(str).isin(musim)])
+
+
 def _panel_juara(df: pd.DataFrame, klub: str | None, aksen: str) -> str:
     """Lima gelar terbanyak. Klub terfilter di luar lima besar ditambahkan di bawah garis."""
-    data = juara(df)
+    data = _juara_musim(tuple(sorted(df["musim"].astype(str).unique())))
     if data.empty:
         return _kartu("Most titles", "0 full seasons",
                       _kosong("No finished seasons in this range."))
@@ -533,7 +541,16 @@ def tampil() -> None:
     from halaman.klasemen_liga import MUSIM_BERJALAN, panel_klasemen
     berjalan = musim == MUSIM_BERJALAN
     sub = df[df["musim"].astype(str) == musim]
-    with st.container(key="dasbor-overview"):
+    # Streamlit memakai ulang elemen HTML saat filter diganti, jadi animasi masuk yang sudah
+    # selesai tidak diputar lagi (mis. 2021/22 ke 2020/21: susunannya sama persis). Kunci wadah
+    # luar bergantian a/b setiap kali klub atau musim berubah; tema.css menukar nama animasi ke
+    # kembarannya di bawah wadah b, dan peramban selalu memutar ulang animasi yang namanya berubah.
+    lalu = st.session_state.get("_ov_pilihan")
+    balik = st.session_state.get("_ov_balik", False)
+    if lalu is not None and lalu != (klub, musim):
+        balik = not balik
+    st.session_state["_ov_pilihan"], st.session_state["_ov_balik"] = (klub, musim), balik
+    with st.container(key="ov-putar-b" if balik else "ov-putar-a"), st.container(key="dasbor-overview"):
         if klub is None:
             if berjalan:
                 st.markdown(om.akhir_pekan(), unsafe_allow_html=True)
@@ -552,20 +569,21 @@ def tampil() -> None:
         else:
             st.markdown(om.kepala_klub(df, klub, musim) + om.kpi_klub(df, klub, musim), unsafe_allow_html=True)
             if berjalan:
+                # atas: dua grafik bersebelahan (sumbu x sejajar); bawah: proyeksi dan jadwal
+                with st.container(key="baris-jadwal-tren"):
+                    kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
+                    with kiri:
+                        with st.container(key="panel-posisi"):
+                            om.posisi_per_pekan(df, klub, musim)
+                    with kanan:
+                        with st.container(key="panel-gol-xg"):
+                            om.gol_vs_xg(df, klub, musim)
                 with st.container(key="baris-proyeksi-xg"):
                     kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
                     with kiri:
                         st.markdown(om.proyeksi_klub(klub), unsafe_allow_html=True)
                     with kanan:
-                        with st.container(key="panel-gol-xg"):
-                            om.gol_vs_xg(df, klub, musim)
-                with st.container(key="baris-jadwal-tren"):
-                    kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
-                    with kiri:
                         st.markdown(om.laga_berikut(klub), unsafe_allow_html=True)
-                    with kanan:
-                        with st.container(key="panel-posisi"):
-                            om.posisi_per_pekan(df, klub, musim)
             else:
                 t = om.tabel_klub(df, musim)
                 ada_xg = klub in t.index and pd.notna(t.loc[klub, "total_xg"])

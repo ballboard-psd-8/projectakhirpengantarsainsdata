@@ -366,6 +366,19 @@
 @keyframes lp-gambar { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
 .lp-gambar { transform-box: fill-box; transform-origin: center; animation: lp-gambar 900ms var(--lp-kurva) 400ms both; }
 
+/* ---- Teks bertopeng: tiap baris judul naik dari balik garis bawahnya ----
+   .lp-topeng memotong isinya (overflow: clip, bukan hidden: hidden akan menjadikannya wadah
+   gulir sehingga animasi berbasis scroll di dalamnya tidak berjalan). Judul hero naik saat
+   halaman dibuka, baris demi baris; judul bagian lain naik saat bagiannya masuk layar. */
+.lp-topeng { display: block; overflow: clip; overflow-clip-margin: 0; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.lp-topeng > span { display: inline-block; will-change: transform; }
+.lp-hero h1 .lp-topeng > span {
+  animation: lp-topeng-naik 1000ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(260ms + var(--g, 0) * 140ms);
+}
+.lp-judul-topeng .lp-topeng > span { animation: lp-topeng-naik 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes lp-topeng-naik { from { transform: translateY(110%); } to { transform: none; } }
+
 /* Muncul saat digulir: hanya di peramban yang mendukung animasi berbasis scroll.
    Peramban lain menampilkan semuanya langsung, tanpa ada yang tersembunyi. */
 @supports (animation-timeline: view()) {
@@ -379,7 +392,51 @@
     animation-timeline: view();
     animation-range: entry 10% cover 35%;
   }
+  /* judul bagian terbuka dari balik topengnya mengikuti gulir */
+  .lp-judul-topeng .lp-topeng > span {
+    animation: lp-topeng-naik linear both;
+    animation-timeline: view();
+    animation-range: entry 20% entry 90%;
+  }
 }
+
+/* ---- Parallax: lapisan bergerak dengan kecepatan berbeda saat digulir ----
+   Memakai properti `translate`/`scale` (bukan `transform`), jadi tidak bertabrakan dengan
+   animasi masuk dan efek hover yang memakai `transform`. Lapisan hero bergeser selama hero
+   keluar dari layar; garis lapangan paling lambat, lambang sedang, kartu apung paling cepat
+   dan berlawanan arah, sehingga hero terasa punya kedalaman. Foto kartu tab bergeser pelan
+   di dalam bingkainya. Hanya di peramban yang mendukung animasi berbasis scroll. */
+@supports (animation-timeline: view()) {
+  /* .lp-hero dan .lp-foto memakai overflow: hidden, sehingga view() pada anaknya akan mengacu
+     ke kotak itu sendiri (tidak pernah bergulir). Garis waktu diberi nama di kotaknya, yang
+     digulir oleh halaman, lalu dipakai oleh anak-anaknya. */
+  .lp-hero { view-timeline: --lp-hero block; }
+  .lp-foto { view-timeline: --lp-foto block; }
+  .lp-lapangan, .lp-hero-isi, .lp-hero-visual {
+    animation-timeline: --lp-hero; animation-range: exit 0% exit 100%; animation-fill-mode: both;
+    animation-timing-function: linear;
+  }
+  .lp-lapangan { animation-name: lp-px-lapangan; }
+  .lp-hero-isi { animation-name: lp-px-teks; }
+  .lp-hero-visual { animation-name: lp-px-visual; }
+  .lp-kartu-apung {
+    animation: lp-apung-masuk 800ms var(--lp-kurva) both, lp-px-apung linear both;
+    animation-timeline: auto, --lp-hero;
+    animation-range: normal, exit 0% exit 100%;
+  }
+  .lp-apung-1 { --px: -72px; animation-delay: 500ms, 0s; }
+  .lp-apung-2 { --px: -128px; animation-delay: 650ms, 0s; }
+  .lp-apung-3 { --px: -40px; animation-delay: 800ms, 0s; }
+  .lp-foto img {
+    scale: 1.14;
+    animation: lp-px-foto linear both; animation-timeline: --lp-foto; animation-range: cover 0% cover 100%;
+  }
+}
+@keyframes lp-px-lapangan { to { translate: 0 96px; } }
+@keyframes lp-px-teks { to { translate: 0 64px; opacity: 0.35; } }
+@keyframes lp-px-visual { to { translate: 0 140px; } }
+@keyframes lp-px-apung { to { translate: 0 var(--px, -64px); } }
+@keyframes lp-px-foto { from { translate: 0 -6%; } to { translate: 0 6%; } }
 
 
 @media (prefers-reduced-motion: reduce) {

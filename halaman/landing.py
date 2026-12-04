@@ -27,11 +27,12 @@ JALUR_METRIK_MODEL = AKAR / "model" / "metrik.json"
 
 
 def _koma(v: float, desimal: int = 1) -> str:
-    return f"{v:.{desimal}f}".replace(".", ",")
+    """Angka desimal gaya Inggris (titik), sama dengan dashboard."""
+    return f"{v:.{desimal}f}"
 
 
 def _ribuan(n: int) -> str:
-    return f"{n:,}".replace(",", ".")
+    return f"{n:,}"
 
 
 @st.cache_data(show_spinner=False)
@@ -147,7 +148,7 @@ def _panaskan_modul(df: pd.DataFrame) -> None:
 
 # --------------------------------------------------------------- potongan HTML
 
-TOMBOL_MASUK = '<a class="lp-tombol lp-utama" href="?buka=overview" target="_self">Buka Dashboard</a>'
+TOMBOL_MASUK = '<a class="lp-tombol lp-utama" href="?buka=overview" target="_self">Open Dashboard</a>'
 
 
 def _nav(logo: str) -> str:
@@ -155,7 +156,7 @@ def _nav(logo: str) -> str:
               ("#modelling", "Modelling"), ("#insight", "Insight")]
     isi = "".join(f'<a href="{h}">{t}</a>' for h, t in tautan)
     return (
-        '<nav class="lp-nav" aria-label="Navigasi landing page">'
+        '<nav class="lp-nav" aria-label="Landing page navigation">'
         f'<a class="lp-merek" href="#atas"><img src="{logo}" alt="">BallBoard</a>'
         f'<div class="lp-tautan">{isi}</div>'
         f'{TOMBOL_MASUK}</nav>'
@@ -167,59 +168,59 @@ def _hero(f: dict, lambang: str) -> str:
 <section class="lp-hero" id="atas">
   <div class="lp-lapangan" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="lp-hero-isi">
-    <span class="lp-chip lp-masuk" style="--d:0">{f["musim"]} musim Premier League, {_ribuan(f["laga"])} laga</span>
-    <h1 class="lp-masuk" style="--d:1">{f["musim"]} musim,<span class="lp-redam">satu papan.</span></h1>
-    <p class="lp-masuk" style="--d:2">BallBoard merangkum statistik setiap laga Liga Inggris sejak
-      {escape(f["musim_awal"])}, membandingkan klub dari musim ke musim, dan memperkirakan hasil
-      pertandingan dengan model statistik.</p>
+    <span class="lp-chip lp-masuk" style="--d:0">{f["musim"]} Premier League seasons, {_ribuan(f["laga"])} games</span>
+    <h1><span class="lp-topeng"><span style="--g:0">{f["musim"]} seasons,</span></span><span class="lp-topeng lp-redam"><span style="--g:1">one board.</span></span></h1>
+    <p class="lp-masuk" style="--d:2">BallBoard brings together the stats of every Premier League
+      game since {escape(f["musim_awal"])}, compares clubs season by season, and forecasts results
+      with a statistical model.</p>
     <div class="lp-aksi lp-masuk" style="--d:3">
-      <a class="lp-tombol lp-kaca" href="#overview">Lihat isinya</a>
+      <a class="lp-tombol lp-kaca" href="#overview">See what's inside</a>
     </div>
   </div>
   <div class="lp-hero-visual" aria-hidden="true">
     <img class="lp-lambang" src="{lambang}" alt="">
     <div class="lp-kartu-apung lp-apung-1">
-      <small>Tuan rumah menang</small>
+      <small>Home wins</small>
       <b>{_koma(f["menang_kandang"])}%</b>
-      <span>dari {_ribuan(f["laga"])} laga</span>
+      <span>of {_ribuan(f["laga"])} games</span>
     </div>
     <div class="lp-kartu-apung lp-apung-2">
-      <small>Rata-rata gol</small>
+      <small>Average goals</small>
       <b>{_koma(f["gol_per_laga"], 2)}</b>
-      <span>per laga</span>
+      <span>per game</span>
     </div>
     <div class="lp-kartu-apung lp-apung-3">
-      <span class="lp-chip lp-chip-terang">Simulasi</span>
-      <span>Perkiraan skor dan peluang menang tiap laga</span>
+      <span class="lp-chip lp-chip-terang">Simulation</span>
+      <span>Predicted score and win chances for every game</span>
     </div>
   </div>
-  <p class="lp-hero-kaki">Kelompok 8, tugas akhir Pengantar Sains Data</p>
+  <p class="lp-hero-kaki">Group 8, final project for Introduction to Data Science</p>
 </section>'''
 
 
 def _overview() -> str:
     kartu = [
-        ("Overview", "overview", "Menampilkan gambaran performa klub melalui indikator utama, tren per musim, "
-         "perbandingan kandang dan tandang, serta pencapaian gelar.", "?buka=overview"),
-        ("Match Analysis", "analisis", "Membandingkan dua klub melalui prediksi skor dan peluang kemenangan, "
-         "dilengkapi statistik pertandingan untuk analisis lebih lanjut.", "?buka=analisis"),
-        ("History", "history", "Menyajikan riwayat pertemuan antar klub, performa sepuluh pertandingan terakhir, "
-         "serta posisi klub dalam klasemen musim berjalan.", "?buka=history"),
-        ("Team Styles", "gaya", "Mengelompokkan karakteristik permainan klub menggunakan K-Means ke dalam "
-         "lima tipe permainan dan membandingkan kekuatan masing-masing klub berdasarkan berbagai aspek.", "?buka=gaya"),
+        ("Overview", "overview", "A club's season at a glance: key indicators, trends across seasons, "
+         "home and away form, and the title picture.", "?buka=overview"),
+        ("Match Analysis", "analisis", "Put two clubs head to head with a predicted score and win chances, "
+         "backed by the match stats behind them.", "?buka=analisis"),
+        ("Team Styles", "gaya", "K-Means groups clubs into five playing styles and compares their strengths "
+         "across attack, defence, and control.", "?buka=gaya"),
+        ("History", "history", "Every meeting between two clubs, their recent run, and where they stand "
+         "in the current table.", "?buka=history"),
     ]
     isi = "".join(
         f'<a class="lp-tab lp-muncul" href="{href}" target="_self">'
         f'<span class="lp-foto"><img src="{_uri_foto(foto)}" alt="" loading="lazy"></span>'
-        f'<h3>{judul}</h3><p>{teks}</p><span class="lp-tab-kaki">Buka tab {judul}</span></a>'
+        f'<h3>{judul}</h3><p>{teks}</p><span class="lp-tab-kaki">Open {judul}</span></a>'
         for judul, foto, teks, href in kartu
     )
     return f'''
 <section class="lp-bagian" id="overview">
   <div class="lp-kepala lp-muncul">
-    <h2>Explore Football Through Data.</h2>
-    <p>Setiap statistik punya cerita. Analisis performa klub, simulasikan pertandingan, dan
-      telusuri perjalanan kompetisi melalui data.</p>
+    <h2 class="lp-judul-topeng"><span class="lp-topeng"><span>Explore Football Through Data.</span></span></h2>
+    <p>Every stat tells a story. Analyse club form, simulate matches, and follow the league
+      through its data.</p>
   </div>
   <div class="lp-tiga">{isi}</div>
 </section>'''
@@ -227,44 +228,44 @@ def _overview() -> str:
 
 def _dataset(f: dict) -> str:
     angka = [
-        (_ribuan(f["laga"]), "laga"),
-        (str(f["musim"]), "musim"),
-        (str(f["klub"]), "klub"),
-        (str(f["kolom"]), "kolom"),
-        (_ribuan(f["gol"]), "gol"),
+        (_ribuan(f["laga"]), "games"),
+        (str(f["musim"]), "seasons"),
+        (str(f["klub"]), "clubs"),
+        (str(f["kolom"]), "columns"),
+        (_ribuan(f["gol"]), "goals"),
     ]
     strip = "".join(f'<div class="lp-angka lp-muncul"><b>{a}</b><span>{t}</span></div>' for a, t in angka)
     centang = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
     utama = [
-        "Musim, tanggal, tim kandang, dan tim tandang",
-        "Skor akhir dan skor babak pertama, hasil (menang, seri, kalah)",
-        "Tembakan dan tembakan tepat sasaran tiap tim",
-        "Pelanggaran, sepak pojok, kartu kuning, dan kartu merah",
-        "Wasit yang memimpin laga",
-        "Jam kick-off dan rata-rata peluang bandar",
-        "Statistik lanjutan: penguasaan bola, umpan, "
-        "offside, tekel, penyelamatan kiper, dan xG",
+        "Season, date, home team, and away team",
+        "Full-time and half-time score, and the result (win, draw, loss)",
+        "Shots and shots on target for each team",
+        "Fouls, corners, yellow cards, and red cards",
+        "The referee in charge",
+        "Kick-off time and average bookmaker odds",
+        "Advanced stats: possession, passes, "
+        "offsides, tackles, saves, and xG",
     ]
     daftar_utama = "".join(f"<li>{centang}<span>{t}</span></li>" for t in utama)
     return f'''
 <section class="lp-bagian" id="dataset">
   <div class="lp-kepala lp-muncul">
-    <h2>Behind the Numbers.</h2>
-    <p>Mengenal sumber, periode, dan cakupan data yang menjadi dasar setiap insight.</p>
+    <h2 class="lp-judul-topeng"><span class="lp-topeng"><span>Behind the Numbers.</span></span></h2>
+    <p>Where the data comes from, the period it covers, and what each game record holds.</p>
   </div>
   <div class="lp-strip">{strip}</div>
   <div class="lp-sumber lp-muncul">
     <div class="lp-sumber-kiri">
-      <span class="lp-chip">Sumber utama</span>
+      <span class="lp-chip">Main source</span>
       <h3>football-data.co.uk</h3>
       <dl class="lp-fakta">
-        <div><dt>Periode</dt><dd>{escape(f["musim_awal"])} sampai {escape(f["musim_akhir"])}</dd></div>
-        <div><dt>Laga terakhir</dt><dd>{f["tanggal_akhir"]}</dd></div>
-        <div><dt>Bentuk</dt><dd>Satu berkas per musim, digabung menjadi satu tabel</dd></div>
+        <div><dt>Period</dt><dd>{escape(f["musim_awal"])} to {escape(f["musim_akhir"])}</dd></div>
+        <div><dt>Latest game</dt><dd>{f["tanggal_akhir"]}</dd></div>
+        <div><dt>Format</dt><dd>One file per season, merged into a single table</dd></div>
       </dl>
     </div>
     <div class="lp-sumber-kanan">
-      <h4>Isi tiap baris laga <small>{f["kolom"]} peubah</small></h4>
+      <h4>What each game row holds <small>{f["kolom"]} variables</small></h4>
       <ul class="lp-centang">{daftar_utama}</ul>
     </div>
   </div>
@@ -273,26 +274,26 @@ def _dataset(f: dict) -> str:
 
 def _praproses(f: dict) -> str:
     langkah = [
-        ("Pengecekan struktur data",
-         ["Berkas tiap musim dibaca, tanda BOM di nama kolom dibersihkan.",
-          "Kode kolom diseragamkan, misalnya HS menjadi tembakan_kandang.",
-          "Semua musim digabung lalu diurutkan menurut tanggal."],
-         f"{f['kolom']} kolom, {_ribuan(f['laga'])} baris"),
-        ("Kualitas data",
-         [f"{f['kolom_penuh']} kolom inti terisi penuh: skor, tembakan, pelanggaran, pojok, kartu.",
-          f"{f['kolom_tipis']} kolom terisi kurang dari separuh, tidak dipakai sebagai fitur.",
-          "Tembakan tepat yang melebihi total tembakan (tiga baris) dibatasi."],
-         "Tanpa nilai kosong di kolom inti"),
-        ("Konversi tipe data",
-         ["Tanggal dd/mm/yyyy menjadi datetime; baris tanpa tanggal atau tim dibuang.",
-          "Statistik laga menjadi angka, hasil laga menjadi kategori H, D, A.",
-          "Nama klub dari tiap sumber disamakan agar bisa digabung."],
-         "Tanggal, angka, kategori"),
+        ("Structure check",
+         ["Each season file is read and the BOM mark in column names is removed.",
+          "Column codes are standardised, for example HS becomes tembakan_kandang.",
+          "All seasons are merged and sorted by date."],
+         f"{f['kolom']} columns, {_ribuan(f['laga'])} rows"),
+        ("Data quality",
+         [f"{f['kolom_penuh']} core columns are complete: score, shots, fouls, corners, cards.",
+          f"{f['kolom_tipis']} columns are less than half filled and are not used as features.",
+          "Shots on target above total shots (three rows) are capped."],
+         "No missing values in core columns"),
+        ("Type conversion",
+         ["Dates in dd/mm/yyyy become datetimes; rows without a date or team are dropped.",
+          "Match stats become numbers and results become the categories H, D, A.",
+          "Club names from each source are matched so the tables can be joined."],
+         "Dates, numbers, categories"),
         ("Feature engineering",
-         ["Bentuk tim dari sepuluh laga terakhir: tembakan, gol, poin, dan lainnya.",
-          "Rata-rata bergerak tertimbang dan rating Elo tiap klub.",
-          "Hanya laga sebelum tanggal pertandingan yang dipakai, tanpa kebocoran data."],
-         "35 fitur per laga"),
+         ["Team form over the last ten games: shots, goals, points, and more.",
+          "Weighted moving averages and an Elo rating for every club.",
+          "Only games before the match date are used, so nothing leaks from the future."],
+         "35 features per game"),
     ]
     kartu = "".join(
         f'<li class="lp-langkah lp-muncul"><span class="lp-nomor">{i + 1}</span>'
@@ -303,61 +304,59 @@ def _praproses(f: dict) -> str:
     return f'''
 <section class="lp-bagian" id="praproses">
   <div class="lp-kepala lp-muncul">
-    <h2>Data Pipeline.</h2>
-    <p>Empat langkah berurutan sebelum data siap dibaca dashboard dan dipakai melatih model.</p>
+    <h2 class="lp-judul-topeng"><span class="lp-topeng"><span>Data Pipeline.</span></span></h2>
+    <p>Four steps, in order, before the data feeds the dashboard and trains the model.</p>
   </div>
   <ol class="lp-alur">{kartu}</ol>
 </section>'''
 
 
 def _modelling(perbandingan: dict, metrik: dict) -> str:
-    urutan = ["Regresi Poisson", "Regresi logistik", "Random Forest", "LightGBM",
-              "Peluang bandar (pembanding)"]
+    # nama model di berkas perbandingan -> nama tampilan; peluang bandar tidak ditampilkan
+    urutan = {"Regresi Poisson": "Poisson regression", "Regresi logistik": "Logistic regression",
+              "Random Forest": "Random Forest", "LightGBM": "LightGBM"}
     baris = []
-    for nama in urutan:
+    for nama, tampil in urutan.items():
         m = perbandingan.get(nama)
         if not m:
             continue
-        bandar = "bandar" in nama
         akurasi = 100 * m["akurasi_hasil"]
         baris.append(
-            f'<div class="lp-model{" lp-bandar" if bandar else ""}">'
-            f'<span class="lp-model-nama">{escape(nama.replace(" (pembanding)", ""))}</span>'
+            f'<div class="lp-model">'
+            f'<span class="lp-model-nama">{escape(tampil)}</span>'
             f'<span class="lp-model-lajur"><i style="width:{akurasi / 60 * 100:.1f}%"></i></span>'
             f'<b>{_koma(akurasi)}%</b><small>log loss {_koma(m["log_loss"], 3)}</small></div>'
         )
     uji = metrik.get("uji", {})
     laga_uji = uji.get("laga", 480)
-    musim_uji = " dan ".join(metrik.get("musim_uji", ["2025/26", "2026/27"]))
+    musim_uji = " and ".join(metrik.get("musim_uji", ["2025/26", "2026/27"]))
     akurasi_akhir = 100 * uji.get("akurasi_hasil", 0)
-    akurasi_bandar = 100 * uji.get("akurasi_bandar", 0)
     rho = metrik.get("rho", -0.035)
     simulasi = _ribuan(int(metrik.get("simulasi", 20000)))
     poin = [
-        ("Satu regresi per statistik",
-         "Gol, tembakan, tembakan tepat, sepak pojok, pelanggaran, dan kartu, untuk kedua tim."),
-        ("Koreksi Dixon-Coles",
-         f"Peluang skor rendah seperti 0-0 dan 1-1 disesuaikan (ρ = {_koma(rho, 3)})."),
-        ("Latih maju bertahap",
-         "Perkiraan untuk satu musim hanya belajar dari musim-musim sebelumnya."),
-        ("Simulasi sisa musim",
-         f"{simulasi} simulasi untuk peluang juara, empat besar, dan degradasi."),
+        ("One regression per stat",
+         "Goals, shots, shots on target, corners, fouls, and cards, for both teams."),
+        ("Dixon-Coles correction",
+         f"Low scores such as 0-0 and 1-1 are adjusted (ρ = {_koma(rho, 3)})."),
+        ("Walk-forward training",
+         "The forecast for a season only learns from the seasons before it."),
+        ("Rest-of-season simulation",
+         f"{simulasi} simulations for title, top-four, and relegation chances."),
     ]
     poin_html = "".join(f'<div class="lp-poin lp-muncul"><b>{j}</b><p>{t}</p></div>' for j, t in poin)
     return f'''
 <section class="lp-gelap" id="modelling">
   <div class="lp-gelap-kiri lp-muncul">
     <span class="lp-chip lp-chip-terang">Modelling</span>
-    <h2>Memperkirakan skor, bukan sekadar menang atau kalah.</h2>
-    <p>Model utama adalah regresi Poisson yang menduga jumlah gol tiap tim, lalu mengubahnya
-      menjadi matriks peluang skor. Dari situ keluar peluang menang, seri, dan kalah. Akurasinya
-      {_koma(akurasi_akhir)}%; LightGBM dan model lain diuji sebagai pembanding.</p>
-    <p class="lp-catatan">Sepak bola memang sulit ditebak: rata-rata peluang bandar pun hanya
-      tepat {_koma(akurasi_bandar)}% pada laga yang sama.</p>
+    <h2 class="lp-judul-topeng"><span class="lp-topeng"><span>Forecasting the score, not just the winner.</span></span></h2>
+    <p>The main model is a Poisson regression that estimates how many goals each team scores,
+      then turns them into a matrix of scoreline probabilities. Win, draw, and loss chances come
+      from that matrix. It is {_koma(akurasi_akhir)}% accurate; LightGBM and other models were
+      tested for comparison.</p>
   </div>
   <div class="lp-gelap-kanan lp-muncul">
-    <div class="lp-model-kepala"><span>Akurasi hasil laga</span>
-      <small>{laga_uji} laga uji, musim {escape(musim_uji)}</small></div>
+    <div class="lp-model-kepala"><span>Match result accuracy</span>
+      <small>{laga_uji} test games, seasons {escape(musim_uji)}</small></div>
     {"".join(baris)}
   </div>
   <div class="lp-poin-grid">{poin_html}</div>
@@ -370,33 +369,33 @@ def _insight(f: dict) -> str:
   <div class="lp-sorotan lp-muncul">
     <div class="lp-sorotan-teks">
       <b>{_koma(kandang)}%</b>
-      <h3>Kandang masih berpengaruh</h3>
-      <p>Tuan rumah memenangi {_koma(kandang)}% laga, tamu hanya {_koma(tandang)}%. Rata-rata poin
-        per laga {_koma(f["poin_kandang"], 2)} di kandang dan {_koma(f["poin_tandang"], 2)} di tandang.</p>
+      <h3>Home advantage still counts</h3>
+      <p>Home sides win {_koma(kandang)}% of games, visitors only {_koma(tandang)}%. That is
+        {_koma(f["poin_kandang"], 2)} points per game at home against {_koma(f["poin_tandang"], 2)} away.</p>
     </div>
-    <div class="lp-hasil" role="img" aria-label="Kandang menang {_koma(kandang)} persen, seri {_koma(seri)} persen, tandang menang {_koma(tandang)} persen">
+    <div class="lp-hasil" role="img" aria-label="Home win {_koma(kandang)} percent, draw {_koma(seri)} percent, away win {_koma(tandang)} percent">
       <div class="lp-hasil-bar"><i style="flex:{kandang:.1f}"></i><i style="flex:{seri:.1f}"></i><i style="flex:{tandang:.1f}"></i></div>
       <div class="lp-hasil-label">
-        <span style="flex:{kandang:.1f}"><i></i>Kandang menang<b>{_koma(kandang)}%</b></span>
-        <span style="flex:{seri:.1f}"><i></i>Seri<b>{_koma(seri)}%</b></span>
-        <span style="flex:{tandang:.1f}"><i></i>Tandang menang<b>{_koma(tandang)}%</b></span>
+        <span style="flex:{kandang:.1f}"><i></i>Home win<b>{_koma(kandang)}%</b></span>
+        <span style="flex:{seri:.1f}"><i></i>Draw<b>{_koma(seri)}%</b></span>
+        <span style="flex:{tandang:.1f}"><i></i>Away win<b>{_koma(tandang)}%</b></span>
       </div>
     </div>
   </div>'''
     kartu = [
-        (f"{_koma(f['unggul_jeda_menang'])}%", "Unggul saat jeda, biasanya menang",
-         "Tim yang memimpin di babak pertama akhirnya menang di tiga dari empat laga."),
-        (f"{_koma(f['gol_babak2'])}%", "Gol lebih banyak di babak kedua",
-         "Lebih dari separuh gol tercipta setelah jeda, ketika stamina turun dan pemain pengganti masuk."),
-        (f"{f['skor_umum']} gol", "Total skor paling sering",
-         f"{_koma(f['skor_umum_persen'])}% laga berakhir dengan total {f['skor_umum']} gol; "
-         f"rata-rata {_koma(f['gol_per_laga'], 2)} gol per laga."),
-        (f"{_koma(f['konversi'])}%", "Tembakan yang jadi gol",
-         "Hanya sekitar satu dari sembilan tembakan berbuah gol. Ketajaman membedakan klub papan atas."),
-        (f"{_koma(f['langgar_awal'])} → {_koma(f['langgar_akhir'])}", "Permainan makin bersih",
-         f"Pelanggaran per tim per laga turun dari musim {f['musim_penuh_awal']} ke {f['musim_penuh_akhir']}."),
-        (f"{f['gelar']} gelar", f"{escape(f['juara'])} paling sering juara",
-         f"Dari {f['musim_selesai']} musim yang sudah selesai, gelar terkumpul di segelintir klub."),
+        (f"{_koma(f['unggul_jeda_menang'])}%", "Ahead at half time, usually wins",
+         "The team leading at the break goes on to win three games out of four."),
+        (f"{_koma(f['gol_babak2'])}%", "More goals after the break",
+         "Over half of all goals come in the second half, as legs tire and substitutes come on."),
+        (f"{f['skor_umum']} goals", "Most common total",
+         f"{_koma(f['skor_umum_persen'])}% of games end with {f['skor_umum']} goals in total; "
+         f"the average is {_koma(f['gol_per_laga'], 2)} per game."),
+        (f"{_koma(f['konversi'])}%", "Shots that become goals",
+         "Only about one shot in nine is scored. Finishing is what sets the top clubs apart."),
+        (f"{_koma(f['langgar_awal'])} → {_koma(f['langgar_akhir'])}", "A cleaner game",
+         f"Fouls per team per game fell between {f['musim_penuh_awal']} and {f['musim_penuh_akhir']}."),
+        (f"{f['gelar']} titles", f"{escape(f['juara'])} have won the most",
+         f"Across {f['musim_selesai']} completed seasons, the title has stayed with a handful of clubs."),
     ]
     isi = "".join(
         f'<div class="lp-insight lp-muncul"><b>{angka}</b><h3>{judul}</h3><p>{teks}</p></div>'
@@ -405,8 +404,8 @@ def _insight(f: dict) -> str:
     return f'''
 <section class="lp-bagian" id="insight">
   <div class="lp-kepala lp-muncul">
-    <h2>Key Insight.</h2>
-    <p>Temuan utama dari {f["musim"]} musim data, semuanya bisa ditelusuri lagi di dashboard.</p>
+    <h2 class="lp-judul-topeng"><span class="lp-topeng"><span>Key Insight.</span></span></h2>
+    <p>The main findings from {f["musim"]} seasons of data, each one traceable in the dashboard.</p>
   </div>
   {utama}
   <div class="lp-insight-grid">{isi}</div>

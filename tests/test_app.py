@@ -8,7 +8,7 @@ from inti.sesi import AKAR, JALUR_DATA, keterangan_cakupan, skuad_klub
 
 def test_empat_halaman_dengan_urutan_tetap():
     # Match Prediction dan Analisis Liga digabung menjadi Match Analysis
-    assert list(HALAMAN) == ["Overview", "Match Analysis", "Match History", "Team Styles"]
+    assert list(HALAMAN) == ["Overview", "Match Analysis", "Team Styles", "History"]
 
 
 def test_nama_halaman_tanpa_ikon_dan_tanpa_huruf_kapital_seluruhnya():

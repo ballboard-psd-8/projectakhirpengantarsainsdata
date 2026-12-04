@@ -226,6 +226,25 @@ ANGGOTA = [
 ]
 
 
+def kerangka(jenis: str = "dasbor") -> str:
+    """Skeleton yang menutupi area halaman selama skrip berjalan.
+
+    Ditulis lebih dulu, lalu dihapus setelah halaman selesai digambar. CSS-nya (tema.css,
+    .kerangka) membuatnya tak terlihat selama satu detik pertama: proses yang selesai lebih
+    cepat dari itu cukup tampil sebagai halaman kosong, yang lebih lama menampilkan skeleton.
+    """
+    if jenis == "landing":
+        isi = ('<div class="kr-baris kr-nav"></div><div class="kr-hero"></div>'
+               '<div class="kr-grid kr-empat">' + '<div class="kr-kotak"></div>' * 4 + '</div>')
+    else:
+        isi = ('<div class="kr-kepala"><i class="kr-bulat"></i><div><i class="kr-teks kr-lebar"></i>'
+               '<i class="kr-teks"></i></div></div>'
+               '<div class="kr-grid kr-empat">' + '<div class="kr-kotak kr-pendek"></div>' * 4 + '</div>'
+               '<div class="kr-grid kr-dua">' + '<div class="kr-kotak"></div>' * 2 + '</div>'
+               '<div class="kr-kotak kr-lebar-penuh"></div>')
+    return f'<div class="kerangka kerangka-{jenis}" aria-hidden="true">{isi}</div>'
+
+
 def kaki_kelompok(kelas: str) -> str:
     """"© Kelompok 8"; arahkan kursor (atau fokus dengan Tab) untuk melihat anggota.
 

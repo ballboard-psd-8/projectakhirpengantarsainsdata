@@ -24,8 +24,8 @@ def test_bagian_landing_memuat_isi_yang_diminta():
     f = fakta(df)
     perbandingan, metrik = _model()
     html = _overview() + _dataset(f) + _praproses(f) + _modelling(perbandingan, metrik) + _insight(f)
-    for teks in ["football-data.co.uk", "Pengecekan struktur data", "Kualitas data",
-                 "Konversi tipe data", "Feature engineering", "Regresi Poisson", "Dixon-Coles"]:
+    for teks in ["football-data.co.uk", "Structure check", "Data quality",
+                 "Type conversion", "Feature engineering", "Poisson regression", "Dixon-Coles"]:
         assert teks in html, teks
     # tombol tab mengarah ke tautan yang dibaca app.py
     for tujuan in ["?buka=overview", "?buka=analisis", "?buka=history"]:
@@ -41,9 +41,9 @@ def test_judul_bagian_dan_satu_tombol_masuk():
     for judul in ["Explore Football Through Data.", "Behind the Numbers", "Data Pipeline", "Key Insight"]:
         assert judul in html, judul
     assert "Sumber pelengkap" not in html and "E0.csv" not in html
-    # tombol "Buka Dashboard" hanya di navigasi kanan atas
+    # tombol "Open Dashboard" hanya di navigasi kanan atas
     halaman = _nav("") + _hero(f, "") + html
-    assert halaman.count("Buka Dashboard") == 1
+    assert halaman.count("Open Dashboard") == 1
     # tiap kartu tab punya foto
     assert html.count('<span class="lp-foto"><img src="data:image/webp;base64,') == 4
     assert "?buka=gaya" in html and "Team Styles" in html
@@ -53,6 +53,8 @@ def test_tautan_landing_cocok_dengan_pintu_app():
     import app
     assert set(app.PINTU) == {"overview", "analisis", "history", "gaya"}
     assert set(app.PINTU.values()) == set(app.HALAMAN)
+    # urutan tab dashboard sama dengan urutan kartu tab di landing page
+    assert list(app.HALAMAN) == ["Overview", "Match Analysis", "Team Styles", "History"]
 
 
 def test_kaki_landing_memuat_kelompok_dan_tidak_tersembunyi():
@@ -64,3 +66,11 @@ def test_kaki_landing_memuat_kelompok_dan_tidak_tersembunyi():
     assert "&copy; " in h and "Group 8" in h
     for nama, nim in ANGGOTA:
         assert nim in h
+
+
+def test_landing_tanpa_peluang_bandar_di_model_dan_urutan_kartu():
+    perbandingan, metrik = _model()
+    html = _modelling(perbandingan, metrik)
+    assert "bandar" not in html.lower() and "bookmaker" not in html.lower()
+    kartu = _overview()
+    assert kartu.index("?buka=gaya") < kartu.index("?buka=history")

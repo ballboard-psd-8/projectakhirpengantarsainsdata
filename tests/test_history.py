@@ -38,3 +38,25 @@ def test_bentuk_permainan_sepuluh_hasil(df):
     b = bentuk_permainan(df, "Arsenal")
     assert len(b) == 10
     assert set(b) <= {"M", "S", "K"}
+
+
+def test_insight_pertemuan_hanya_memakai_angka_di_halaman():
+    import re
+
+    from halaman.history import (_duel, _kandang_tandang, _posisi_seri, _sorotan,
+                                 insight_pertemuan)
+    from inti.data import muat_pertandingan
+    from inti.sesi import JALUR_DATA
+    df = muat_pertandingan(str(JALUR_DATA))
+    for klub, lawan in [("Arsenal", "Aston Villa"), ("Man City", "Liverpool"), ("Arsenal", "Coventry")]:
+        halaman = (_duel(df, klub, lawan, "#157D7B") + _kandang_tandang(df, klub, lawan, "#157D7B", "#8FA6B0")
+                   + _sorotan(df, klub, lawan))
+        # angka hitung di kepala duel ditulis sebagai teks tersembunyi untuk pembaca layar
+        angka_halaman = set(re.findall(r"\d+", re.sub(r"<[^>]+>", " ", halaman)))
+        for kalimat in insight_pertemuan(df, klub, lawan):
+            for angka in re.findall(r"\d+", re.sub(r"<[^>]+>", " ", kalimat)):
+                assert angka in angka_halaman, (klub, lawan, angka, kalimat)
+    assert "never met" in insight_pertemuan(df, "Arsenal", "Klub Fiktif")[0]
+    # label "Draw" di tengah ruas seri, dijepit supaya tidak menabrak ujung
+    assert _posisi_seri(5, 2, 3) == 60.0
+    assert _posisi_seri(0, 1, 9) == 25.0 and _posisi_seri(9, 1, 0) == 75.0

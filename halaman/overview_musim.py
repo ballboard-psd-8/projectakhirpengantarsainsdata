@@ -7,7 +7,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from gaya.komponen import logo_kecil
+from gaya.komponen import LOGO_SEDANG, angka_hitung, atribut_logo, logo_kecil
+from inti.klub import logo_klub, singkatan
 from halaman.klasemen_liga import JALUR_JADWAL, MUSIM_BERJALAN, _tgl
 from inti.model import prediksi_ensemble
 from inti.sesi import AKAR
@@ -41,7 +42,9 @@ def _baca(jalur: str, tanggal: bool = False) -> pd.DataFrame:
 def _xg(sub: pd.DataFrame, sisi: str) -> pd.Series:
     asli = sub[f"xg_{sisi}"] if f"xg_{sisi}" in sub else pd.Series(index=sub.index, dtype=float)
     api = sub[f"xg_api_{sisi}"] if f"xg_api_{sisi}" in sub else pd.Series(index=sub.index, dtype=float)
-    return asli.fillna(api)
+    # 2025/26 hanya punya xG dari BBC
+    bbc = sub[f"xg_bbc_{sisi}"] if f"xg_bbc_{sisi}" in sub else pd.Series(index=sub.index, dtype=float)
+    return asli.fillna(api).fillna(bbc)
 
 
 def tabel_klub(df: pd.DataFrame, musim: str = MUSIM_BERJALAN) -> pd.DataFrame:
@@ -89,7 +92,7 @@ def kpi_klub(df: pd.DataFrame, klub: str, musim: str = MUSIM_BERJALAN) -> str:
         kelas = "atas" if rank <= 4 else "bawah" if rank > n - 4 else ""
         bagian.append(
             f'<div class="kpi-sel kpi-lengkap"><div class="label">{label}</div><div class="kpi-baris">'
-            f'<div class="nilai">{_koma(r[kol], d)}<small>{akhir}</small></div>'
+            f'<div class="nilai">{angka_hitung(r[kol], d)}<small>{akhir}</small></div>'
             f'<div class="kpi-peringkat {kelas}">#{rank}<small> of {n}</small></div></div>'
             f'<div class="kpi-liga">league {_koma(t[kol].mean(), d)}{akhir}</div></div>')
     return '<div class="kpi">' + "".join(bagian) + "</div>"
@@ -109,7 +112,23 @@ def proyeksi_klub(klub: str) -> str:
     posisi = f"{bawah}–{atas}" if atas != bawah else f"{bawah}"
     isi = (bar + f'<div class="ov-poin">Projected points: <b>{round(r.poin_harapan)}</b> · '
            f'Projected finish: <b>{posisi}</b></div>')
-    return _kartu("End of season", "Based on simulating the rest of the season", isi)
+    return _kartu("End of season", "Based on simulating the rest of the season", f'<div class="ov-proyeksi">{isi}</div>')
+
+
+
+# Dua grafik per klub (League position, Goals vs xG) bersebelahan: tinggi total sama, termasuk
+# legenda Goals vs xG yang ditulis sebagai HTML di tengah bawah grafik.
+TINGGI_GRAFIK = 260
+TINGGI_LEGENDA = 28
+
+
+def _gaya_grafik(grafik: alt.LayerChart, tinggi: int) -> alt.LayerChart:
+    """Ukuran pas ke kotak (autosize fit, termasuk sumbu) dan gaya sumbu yang tipis."""
+    return grafik.properties(height=tinggi, autosize=alt.AutoSizeParams(type="fit", contains="padding")).configure(
+        background="transparent", padding={"left": 0, "right": 8, "top": 8, "bottom": 0}).configure_view(
+        stroke=None).configure_axis(
+        labelColor="#65736C", titleColor="#65736C", gridColor="#EEF1EC", domain=False, ticks=False,
+        labelPadding=8, titleFontWeight=400, titlePadding=8).configure_axisX(grid=False)
 
 
 def gol_vs_xg(df: pd.DataFrame, klub: str, musim: str = MUSIM_BERJALAN) -> None:
@@ -119,28 +138,41 @@ def gol_vs_xg(df: pd.DataFrame, klub: str, musim: str = MUSIM_BERJALAN) -> None:
         return
     kandang = sub.tim_kandang == klub
     d = pd.DataFrame({"laga": range(1, len(sub) + 1),
-                      "Gol": sub.gol_kandang.where(kandang, sub.gol_tandang).cumsum().to_numpy(),
+                      "Goals": sub.gol_kandang.where(kandang, sub.gol_tandang).cumsum().to_numpy(),
                       "xG": _xg(sub, "kandang").where(kandang, _xg(sub, "tandang")).cumsum().to_numpy()})
     if d.xG.isna().all():
         return
-    selisih = d.Gol.iloc[-1] - d.xG.iloc[-1]
+    selisih = d.Goals.iloc[-1] - d.xG.iloc[-1]
     nada = (" · Scoring above their xG" if selisih > 1.5
             else " · Wasting chances" if selisih < -1.5 else "")
     st.markdown(f'<div class="ov-judul-grafik"><b>Goals vs xG</b>'
-                f'<span>{int(d.Gol.iloc[-1])} gol dari xG {_koma(d.xG.iloc[-1], 1)}{nada}</span></div>', unsafe_allow_html=True)
+                f'<span>Cumulative by game: {int(d.Goals.iloc[-1])} goals from {_koma(d.xG.iloc[-1], 1)} xG{nada}</span></div>', unsafe_allow_html=True)
     panjang = d.melt("laga", var_name="seri", value_name="nilai")
-    grafik = alt.Chart(panjang).mark_line(point=True, strokeWidth=2.5).encode(
-        x=alt.X("laga:Q", title="Game", axis=alt.Axis(tickMinStep=1)),
-        y=alt.Y("nilai:Q", title=None),
-        color=alt.Color("seri:N", title=None, scale=alt.Scale(domain=["Gol", "xG"], range=["#0F766E", "#94A3B8"]),
-                        legend=alt.Legend(orient="top-left")),
-        strokeDash=alt.StrokeDash("seri:N", legend=None,
-                                  scale=alt.Scale(domain=["Gol", "xG"], range=[[1, 0], [5, 4]])),
-        tooltip=["laga", "seri", alt.Tooltip("nilai:Q", format=".1f")]).properties(height=220).configure(
-        background="transparent").configure_view(stroke=None).configure_axis(
-        labelColor="#65736C", titleColor="#65736C", gridColor="#E1E6DF", domainColor="#CFD6CC",
-        tickColor="#CFD6CC").configure_legend(labelColor="#0E1F18")
+    warna = alt.Scale(domain=["Goals", "xG"], range=["#0F766E", "#94A3B8"])
+    garis_putus = alt.Scale(domain=["Goals", "xG"], range=[[1, 0], [6, 4]])
+    x = alt.X("laga:Q", title=None, axis=alt.Axis(tickMinStep=1))
+    y = alt.Y("nilai:Q", title=None)
+    # area tipis di bawah garis gol, garis halus tanpa titik, titik hanya di laga terakhir
+    area = alt.Chart(d).mark_area(interpolate="monotone", line=False, color=alt.Gradient(
+        gradient="linear", x1=1, x2=1, y1=1, y2=0,
+        stops=[alt.GradientStop(color="rgba(15,118,110,0)", offset=0),
+               alt.GradientStop(color="rgba(15,118,110,0.18)", offset=1)])).encode(x=x, y="Goals:Q")
+    garis = alt.Chart(panjang).mark_line(interpolate="monotone", strokeWidth=2.5, strokeCap="round").encode(
+        x=x, y=y,
+        color=alt.Color("seri:N", title=None, scale=warna, legend=None),
+        strokeDash=alt.StrokeDash("seri:N", title=None, scale=garis_putus, legend=None))
+    akhir = alt.Chart(panjang[panjang.laga == panjang.laga.max()]).mark_point(
+        filled=True, size=70, opacity=1, stroke="#FFFFFF", strokeWidth=2).encode(
+        x=x, y=y, color=alt.Color("seri:N", scale=warna, legend=None))
+    sorot = alt.selection_point(fields=["laga"], nearest=True, on="pointerover", empty=False, clear="pointerout")
+    pemandu = alt.Chart(d).mark_rule(color="#CFD6CC").encode(
+        x=x, opacity=alt.condition(sorot, alt.value(1), alt.value(0)),
+        tooltip=[alt.Tooltip("laga:Q", title="Game"), alt.Tooltip("Goals:Q", title="Goals"),
+                 alt.Tooltip("xG:Q", title="xG", format=".1f")]).add_params(sorot)
+    grafik = _gaya_grafik(alt.layer(area, garis, pemandu, akhir), TINGGI_GRAFIK - TINGGI_LEGENDA)
     st.altair_chart(grafik, use_container_width=True)
+    st.markdown('<div class="ov-legenda"><span><i class="garis"></i>Goals</span>'
+                '<span><i class="putus"></i>xG</span></div>', unsafe_allow_html=True)
 
 
 def laga_berikut(klub: str, n: int = 5) -> str:
@@ -171,8 +203,10 @@ def laga_berikut(klub: str, n: int = 5) -> str:
                      f'</span>{peluang}</a>')
     if not baris:
         return ""
-    kepala = '<div class="ov-jadwal ov-jadwal-kepala"><span></span><b>Win</b></div>'
-    return _kartu(f"Next {len(baris)} games", f"About {round(total)} points expected", kepala + "".join(baris))
+    # label kolom "Win" di baris keterangan (kanan) supaya daftar mulai tepat di bawah judul
+    return (f'<div class="kartu"><div class="judul">Next {len(baris)} games</div>'
+            f'<div class="ket ov-ket-baris"><span>About {round(total)} points expected</span><span>Win</span></div>'
+            f'<div class="isi"><div class="ov-isi"><div class="ov-mendatang">{"".join(baris)}</div></div></div></div>')
 
 
 # ---------------------------------------------------------------- tampilan liga
@@ -313,11 +347,15 @@ def form_guide(df: pd.DataFrame, n: int = 5, musim: str = MUSIM_BERJALAN) -> str
     return _kartu("Form guide", "Points from the last 5 games", isi)
 
 
-def posisi_per_pekan(df: pd.DataFrame, klub: str, musim: str = MUSIM_BERJALAN) -> None:
-    """Posisi klasemen klub setelah setiap pekan musim ini."""
+@st.cache_data(show_spinner=False)
+def _posisi_klub(jalur: str, klub: str, musim: str) -> pd.DataFrame | None:
+    """Posisi klasemen klub setelah tiap laganya. Menghitung ulang klasemen untuk setiap laga
+    itu mahal, jadi hasilnya disimpan per klub dan musim."""
+    from inti.data import muat_pertandingan
+    df = muat_pertandingan(jalur)
     sub = df[df.musim == musim].sort_values("tanggal")
     if sub.empty or klub not in set(sub.tim_kandang) | set(sub.tim_tandang):
-        return
+        return None
     klub_semua = sorted(set(sub.tim_kandang) | set(sub.tim_tandang))
     tanggal_klub = sub[(sub.tim_kandang == klub) | (sub.tim_tandang == klub)].tanggal.tolist()
     baris = []
@@ -335,17 +373,40 @@ def posisi_per_pekan(df: pd.DataFrame, klub: str, musim: str = MUSIM_BERJALAN) -
         urut = sorted(klub_semua, key=lambda k: (-tab[k][0], -tab[k][1], -tab[k][2], k))
         baris.append({"laga": i, "posisi": urut.index(klub) + 1})
     d = pd.DataFrame(baris)
+    return d
+
+
+def posisi_per_pekan(df: pd.DataFrame, klub: str, musim: str = MUSIM_BERJALAN) -> None:
+    """Posisi klasemen klub setelah setiap pekan musim ini."""
+    from inti.sesi import JALUR_DATA
+    d = _posisi_klub(str(JALUR_DATA), klub, musim)
+    if d is None:
+        return
     st.markdown(f'<div class="ov-judul-grafik"><b>League position</b>'
                 f'<span>{escape(klub)} after each game of {escape(musim)}</span></div>', unsafe_allow_html=True)
-    grafik = alt.Chart(d).mark_line(point=True, strokeWidth=2.5, color="#157D7B").encode(
-        x=alt.X("laga:Q", title="Game", axis=alt.Axis(tickMinStep=1)),
-        y=alt.Y("posisi:Q", title=None, scale=alt.Scale(domain=[20, 1], nice=False),
-                axis=alt.Axis(values=[1, 4, 8, 12, 17, 20])),
-        tooltip=[alt.Tooltip("laga:Q", title="Game"), alt.Tooltip("posisi:Q", title="Position")],
-    ).properties(height=220).configure(background="transparent").configure_view(stroke=None).configure_axis(
-        labelColor="#65736C", titleColor="#65736C", gridColor="#E1E6DF", domainColor="#CFD6CC",
-        tickColor="#CFD6CC")
+    x = alt.X("laga:Q", title=None, axis=alt.Axis(tickMinStep=1))
+    y = alt.Y("posisi:Q", title=None, scale=alt.Scale(domain=[20, 1], nice=False),
+              axis=alt.Axis(values=[1, 4, 8, 12, 17, 20]))
+    # area dari garis ke dasar klasemen, garis halus, titik hanya di laga terakhir
+    area = alt.Chart(d).mark_area(interpolate="monotone", color=alt.Gradient(
+        gradient="linear", x1=1, x2=1, y1=1, y2=0,
+        stops=[alt.GradientStop(color="rgba(21,125,123,0)", offset=0),
+               alt.GradientStop(color="rgba(21,125,123,0.16)", offset=1)])).encode(
+        x=x, y=y, y2=alt.datum(20))
+    garis = alt.Chart(d).mark_line(interpolate="monotone", strokeWidth=2.5, strokeCap="round",
+                                   color="#157D7B").encode(x=x, y=y)
+    akhir = alt.Chart(d.tail(1)).mark_point(filled=True, size=70, opacity=1, color="#157D7B",
+                                            stroke="#FFFFFF", strokeWidth=2).encode(x=x, y=y)
+    sorot = alt.selection_point(fields=["laga"], nearest=True, on="pointerover", empty=False, clear="pointerout")
+    pemandu = alt.Chart(d).mark_rule(color="#CFD6CC").encode(
+        x=x, opacity=alt.condition(sorot, alt.value(1), alt.value(0)),
+        tooltip=[alt.Tooltip("laga:Q", title="Game"), alt.Tooltip("posisi:Q", title="Position")]).add_params(sorot)
+    # tinggi sama dengan grafik Goals vs xG dan legenda setinggi legendanya, supaya sumbu x
+    # kedua grafik sejajar
+    grafik = _gaya_grafik(alt.layer(area, garis, pemandu, akhir), TINGGI_GRAFIK - TINGGI_LEGENDA)
     st.altair_chart(grafik, use_container_width=True)
+    st.markdown('<div class="ov-legenda"><span><i class="garis posisi"></i>Position</span>'
+                '<span><b class="titik"></b>After the last game</span></div>', unsafe_allow_html=True)
 
 
 
@@ -382,10 +443,16 @@ def ringkasan_musim(df: pd.DataFrame, musim: str) -> str:
         return "".join(f'<div class="ov-jadwal"><span>{i}. {_logo(r.klub)} {escape(r.klub)}</span><b>{r.poin} pts</b></div>'
                        for i, r in enumerate(bagian.itertuples(), awal))
     juara = papan.iloc[0]
+    jalur = logo_klub(juara.klub)
+    logo_juara = (f'<img {atribut_logo(str(jalur), LOGO_SEDANG)} alt="">' if jalur is not None
+                  else f'<span class="kode-kecil">{escape(singkatan(juara.klub))}</span>')
     kartu = [
+        # tata letak: juara besar di tengah kartu, runner-up di pita bawah
         _kartu("Champions", f"{juara.poin} points, {juara.menang} wins",
-               f'<div class="ov-juara">{_logo(juara.klub)}<b>{escape(juara.klub)}</b></div>'
-               f'<div class="ov-jadwal"><span>Runners-up: {_logo(papan.klub[1])} {escape(papan.klub[1])}</span>'
+               f'<div class="ov-juara"><span class="ov-juara-logo">{logo_juara}</span>'
+               f'<b>{escape(juara.klub)}</b></div>'
+               f'<div class="ov-runner">{_logo(papan.klub[1])}'
+               f'<span><small>Runners-up</small>{escape(papan.klub[1])}</span>'
                f'<b>{papan.poin[1]} pts</b></div>'),
         _kartu("Top four", "", daftar(papan.head(4), 1)),
         _kartu("Relegated", "", daftar(papan.tail(3), len(papan) - 2)),

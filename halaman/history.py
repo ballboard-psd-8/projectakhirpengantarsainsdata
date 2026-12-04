@@ -2,7 +2,6 @@
 from html import escape
 from urllib.parse import quote
 
-import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -295,9 +294,10 @@ def _lima_terakhir(df: pd.DataFrame, klub: str, lawan: str) -> str:
     semua = _hasil_semua(df, klub, lawan).tail(5)
     if semua.empty:
         return ""
+    # lencana polos tanpa kartu keterangan saat disorot
     huruf = {"M": "W", "S": "D", "K": "L"}
-    bulat = "".join(f'<span class="{r.h}" title="{_tgl(r.tanggal)}: {int(r.gol_kandang)}-{int(r.gol_tandang)}">'
-                    f'{huruf[r.h]}</span>' for r in semua.itertuples())
+    bulat = "".join(f'<span class="{r.h}" style="--i:{i}">{huruf[r.h]}</span>'
+                    for i, r in enumerate(semua.itertuples()))
     return (f'<div class="duel-lima"><small>Last {len(semua)} meetings for {escape(klub)}</small>'
             f'<div class="bentuk">{bulat}</div></div>')
 
@@ -361,9 +361,13 @@ def _sorotan(df: pd.DataFrame, klub: str, lawan: str) -> str:
 
     total = semua.gol_a + semua.gol_b
     r = semua.loc[total.idxmax()]
+    # nama klub disingkat (ARS, AST, ...) bila keduanya terlalu panjang untuk satu baris kartu
+    k_, t_ = r.tim_kandang, r.tim_tandang
+    if len(k_) + len(t_) > 16:
+        k_, t_ = singkatan(k_), singkatan(t_)
     isi.append(kartu("Most goals in a game", f'{int(total.max())} goals',
-                     f'{escape(r.tim_kandang)} {int(r.gol_kandang)}-{int(r.gol_tandang)} '
-                     f'{escape(r.tim_tandang)}, {_tgl(r.tanggal)}', len(isi)))
+                     f'{escape(k_)} {int(r.gol_kandang)}-{int(r.gol_tandang)} '
+                     f'{escape(t_)}, {_tgl(r.tanggal)}', len(isi)))
 
     hasil = list(semua.h)
     n_a, i_a = _runtun(hasil, lambda h: h != "K")
@@ -374,6 +378,15 @@ def _sorotan(df: pd.DataFrame, klub: str, lawan: str) -> str:
     rentang = f"{awal}" if awal == akhir else f"{awal} to {akhir}"
     isi.append(kartu("Longest unbeaten run", f'{n} games', f'{escape(nama)}, {rentang}', len(isi)))
     return f'<div class="h2h-sorotan">{"".join(isi)}</div>'
+
+
+def _posisi_seri(menang: int, seri: int, kalah: int) -> float:
+    """Posisi (persen) titik tengah ruas seri pada batang, untuk meletakkan label "Draw".
+
+    Dijepit 25-75% supaya label seri tidak menabrak label kedua klub di ujung batang.
+    """
+    total = (menang + seri + kalah) or 1
+    return min(max(100 * (menang + seri / 2) / total, 25.0), 75.0)
 
 
 def _kandang_tandang(df: pd.DataFrame, klub: str, lawan: str, aksen: str, warna_lawan: str) -> str:
@@ -391,7 +404,8 @@ def _kandang_tandang(df: pd.DataFrame, klub: str, lawan: str, aksen: str, warna_
             f'<div class="kt-h2h"><div class="kt-h2h-kepala">{logo_kecil(tuan)}<b>At {escape(tuan)}</b>'
             f'<span>{len(sub)} games</span></div>'
             f'<div class="kt-h2h-batang">{batang}</div>'
-            f'<div class="kt-h2h-angka"><span>{escape(singkatan(klub))} {m}</span><span>Draw {s_}</span>'
+            f'<div class="kt-h2h-angka"><span>{escape(singkatan(klub))} {m}</span>'
+            f'<span class="tengah" style="left:{_posisi_seri(m, s_, k):.1f}%">Draw {s_}</span>'
             f'<span>{escape(singkatan(lawan))} {k}</span></div>'
             f'<small>Goals {int(sub.gol_a.sum())}-{int(sub.gol_b.sum())} for {escape(klub)}</small></div>')
     if not baris:
@@ -400,30 +414,84 @@ def _kandang_tandang(df: pd.DataFrame, klub: str, lawan: str, aksen: str, warna_
             f'<span>Who wins where</span></div>{"".join(baris)}</div>')
 
 
-def _grafik_musim(df: pd.DataFrame, klub: str, lawan: str, aksen: str, warna_lawan: str):
-    """Batang bertumpuk: hasil pertemuan per musim."""
-    semua = _hasil_semua(df, klub, lawan)
+def insight_pertemuan(df: pd.DataFrame, klub: str, lawan: str) -> list[str]:
+    """Insight pertemuan dua klub: membaca pola, bukan sekadar membacakan angka.
+
+    Paling banyak tiga kalimat: siapa yang menguasai laga ini (kepala duel), pengaruh
+    kandang, dan gol di kedua kandang (kartu "Home and away"). Setiap kalimat hanya mengutip
+    angka yang sudah tampil di halaman; perbandingan dipakai untuk menarik kesimpulan.
+    """
+    semua = _hasil_semua(df, klub, lawan).reset_index(drop=True)
+    k, t = f"<b>{escape(klub)}</b>", f"<b>{escape(lawan)}</b>"
     if semua.empty:
-        return None
-    nama = {"M": f"{klub} win", "S": "Draw", "K": f"{lawan} win"}
-    data = semua.assign(hasil_label=semua.h.map(nama), urut=semua.h.map({"M": 0, "S": 1, "K": 2}))
-    data["musim_pendek"] = data.musim.str[2:]
-    return (alt.Chart(data).mark_bar(cornerRadius=2, size=14)
-            .encode(x=alt.X("musim_pendek:N", title=None, sort=None, axis=alt.Axis(labelAngle=-45)),
-                    y=alt.Y("count():Q", title=None, axis=alt.Axis(values=[0, 1, 2], format="d")),
-                    color=alt.Color("hasil_label:N", title=None,
-                                    scale=alt.Scale(domain=list(nama.values()),
-                                                    range=[aksen, "#B8C4C9", warna_lawan]),
-                                    legend=alt.Legend(orient="top")),
-                    order=alt.Order("urut:Q"),
-                    tooltip=[alt.Tooltip("musim:N", title="Season"),
-                             alt.Tooltip("hasil_label:N", title="Result"),
-                             alt.Tooltip("count():Q", title="Games")])
-            .properties(height=200, background="transparent")
-            .configure_view(strokeWidth=0)
-            .configure_axis(labelColor="#65736C", titleColor="#65736C", gridColor="#E1E6DF",
-                            domainColor="#CFD6CC", tickColor="#CFD6CC", labelFont="inherit")
-            .configure_legend(labelColor="#0E1F18", symbolType="circle"))
+        return [f"{k} and {t} have never met in the Premier League, so there is no history to read yet."]
+    isi = []
+
+    # 1. siapa yang menguasai laga ini (kepala duel)
+    rekor = rekor_pertemuan(df, klub, lawan)
+    m, s_, kl, total = rekor["menang"], rekor["seri"], rekor["kalah"], rekor["total"]
+    if total < 4:
+        isi.append(f"Only {total} meetings so far, too few to call a clear pattern in this fixture.")
+    elif max(m, kl) >= 2 * max(min(m, kl), 1):
+        kuat, lemah = (k, t) if m > kl else (t, k)
+        isi.append(f"{kuat} clearly dominate this fixture: {max(m, kl)} wins against {min(m, kl)} "
+                   f"for {lemah}, so {kuat} usually go in as the stronger side.")
+    elif m != kl:
+        kuat = k if m > kl else t
+        isi.append(f"{kuat} have the edge ({max(m, kl)} wins to {min(m, kl)}), but not by much; "
+                   f"this fixture is fairly competitive.")
+    else:
+        isi.append(f"Perfectly balanced at {m} wins each, so neither side can count on history here.")
+
+    # 2. pengaruh kandang (kartu Home and away)
+    di_kandang = semua[semua.tim_kandang == klub]
+    di_tandang = semua[semua.tim_kandang == lawan]
+    # kesimpulan soal kandang dan gol baru bermakna bila tiap tempat punya cukup laga
+    if len(di_kandang) >= 2 and len(di_tandang) >= 2 and total >= 4:
+        mk, mt = int((di_kandang.h == "M").sum()), int((di_tandang.h == "M").sum())
+        lk, lt = int((di_kandang.h == "K").sum()), int((di_tandang.h == "K").sum())
+        klub_lebih_baik_di_kandang = mk / len(di_kandang) > mt / len(di_tandang)
+        lawan_lebih_baik_di_kandang = lt / len(di_tandang) > lk / len(di_kandang)
+        if klub_lebih_baik_di_kandang and lawan_lebih_baik_di_kandang:
+            isi.append(f"Both sides win more often on home soil ({k} {mk} of {len(di_kandang)} at home, "
+                       f"{t} {lt} of {len(di_tandang)} at home), so venue likely shapes the result.")
+        elif klub_lebih_baik_di_kandang:
+            isi.append(f"Home helps {k} ({mk} wins in {len(di_kandang)} at home against {mt} in "
+                       f"{len(di_tandang)} away), while {t} do no better at their own ground.")
+        elif lawan_lebih_baik_di_kandang:
+            isi.append(f"{t} are tougher at home ({lt} wins there against {lk} away), while {k} "
+                       f"fare about the same anywhere, so the away trip is the harder test for {k}.")
+        else:
+            isi.append(f"Venue barely matters: {k} win {mk} of {len(di_kandang)} at home and "
+                       f"{mt} of {len(di_tandang)} away, so the stronger side tends to win anywhere.")
+
+        # 3. gol: siapa yang lebih tajam di kedua tempat
+        ga_k, gb_k = int(di_kandang.gol_a.sum()), int(di_kandang.gol_b.sum())
+        ga_t, gb_t = int(di_tandang.gol_a.sum()), int(di_tandang.gol_b.sum())
+        if ga_k > gb_k and ga_t > gb_t:
+            isi.append(f"{k} outscore {t} at both grounds ({ga_k}-{gb_k} and {ga_t}-{gb_t}), "
+                       f"so their edge comes from attacking quality, not just home support.")
+        elif ga_k < gb_k and ga_t < gb_t:
+            isi.append(f"{t} outscore {k} at both grounds ({gb_k}-{ga_k} and {gb_t}-{ga_t}), "
+                       f"a sign of a consistent gap in attacking quality.")
+        elif ga_k > gb_k and ga_t < gb_t:
+            isi.append(f"Goals follow the venue ({ga_k}-{gb_k} at {escape(klub)}, {ga_t}-{gb_t} at "
+                       f"{escape(lawan)}): each side scores more at home, which again points to "
+                       f"home advantage.")
+        else:
+            isi.append(f"Neither side is consistently sharper in front of goal ({ga_k}-{gb_k} at "
+                       f"{escape(klub)}, {ga_t}-{gb_t} at {escape(lawan)}), so goals have been hard "
+                       f"to call in this fixture.")
+
+    return isi
+
+
+def _blok_insight(df: pd.DataFrame, klub: str, lawan: str) -> str:
+    """Kartu insight dengan gaya catatan di Match Analysis."""
+    isi = "".join(f'<div style="--i:{i}"><i></i><span>{t}</span></div>'
+                  for i, t in enumerate(insight_pertemuan(df, klub, lawan)))
+    return (f'<div class="blok blok-insight" style="--urutan:3"><div class="blok-judul"><b>Insight</b>'
+            f'<span>What the history suggests</span></div><div class="catatan">{isi}</div></div>')
 
 
 def tampil() -> None:
@@ -436,7 +504,7 @@ def tampil() -> None:
     kol_judul, kol_klub, kol_lawan = st.columns([3, 1.3, 1.3], vertical_alignment="top")
     with kol_judul:
         st.markdown(
-            '<div class="kepala-hal"><div><h2>Match History</h2>'
+            '<div class="kepala-hal"><div><h2>History</h2>'
             '<p>Head-to-head and the table</p></div></div>',
             unsafe_allow_html=True,
         )
@@ -461,12 +529,7 @@ def tampil() -> None:
             st.markdown(_lini_pertemuan(df, klub, lawan), unsafe_allow_html=True)
         with kol_b:
             st.markdown(_kandang_tandang(df, klub, lawan, aksen, warna_lawan), unsafe_allow_html=True)
-            grafik = _grafik_musim(df, klub, lawan, aksen, warna_lawan)
-            if grafik is not None:
-                with st.container(key="hist-tren"):
-                    st.markdown('<div class="blok-judul"><b>Season by season</b>'
-                                '<span>Results of each meeting</span></div>', unsafe_allow_html=True)
-                    st.altair_chart(grafik, use_container_width=True)
+            st.markdown(_blok_insight(df, klub, lawan), unsafe_allow_html=True)
     from halaman.klasemen_liga import panel_klasemen, pilih_musim
     with st.container(key="klasemen-history"):
         musim_kl = pilih_musim(df, "hist_musim_klasemen")

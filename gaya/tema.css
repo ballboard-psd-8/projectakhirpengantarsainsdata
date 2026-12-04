@@ -358,6 +358,8 @@ table.tabel th.teks, table.tabel td.teks {
   display: flex !important; flex-direction: column !important; gap: 16px !important;
 }
 .st-key-dasbor-overview > [data-testid="stElementContainer"] { margin: 0 !important; }
+/* jarak antarkotak Overview hanya dari gap 16px di atas: blok tidak membawa margin sendiri */
+.st-key-dasbor-overview .ov-tiga, .st-key-dasbor-overview .ov-pekan { margin-bottom: 0; }
 .st-key-baris-radar-tren [data-testid="stHorizontalBlock"],
 .st-key-baris-kandang-hasil [data-testid="stHorizontalBlock"],
 .st-key-baris-juara-gol [data-testid="stHorizontalBlock"] {
@@ -684,8 +686,9 @@ table.tabel th.teks, table.tabel td.teks {
 
 /* Kartu laga yang bisa diklik: tombol transparan menutupi seluruh kartu */
 /* Kartu sengaja bertumpuk 8px seperti tumpukan kartu: jarak 8px dikurangi tarikan -16px */
-.st-key-daftar-laga.st-key-daftar-laga { gap: 8px !important; }
-.stApp .st-key-daftar-laga [data-testid="stMarkdownContainer"]:has(> .laga) { margin-bottom: -16px; }
+.st-key-daftar-laga.st-key-daftar-laga, .st-key-daftar-mendatang.st-key-daftar-mendatang { gap: 8px !important; }
+.stApp .st-key-daftar-laga [data-testid="stMarkdownContainer"]:has(> .laga),
+.stApp .st-key-daftar-mendatang [data-testid="stMarkdownContainer"]:has(> .laga) { margin-bottom: -16px; }
 [class*="st-key-kartu-laga-"] { position: relative; }
 [class*="st-key-pilih-laga-"] {
   position: absolute !important; inset: 0; z-index: 2; margin: 0 !important;
@@ -981,7 +984,7 @@ table.tabel th.teks, table.tabel td.teks {
 
 /* History: kepala, duel, grid, dan klasemen dipisah 24px; dua blok tengah sama tinggi */
 .stApp [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .duel) { gap: 24px; }
-.st-key-hist-grid [data-testid="stHorizontalBlock"] { gap: 24px; align-items: stretch; }
+.st-key-hist-grid [data-testid="stHorizontalBlock"] { gap: 16px; align-items: stretch; }
 .st-key-hist-grid [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
 .st-key-hist-grid [data-testid="stColumn"] [data-testid="stElementContainer"],
 .st-key-hist-grid [data-testid="stColumn"] [data-testid="stMarkdown"],
@@ -1052,6 +1055,145 @@ table.klasemen td.poin { font-weight: 700; }
 /* ================================================================
    Kosakata gerakan
    ================================================================ */
+/* ================================================================
+   Overview: gerak saat halaman dibuka atau filter diganti. Satu urutan dari atas ke bawah:
+   kotak muncul bergiliran, angka KPI menghitung naik, batang peluang tumbuh dari kiri,
+   baris daftar masuk satu per satu, dan garis grafik tersapu dari kiri. Semua mati pada
+   prefers-reduced-motion (aturan umum di atas).
+   ================================================================ */
+.st-key-dasbor-overview > :nth-child(2) { --urutan: 1; }
+.st-key-dasbor-overview > :nth-child(3) { --urutan: 2; }
+.st-key-dasbor-overview > :nth-child(4) { --urutan: 3; }
+.st-key-dasbor-overview > :nth-child(5) { --urutan: 4; }
+.st-key-dasbor-overview [data-testid="stColumn"]:nth-child(2) { --geser: 1; }
+.st-key-dasbor-overview .ov-tiga > .kartu:nth-child(2) { --geser: 1; }
+.st-key-dasbor-overview .ov-tiga > .kartu:nth-child(3) { --geser: 2; }
+.st-key-panel-posisi, .st-key-panel-gol-xg {
+  animation-delay: calc((var(--urutan, 0) + var(--geser, 0)) * 60ms);
+}
+/* garis grafik per klub tersapu dari kiri, seperti grafik tren liga. Animasi dipasang di wadah
+   elemen grafik, bukan di SVG: setelah filter diganti Vega membuat ulang SVG-nya beberapa kali
+   (render awal lalu menyesuaikan lebar kotak), dan animasi di SVG ikut mulai lagi tiap kali. */
+.st-key-panel-posisi > [data-testid="stElementContainer"]:has([data-testid="stVegaLiteChart"]), .st-key-panel-gol-xg > [data-testid="stElementContainer"]:has([data-testid="stVegaLiteChart"]) {
+  animation: sapu 1000ms var(--kurva) both;
+  animation-delay: calc(240ms + (var(--urutan, 0) + var(--geser, 0)) * 60ms);
+}
+.st-key-panel-posisi [data-testid="stVegaLiteChart"] > div,
+.st-key-panel-gol-xg [data-testid="stVegaLiteChart"] > div { background: transparent !important; }
+/* batang peluang tumbuh dari kiri, bergiliran */
+.st-key-dasbor-overview .ov-bar > div i {
+  transform-origin: left center; animation: tumbuh-x 900ms var(--kurva) both;
+  animation-delay: calc(280ms + (var(--urutan, 0) + var(--geser, 0)) * 60ms + var(--b, 0) * 80ms);
+}
+.st-key-dasbor-overview .ov-bar:nth-child(2) { --b: 1; }
+.st-key-dasbor-overview .ov-bar:nth-child(3) { --b: 2; }
+/* baris daftar (jadwal, hasil, form guide) masuk satu per satu dari kiri */
+.st-key-dasbor-overview :is(.ov-jadwal, .ov-hasil) {
+  animation: rel-masuk 420ms var(--kurva) both;
+  animation-delay: calc(200ms + (var(--urutan, 0) + var(--geser, 0)) * 60ms + var(--r, 0) * 40ms);
+}
+.st-key-dasbor-overview :is(.ov-jadwal, .ov-hasil):nth-child(2) { --r: 1; }
+.st-key-dasbor-overview :is(.ov-jadwal, .ov-hasil):nth-child(3) { --r: 2; }
+.st-key-dasbor-overview :is(.ov-jadwal, .ov-hasil):nth-child(4) { --r: 3; }
+.st-key-dasbor-overview :is(.ov-jadwal, .ov-hasil):nth-child(5) { --r: 4; }
+.st-key-dasbor-overview :is(.ov-jadwal, .ov-hasil):nth-child(6) { --r: 5; }
+.st-key-dasbor-overview :is(.ov-jadwal, .ov-hasil):nth-child(7) { --r: 6; }
+.st-key-dasbor-overview :is(.ov-jadwal, .ov-hasil):nth-child(8) { --r: 7; }
+.st-key-dasbor-overview :is(.ov-jadwal, .ov-hasil):nth-child(9) { --r: 8; }
+.st-key-dasbor-overview :is(.ov-jadwal, .ov-hasil):nth-child(10) { --r: 9; }
+/* klasemen: baris muncul tipis bergiliran */
+.st-key-klasemen-overview tbody tr {
+  animation: pudar 360ms ease both; animation-delay: calc(240ms + var(--r, 0) * 24ms);
+}
+.st-key-klasemen-overview tbody tr:nth-child(2) { --r: 1; }
+.st-key-klasemen-overview tbody tr:nth-child(3) { --r: 2; }
+.st-key-klasemen-overview tbody tr:nth-child(4) { --r: 3; }
+.st-key-klasemen-overview tbody tr:nth-child(5) { --r: 4; }
+.st-key-klasemen-overview tbody tr:nth-child(6) { --r: 5; }
+.st-key-klasemen-overview tbody tr:nth-child(7) { --r: 6; }
+.st-key-klasemen-overview tbody tr:nth-child(8) { --r: 7; }
+.st-key-klasemen-overview tbody tr:nth-child(9) { --r: 8; }
+.st-key-klasemen-overview tbody tr:nth-child(10) { --r: 9; }
+.st-key-klasemen-overview tbody tr:nth-child(11) { --r: 10; }
+.st-key-klasemen-overview tbody tr:nth-child(12) { --r: 11; }
+.st-key-klasemen-overview tbody tr:nth-child(13) { --r: 12; }
+.st-key-klasemen-overview tbody tr:nth-child(14) { --r: 13; }
+.st-key-klasemen-overview tbody tr:nth-child(15) { --r: 14; }
+.st-key-klasemen-overview tbody tr:nth-child(16) { --r: 15; }
+.st-key-klasemen-overview tbody tr:nth-child(17) { --r: 16; }
+.st-key-klasemen-overview tbody tr:nth-child(18) { --r: 17; }
+.st-key-klasemen-overview tbody tr:nth-child(19) { --r: 18; }
+.st-key-klasemen-overview tbody tr:nth-child(20) { --r: 19; }
+
+/* Overview: kembaran animasi di bawah wadah ov-putar-b (lihat overview.tampil). Hanya nama
+   animasi yang ditukar, jadi durasi dan jeda tetap dari aturan aslinya. */
+.st-key-ov-putar-b .kartu {
+  animation: muncul-b 640ms var(--kurva) both;
+  animation-delay: calc((var(--urutan, 0) + var(--geser, 0)) * 60ms);
+}
+.st-key-ov-putar-b :is(.st-key-panel-posisi, .st-key-panel-gol-xg) {
+  animation: muncul-b 640ms var(--kurva) both;
+  animation-delay: calc((var(--urutan, 0) + var(--geser, 0)) * 60ms);
+}
+.st-key-ov-putar-b .kpi-sel { animation: muncul-b 560ms var(--kurva) both; }
+.st-key-ov-putar-b .kpi-sel:nth-child(2) { animation-delay: 60ms; }
+.st-key-ov-putar-b .kpi-sel:nth-child(3) { animation-delay: 120ms; }
+.st-key-ov-putar-b .kpi-sel:nth-child(4) { animation-delay: 180ms; }
+.st-key-ov-putar-b .ov-bar > div i {
+  animation: tumbuh-x-b 900ms var(--kurva) both;
+  animation-delay: calc(280ms + (var(--urutan, 0) + var(--geser, 0)) * 60ms + var(--b, 0) * 80ms);
+}
+.st-key-ov-putar-b :is(.ov-jadwal, .ov-hasil) {
+  animation: rel-masuk-b 420ms var(--kurva) both;
+  animation-delay: calc(200ms + (var(--urutan, 0) + var(--geser, 0)) * 60ms + var(--r, 0) * 40ms);
+}
+.st-key-ov-putar-b .st-key-klasemen-overview tbody tr {
+  animation: pudar-b 360ms ease both; animation-delay: calc(240ms + var(--r, 0) * 24ms);
+}
+.st-key-ov-putar-b :is(.st-key-panel-posisi, .st-key-panel-gol-xg) > [data-testid="stElementContainer"]:has([data-testid="stVegaLiteChart"]) {
+  animation: sapu-b 1000ms var(--kurva) both;
+  animation-delay: calc(240ms + (var(--urutan, 0) + var(--geser, 0)) * 60ms);
+}
+.st-key-ov-putar-b .ov-juara-logo { animation: letup-b 560ms var(--kurva) 200ms both; }
+.st-key-ov-putar-b .hitung { animation: hitung-b 1100ms var(--kurva) backwards; animation-delay: var(--tunda, 120ms); }
+@keyframes hitung-b { from { --hitung: 0; } }
+@keyframes rel-masuk-b { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+@keyframes pudar-b { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sapu-b { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* ================================================================
+   Skeleton saat memuat (gaya/komponen.py: kerangka). Elemennya ada selama skrip berjalan dan
+   menutupi area halaman, tetapi baru muncul setelah satu detik: muatan cepat tetap tampil
+   sebagai halaman kosong, muatan lambat menampilkan kerangka yang berdenyut pelan. Tidak menangkap klik.
+   ================================================================ */
+[data-testid="stColumn"]:has(.kerangka), .block-container:has(.kerangka-landing) { position: relative; }
+[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] .kerangka) {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 40; pointer-events: none;
+}
+.kerangka {
+  display: flex; flex-direction: column; gap: 16px; min-height: 100vh; background: var(--latar);
+  animation: kerangka-tampil 240ms ease 1s both;
+}
+.kerangka-landing { padding: 16px 24px; }
+.kr-kepala { display: flex; align-items: center; gap: 16px; padding: 8px 0; }
+.kr-kepala > div { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.kr-bulat { width: 56px; height: 56px; border-radius: 50%; }
+.kr-teks { display: block; width: 120px; height: 12px; border-radius: 999px; }
+.kr-teks.kr-lebar { width: 240px; height: 24px; }
+.kr-grid { display: grid; gap: 16px; }
+.kr-empat { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kr-dua { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.kr-kotak { height: 300px; border-radius: var(--radius-kartu); }
+.kr-kotak.kr-pendek { height: 96px; }
+.kr-lebar-penuh { height: 360px; }
+.kr-nav { height: 64px; border-radius: 999px; }
+.kr-hero { height: 520px; border-radius: 20px; }
+.kerangka-landing .kr-kotak { height: 320px; }
+.kr-bulat, .kr-teks, .kr-kotak, .kr-nav, .kr-hero {
+  background: var(--sumur); animation: kerangka-denyut 1400ms ease-in-out infinite;
+}
+@keyframes kerangka-tampil { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kerangka-denyut { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
 @keyframes hitung { from { --hitung: 0; } }
 @keyframes muncul { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes ganti { from { opacity: 0; transform: translateY(8px) scale(0.99); } to { opacity: 1; transform: none; } }
@@ -1300,19 +1442,27 @@ img.logo-klasemen { width: 20px !important; min-width: 20px; height: 20px; objec
   display: inline-block; vertical-align: middle; }
 .klasemen-liga th:nth-child(3), .klasemen-liga td:nth-child(3) { text-align: left; }
 .klasemen-liga th:nth-child(n+11), .klasemen-liga td:nth-child(n+11) { text-align: center; }
+/* Lencana Form di klasemen memakai rupa lencana dan kartu keterangan Match Analysis (.bentuk) */
 .form-kotak { position: relative; display: inline-flex; align-items: center; justify-content: center;
-  width: 24px; height: 24px; margin: 0 4px 0 0; border-radius: 8px; color: #fff; font-size: .75rem;
-  font-weight: 700; cursor: default; }
-.form-kotak.form-M { background: #16A34A; }
-.form-kotak.form-S { background: #94A3B8; }
-.form-kotak.form-K { background: #DC2626; }
+  width: 24px; height: 24px; margin: 0 4px 0 0; border-radius: 8px; color: #FFFFFF;
+  font-family: var(--huruf-sempit); font-size: 12px; font-weight: 600; cursor: default; outline: none; }
+.form-kotak.form-M { background: var(--menang); }
+.form-kotak.form-S { background: var(--garis); }
+.form-kotak.form-K { background: var(--bahaya); }
 .form-kotak.lawan { background: transparent; }
-.form-info { display: none; position: absolute; bottom: 130%; right: 0; z-index: 20; white-space: nowrap;
-  background: #1E293B; color: #F8FAFC; padding: .4rem .6rem; border-radius: 8px; font-weight: 400;
-  font-size: .78rem; text-align: center; box-shadow: var(--bayangan); }
-.form-info small { display: block; opacity: .75; margin-bottom: .15rem; }
-.form-info span { display: inline-flex; align-items: center; gap: .3rem; }
-.form-kotak:hover .form-info { display: block; }
+.form-kotak:hover, .form-kotak:focus-visible { z-index: 30; }
+.form-kotak:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.form-info { display: none; position: absolute; z-index: 30; bottom: calc(100% + 12px); right: -8px;
+  flex-direction: column; align-items: center; gap: 4px; padding: 8px 16px 12px;
+  border-radius: var(--radius-dalam); background: var(--navy); color: #FFFFFF;
+  font-family: var(--huruf); font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap;
+  box-shadow: var(--bayangan-angkat); pointer-events: none; }
+.form-info::after { content: ""; position: absolute; top: 100%; right: 12px;
+  border: 8px solid transparent; border-top-color: var(--navy); }
+.form-info small { display: block; font-size: 13px; font-weight: 600; color: #B8CED6; }
+.form-kotak:hover .form-info, .form-kotak:focus-visible .form-info {
+  display: flex; animation: pudar 160ms ease both; }
+.form-kotak.lawan .form-info { font-size: 13px; }
 .legenda-zona { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .7rem; font-size: .8rem; }
 .legenda-kl::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
   margin-right: .35rem; background: var(--w); }
@@ -1320,8 +1470,9 @@ img.logo-klasemen { width: 20px !important; min-width: 20px; height: 20px; objec
 .legenda-kl.zona-uecl { --w: #14B8A6; } .legenda-kl.zona-degradasi { --w: #EF4444; }
 .klasemen-liga td, .klasemen-liga th { white-space: nowrap; padding-left: .35rem; padding-right: .35rem; }
 .klasemen-liga { overflow-x: auto; }
-a.form-kotak, a.form-kotak:hover { color: #fff; text-decoration: none; cursor: pointer; }
-.form-info small:last-child { margin: .2rem 0 0; }
+a.form-kotak, a.form-kotak:hover { color: #FFFFFF; text-decoration: none; cursor: pointer; }
+.stApp [data-testid="stMarkdownContainer"] a.form-kotak.form-S { color: var(--teks); }
+.form-info small:last-child { font-size: 12px; font-weight: 400; }
 .tanda-lawan { color: var(--teks-redup, #8FA6B0); font-weight: 400; }
 .legenda-catatan { opacity: .7; }
 .klasemen-liga .blok-judul { display: flex; justify-content: space-between; align-items: baseline; }
@@ -1363,6 +1514,13 @@ a.form-kotak, a.form-kotak:hover { color: #fff; text-decoration: none; cursor: p
 .ov-bar > div i { display: block; height: 100%; background: var(--teal, #0F766E); border-radius: 999px; }
 .ov-bar b { text-align: right; }
 .ov-poin { margin-top: 12px; font-size: 14px; color: var(--teks-2); }
+/* End of season dan Next 5 games bersebelahan: irama baris sama (baris bergaris) supaya tinggi
+   isinya hampir sama dan tidak ada kartu yang kosong di bawah */
+.ov-proyeksi .ov-bar { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--tepi); }
+.ov-proyeksi .ov-poin { margin-top: 12px; }
+.ov-ket-baris { display: flex; justify-content: space-between; gap: 8px; }
+.ov-ket-baris span:last-child { font-weight: 600; }
+.ov-proyeksi .ov-bar { padding: 16px 0; }
 .ov-tiga { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
 @media (max-width: 900px) { .ov-tiga { grid-template-columns: 1fr; } }
 .ov-jadwal { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--tepi);
@@ -1379,8 +1537,20 @@ a.form-kotak, a.form-kotak:hover { color: #fff; text-decoration: none; cursor: p
 .ov-sorot:last-child { border-bottom: 0; }
 .ov-sorot div { display: flex; align-items: center; gap: 8px; font-size: 15px; }
 .ov-sorot em { font-style: normal; font-size: 13px; color: var(--teks-2); }
-.ov-judul-grafik { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
-.ov-judul-grafik span { font-size: 13px; color: var(--teks-2); }
+/* judul grafik per klub sama dengan judul kartu tren Premier League: rapat, tanpa jarak */
+.ov-judul-grafik { display: flex; flex-direction: column; gap: 0; margin: 0; }
+.ov-judul-grafik b { font-size: 16px; font-weight: 600; line-height: 1.2; }
+.ov-judul-grafik span { font-size: 13px; line-height: 1.3; color: var(--teks-2); }
+/* grafik per klub diberi jarak dari subjudul (8px + gap panel 8px) */
+.st-key-panel-posisi .ov-judul-grafik, .st-key-panel-gol-xg .ov-judul-grafik { margin-bottom: 8px; }
+/* legenda Goals vs xG: di tengah bawah grafik, tingginya 28px (TINGGI_LEGENDA di overview_musim.py) */
+.ov-legenda { display: flex; justify-content: center; align-items: center; gap: 24px; height: 20px;
+  font-size: 13px; color: var(--teks); }
+.ov-legenda span { display: inline-flex; align-items: center; gap: 8px; }
+.ov-legenda i { display: inline-block; width: 20px; height: 0; border-top: 3px solid #0F766E; border-radius: 999px; }
+.ov-legenda i.putus { border-top: 3px dashed #94A3B8; }
+.ov-legenda i.posisi { border-top-color: #157D7B; }
+.ov-legenda b.titik { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #157D7B; }
 .ov-isi { display: block; width: 100%; min-width: 0; }
 .kpi-sel.kpi-lengkap { height: auto; min-height: 96px; gap: 4px; }
 .ov-jadwal em.di-kandang, .ov-jadwal em.di-tandang { padding: 0 8px; border-radius: 999px; font-size: 12px; }
@@ -1433,8 +1603,19 @@ a.form-kotak, a.form-kotak:hover { color: #fff; text-decoration: none; cursor: p
 @media (max-width: 900px) { .ov-pekan-isi { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 a.ov-laga { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: var(--radius-kartu);
   background: var(--permukaan); border: 1px solid var(--tepi); color: var(--teks); text-decoration: none;
-  transition: border-color 160ms ease, transform 160ms var(--kurva); }
-a.ov-laga:hover { border-color: var(--teal); transform: translateY(-2px); color: var(--teks); }
+  box-shadow: var(--bayangan);
+  transition: border-color 280ms ease, box-shadow 320ms var(--kurva), transform 320ms var(--kurva);
+  animation: muncul 640ms var(--kurva) both; animation-delay: calc(var(--k, 0) * 70ms); }
+a.ov-laga:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: var(--bayangan-angkat); color: var(--teks); }
+a.ov-laga:nth-child(2) { --k: 1; }
+a.ov-laga:nth-child(3) { --k: 2; }
+a.ov-laga:nth-child(4) { --k: 3; }
+/* batang peluang tumbuh dari kiri setelah kartunya muncul */
+.ov-laga-bar i { transform-origin: left center; animation: tumbuh-x 900ms var(--kurva) both;
+  animation-delay: calc(240ms + var(--k, 0) * 70ms); }
+.st-key-ov-putar-b a.ov-laga { animation: muncul-b 640ms var(--kurva) both; animation-delay: calc(var(--k, 0) * 70ms); }
+.st-key-ov-putar-b .ov-laga-bar i { animation: tumbuh-x-b 900ms var(--kurva) both;
+  animation-delay: calc(240ms + var(--k, 0) * 70ms); }
 .ov-laga small { font-size: 12px; color: var(--teks-2); }
 .ov-laga-tim { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
 .ov-laga-tim span { display: inline-flex; align-items: center; gap: 8px; }
@@ -1461,11 +1642,29 @@ a.ov-laga:hover { border-color: var(--teal); transform: translateY(-2px); color:
 .st-key-baris-pekan-form [data-testid="stMarkdown"],
 .st-key-baris-pekan-form [data-testid="stMarkdown"] > div { height: 100%; }
 .st-key-baris-pekan-form .kartu { height: 100%; }
+/* Overview per klub: grafik Goals vs xG dan League position memakai permukaan kartu yang sama,
+   dan dua kotak dalam satu baris setinggi yang tertinggi supaya jarak ke baris berikutnya 16px */
+.st-key-panel-gol-xg, .st-key-panel-posisi {
+  background: var(--permukaan); border: 1px solid var(--tepi); border-radius: var(--radius-kartu);
+  box-shadow: var(--bayangan); padding: 16px 20px; box-sizing: border-box; min-width: 0;
+  animation: muncul 640ms var(--kurva) both;
+}
+.st-key-panel-gol-xg.st-key-panel-gol-xg, .st-key-panel-posisi.st-key-panel-posisi { gap: 8px !important; }
+.st-key-baris-proyeksi-xg [data-testid="stHorizontalBlock"],
+.st-key-baris-jadwal-tren [data-testid="stHorizontalBlock"] { align-items: stretch !important; }
+.st-key-baris-proyeksi-xg [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+.st-key-baris-jadwal-tren [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+.st-key-baris-proyeksi-xg [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"],
+.st-key-baris-jadwal-tren [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"],
+.st-key-baris-proyeksi-xg [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is([data-testid="stMarkdown"], [data-testid="stMarkdown"] > div, [data-testid="stMarkdownContainer"], .kartu),
+.st-key-baris-jadwal-tren [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is([data-testid="stMarkdown"], [data-testid="stMarkdown"] > div, [data-testid="stMarkdownContainer"], .kartu),
+.st-key-baris-proyeksi-xg [class*="st-key-panel-"], .st-key-baris-jadwal-tren [class*="st-key-panel-"] { height: 100%; }
 .kartu.ov-gabung { gap: 0; }
-.ov-gabung .ov-bagian { flex: 1 1 0; display: flex; flex-direction: column; }
+.ov-gabung .ov-bagian { flex: 0 0 auto; display: flex; flex-direction: column; }
 .ov-gabung .ov-bagian + .ov-bagian { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--tepi); }
-.ov-gabung .ov-dua { flex: 1; margin-top: 12px; }
-.ov-gabung .ov-dua > div { display: flex; flex-direction: column; justify-content: space-around; }
+/* baris Form guide tetap rapat di atas; kartu yang lebih tinggi tidak meregangkan jarak antarbaris */
+.ov-gabung .ov-dua { margin-top: 12px; }
+.ov-gabung .ov-dua > div { display: flex; flex-direction: column; justify-content: flex-start; }
 
 /* Next 5 games: tiap baris membuka prediksi di Match Analysis */
 a.ov-jadwal-tautan { color: inherit; text-decoration: none; cursor: pointer; border-radius: 8px; transition: background .15s; }
@@ -1491,10 +1690,11 @@ a.ov-jadwal-tautan:focus-visible { outline: 2px solid var(--aksen, #157D7B); out
 .duel-berikut-peluang { display: flex; gap: 16px; font-size: 13px; color: var(--teks-2); }
 .duel-berikut-peluang b { color: var(--teks); font-size: 14px; }
 .duel-berikut-buka { font-size: 13px; font-weight: 600; color: var(--teal); }
-.duel + .duel-berikut { margin-top: 12px; }
+.duel + .duel-berikut { margin-top: 16px; }
 
 /* Match History: empat kartu sorotan */
-.h2h-sorotan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+/* kolom sama lebar apa pun isinya: teks panjang tidak boleh melebarkan kartu */
+.h2h-sorotan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .h2h-sorot {
   background: var(--permukaan); border: 1px solid var(--tepi); border-radius: var(--radius-kartu);
   box-shadow: var(--bayangan); padding: 16px 20px; display: flex; flex-direction: column; gap: 4px;
@@ -1503,7 +1703,8 @@ a.ov-jadwal-tautan:focus-visible { outline: 2px solid var(--aksen, #157D7B); out
 .h2h-sorot small { font-size: 12px; color: var(--teks-2); }
 .h2h-sorot b { font-family: var(--huruf-sempit); font-size: 28px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .h2h-sorot span { font-size: 13px; color: var(--teks-2); }
-@media (max-width: 900px) { .h2h-sorotan { grid-template-columns: repeat(2, 1fr); } }
+.h2h-sorot small, .h2h-sorot span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 900px) { .h2h-sorotan { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Match History: baris laga bisa diklik */
 a.lini-tautan { color: inherit; text-decoration: none; border-radius: 8px; transition: background .15s; }
@@ -1517,36 +1718,63 @@ a.lini-tautan:focus-visible { outline: 2px solid var(--teal); outline-offset: 2p
 .kt-h2h-kepala span { margin-left: auto; font-size: 12px; color: var(--teks-2); }
 .kt-h2h-batang { display: flex; gap: 4px; height: 8px; margin: 12px 0 8px; }
 .kt-h2h-batang span { border-radius: 999px; }
-.kt-h2h-angka { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.kt-h2h-angka { position: relative; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+/* label seri diletakkan di tengah ruas abu-abunya (posisi dihitung di history.py) */
+.kt-h2h-angka .tengah { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; color: var(--teks-2); }
 .kt-h2h small { display: block; margin-top: 4px; font-size: 12px; color: var(--teks-2); }
 
 /* Match History: kolom kanan dua kartu bertumpuk, grafik per musim di kartu sendiri */
-.st-key-hist-grid [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlock"] { gap: 24px; height: auto; }
+.st-key-hist-grid [data-testid="stColumn"]:last-child > [data-testid="stVerticalBlock"] { gap: 16px; height: auto; }
 .st-key-hist-grid [data-testid="stColumn"]:last-child [data-testid="stElementContainer"],
 .st-key-hist-grid [data-testid="stColumn"]:last-child [data-testid="stMarkdown"],
 .st-key-hist-grid [data-testid="stColumn"]:last-child [data-testid="stMarkdown"] > div,
 .st-key-hist-grid [data-testid="stColumn"]:last-child [data-testid="stMarkdownContainer"],
 .st-key-hist-grid [data-testid="stColumn"]:last-child [data-testid="stMarkdownContainer"] > div { height: auto; }
-.st-key-hist-tren {
-  background: var(--permukaan); border: 1px solid var(--tepi); border-radius: var(--radius-kartu);
-  box-shadow: var(--bayangan); padding: 20px; gap: 0;
-}
+/* Match History: semua jarak antarkotak 16px, sama dengan jarak antarkartu sorotan dan grid.
+   Blok halaman ini dikenali dari kepala duel di dalamnya; markdown yang diakhiri tautan
+   "Next meeting" diberi margin bawah -16px oleh Streamlit, jadi dinolkan. */
+.stApp [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .duel) { gap: 16px; }
+.stApp [data-testid="stMarkdownContainer"]:has(> a.duel-berikut:last-child) { margin-bottom: 0; }
+
+/* Match History: kartu insight memakai gaya catatan Match Analysis */
+.blok-insight .catatan { padding: 0; }
+.blok-insight .catatan div { animation: muncul 480ms var(--kurva) both; animation-delay: calc(200ms + var(--i, 0) * 60ms); }
 .stApp [data-testid="stMarkdownContainer"] a.duel-berikut, .stApp [data-testid="stMarkdownContainer"] a.duel-berikut *,
 .stApp [data-testid="stMarkdownContainer"] a.lini-tautan, .stApp [data-testid="stMarkdownContainer"] a.lini-tautan *,
 .stApp [data-testid="stMarkdownContainer"] a.ov-jadwal-tautan, .stApp [data-testid="stMarkdownContainer"] a.ov-jadwal-tautan * { text-decoration: none; color: inherit; }
 .stApp [data-testid="stMarkdownContainer"] a.duel-berikut .duel-berikut-buka { color: var(--teal); }
+/* skor di baris laga yang bisa diklik: menang/kalah putih, seri gelap (aturan di atas memaksa warna induk) */
+.stApp [data-testid="stMarkdownContainer"] a.lini-tautan .lini-skor.M,
+.stApp [data-testid="stMarkdownContainer"] a.lini-tautan .lini-skor.K { color: #FFFFFF; }
+.stApp [data-testid="stMarkdownContainer"] a.lini-tautan .lini-skor.S { color: var(--teks); }
 
 /* Overview: logo liga atau klub di kiri, setinggi judul dan baris musim */
 .kepala-berlogo { display: flex; align-items: center; gap: 16px; }
 .kepala-berlogo .logo-judul { width: 64px; height: 64px; object-fit: contain; flex: none; }
 
 /* Overview: klub yang tidak main di musim terpilih, dan kartu juara musim lama */
-.ov-tidak-ada { padding: 32px; text-align: center; }
+/* kartu "Data not available": isi di tengah, baik mendatar maupun tegak */
+.kartu.ov-tidak-ada { padding: 40px 32px; align-items: center; justify-content: center; text-align: center; }
 .ov-tidak-ada b { display: block; font-size: 18px; font-weight: 600; }
-.ov-tidak-ada p { margin: 8px 0 0; font-size: 14px; color: var(--teks-2); }
-.ov-juara { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.ov-juara img { width: 40px; height: 40px; }
-.ov-juara b { font-size: 20px; font-weight: 700; }
+.ov-tidak-ada p { margin: 8px auto 0; max-width: 560px; font-size: 14px; line-height: 1.5; color: var(--teks-2);
+  text-wrap: balance; }
+/* Kartu Champions musim lama: juara besar di tengah, runner-up di pita bawah */
+.kartu .isi > .ov-isi:has(> .ov-juara) { display: flex; flex-direction: column; gap: 12px; }
+.ov-juara { flex: 1; display: flex; align-items: center; gap: 16px; min-height: 0; }
+.ov-juara-logo { flex: 0 0 64px; width: 64px; height: 64px; display: inline-flex; align-items: center;
+  justify-content: center; border-radius: 50%; background: var(--sumur); padding: 8px; box-sizing: border-box;
+  animation: letup 560ms var(--kurva) 200ms both; }
+.ov-juara-logo img { width: 100%; height: 100%; object-fit: contain; }
+.ov-juara b { font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; min-width: 0;
+  overflow-wrap: anywhere; }
+.ov-runner { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px;
+  border-radius: var(--radius-dalam); background: var(--sumur); font-size: 14px; }
+.ov-runner > img, .ov-runner > .kode-kecil { flex: 0 0 auto; }
+.ov-runner span { flex: 1; display: flex; flex-direction: column; min-width: 0; font-weight: 600; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov-runner small { font-size: 12px; font-weight: 400; color: var(--teks-2); }
+.ov-runner b { padding: 4px 12px; border-radius: 999px; background: var(--permukaan); font-size: 13px;
+  font-weight: 700; white-space: nowrap; }
 a.ov-hasil { color: inherit; text-decoration: none; }
 
 /* KPI klub: berapa pun jumlah kotaknya (2 di musim tanpa xG, 4 di musim berjalan), barisnya penuh */

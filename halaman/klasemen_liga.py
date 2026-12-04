@@ -40,18 +40,33 @@ def _tgl(t: pd.Timestamp) -> str:
     return f"{t.day} {BULAN[t.month - 1]} {t.year}"
 
 
-def _form(sub: pd.DataFrame, klub: str) -> str:
-    laga = sub[(sub.tim_kandang == klub) | (sub.tim_tandang == klub)].sort_values("tanggal").tail(5)
+def _lima_terakhir(sub: pd.DataFrame) -> dict[str, list]:
+    """Indeks lima laga terakhir setiap klub, dikumpulkan dalam satu kali jalan."""
+    urut = sub.sort_values("tanggal", kind="stable")
+    hasil: dict[str, list] = {}
+    for i, k, t in zip(urut.index, urut.tim_kandang, urut.tim_tandang):
+        hasil.setdefault(k, []).append(i)
+        hasil.setdefault(t, []).append(i)
+    return {k: v[-5:] for k, v in hasil.items()}
+
+
+def _form(sub: pd.DataFrame, klub: str, lima: dict[str, list] | None = None) -> str:
+    if lima is not None:
+        laga = sub.loc[lima.get(klub, [])]
+    else:
+        laga = sub[(sub.tim_kandang == klub) | (sub.tim_tandang == klub)].sort_values("tanggal").tail(5)
     kotak = []
-    for r in laga.itertuples():
+    # hanya kolom yang dipakai: itertuples atas ~100 kolom jauh lebih lambat
+    for r in laga[["tanggal", "tim_kandang", "tim_tandang", "gol_kandang", "gol_tandang"]].itertuples():
         gs, gl = (r.gol_kandang, r.gol_tandang) if r.tim_kandang == klub else (r.gol_tandang, r.gol_kandang)
         h = "M" if gs > gl else "S" if gs == gl else "K"
         kotak.append(
             f'<a class="form-kotak form-{h}" href="?buka=analisis&laga={r.Index}" target="_self">'
             f'{KODE[h]}<span class="form-info"><small>{_tgl(r.tanggal)}</small>'
-            f'<span>{escape(r.tim_kandang)} {_logo(r.tim_kandang)} <b>{int(r.gol_kandang)} - '
-            f'{int(r.gol_tandang)}</b> {_logo(r.tim_tandang)} {escape(r.tim_tandang)}</span>'
-            f'<small>click for match details</small></span></a>')
+            f'<span class="tip-laga"><b>{escape(r.tim_kandang)}</b>{logo_kecil(r.tim_kandang)}'
+            f'<em>{int(r.gol_kandang)} - {int(r.gol_tandang)}</em>'
+            f'{logo_kecil(r.tim_tandang)}<b>{escape(r.tim_tandang)}</b></span>'
+            f'<small>Click for match details</small></span></a>')
     return "".join(kotak)
 
 
@@ -88,6 +103,7 @@ def panel_klasemen(df: pd.DataFrame, musim: str = MUSIM_BERJALAN, sorot: str | N
     berjalan = musim == MUSIM_BERJALAN
     berikut = _lawan_berikut(str(JALUR_JADWAL)) if berjalan else {}
 
+    lima = _lima_terakhir(sub)
     baris = []
     for i, r in enumerate(tabel.itertuples(), 1):
         sel_lawan = ""
@@ -105,7 +121,7 @@ def panel_klasemen(df: pd.DataFrame, musim: str = MUSIM_BERJALAN, sorot: str | N
             f'<td>{escape(r.klub)}{tanda}</td><td>{r.main}</td><td>{r.menang}</td>'
             f'<td>{r.seri}</td><td>{r.kalah}</td><td>{r.gol_memasukkan}-{r.gol_kemasukan}</td>'
             f'<td>{r.selisih:+d}</td><td><b>{r.poin}{catat}</b></td>'
-            f'<td class="sel-form">{_form(sub, r.klub)}</td>{sel_lawan}</tr>')
+            f'<td class="sel-form">{_form(sub, r.klub, lima)}</td>{sel_lawan}</tr>')
     judul = ["#", "", "Club", "P", "W", "D", "L", "+/-", "GD", "Pts", "Form"] + (["Next"] if berjalan else [])
     kepala = "".join(f"<th>{h}</th>" for h in judul)
     dipakai = dict.fromkeys(zona.values())
