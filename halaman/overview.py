@@ -487,34 +487,23 @@ def _pemberitahuan_absen(df: pd.DataFrame, df_rentang: pd.DataFrame, klub: str |
             f'{escape(_musim_klub(df, klub))} Move the season range to see their data.</div>')
 
 
-def _kepala(df: pd.DataFrame) -> tuple[str | None, pd.DataFrame]:
-    """Filter klub dan rentang musim global; hasilnya dipakai oleh seluruh KPI dan chart."""
-    musim_daftar = sorted(df["musim"].dropna().astype(str).unique())
+def _kepala(df: pd.DataFrame) -> tuple[str | None, str]:
+    """Judul, filter klub, dan dropdown musim. Semua kartu Overview mengikuti musim terpilih."""
+    from halaman.klasemen_liga import MUSIM_BERJALAN
+    musim_daftar = sorted(df["musim"].dropna().astype(str).unique(), reverse=True)
     klub_daftar = sorted(set(df["tim_kandang"].dropna()) | set(df["tim_tandang"].dropna()))
+    if st.session_state.get("ov_musim") not in musim_daftar:
+        st.session_state["ov_musim"] = MUSIM_BERJALAN if MUSIM_BERJALAN in musim_daftar else musim_daftar[0]
 
-    judul_kol, klub_kol, musim_kol = st.columns([3.7, 1.35, 2.2], vertical_alignment="top")
+    judul_kol, klub_kol, musim_kol = st.columns([4.6, 1.35, 1.1], vertical_alignment="top")
     with klub_kol:
         st.selectbox(
             "Club", [SEMUA] + klub_daftar,
             format_func=lambda nama: "Premier League" if nama == SEMUA else nama,
             key="fokus",
         )
-    if not musim_daftar:
-        return None, df.iloc[0:0].copy()
     with musim_kol:
-        # Pilihan rentang disalin ke kunci biasa "rentang_overview" lewat on_change.
-        # Nilai widget sendiri dihapus Streamlit saat pengguna membuka halaman lain,
-        # jadi tanpa salinan ini rentang kembali ke awal setiap balik ke Overview.
-        rentang = rentang_minimal(st.session_state.get("rentang_overview"), None, musim_daftar)
-        kunci = f"rentang_musim_global_{st.session_state.get('versi_rentang', 0)}"
-        awal, akhir = st.select_slider(
-            "Season range",
-            options=musim_daftar,
-            value=rentang,
-            key=kunci,
-            on_change=_simpan_rentang,
-            args=(kunci, musim_daftar),
-        )
+        musim = st.selectbox("Season", musim_daftar, key="ov_musim")
     pilihan = st.session_state.get("fokus", SEMUA)
     klub = None if pilihan == SEMUA else pilihan
     with judul_kol:
@@ -524,50 +513,74 @@ def _kepala(df: pd.DataFrame) -> tuple[str | None, pd.DataFrame]:
                       if jalur_logo is not None and Path(jalur_logo).is_file() else "")
         st.markdown(
             f'<div class="kepala-berlogo">{logo_judul}<div class="dasbor-kepala"><h2>{escape(lingkup)}</h2>'
-            f'<span class="ruang">Seasons {escape(awal)} to {escape(akhir)}</span></div></div>',
+            f'<span class="ruang">Season {escape(musim)}</span></div></div>',
             unsafe_allow_html=True,
         )
+    return klub, musim
 
-    musim_terpilih = df["musim"].astype(str).between(awal, akhir)
-    df_rentang = df.loc[musim_terpilih].copy()
-    return klub, df_rentang
+
+def _data_tidak_ada(df: pd.DataFrame, klub: str, musim: str) -> str:
+    return (f'<div class="kartu ov-tidak-ada"><b>Data not available</b>'
+            f'<p>{escape(klub)} did not play in the Premier League in {escape(musim)}. '
+            f'{escape(_musim_klub(df, klub))}</p></div>')
 
 
 def tampil() -> None:
     df = muat_pertandingan(str(JALUR_DATA))
-    klub, df_aktif = _kepala(df)
-    aksen = panel.TEAL if klub is None else warna_aksen(warna_klub(klub))
+    klub, musim = _kepala(df)
 
     from halaman import overview_musim as om
-    from halaman.klasemen_liga import panel_klasemen, pilih_musim
+    from halaman.klasemen_liga import MUSIM_BERJALAN, panel_klasemen
+    berjalan = musim == MUSIM_BERJALAN
+    sub = df[df["musim"].astype(str) == musim]
     with st.container(key="dasbor-overview"):
         if klub is None:
-            st.markdown(om.akhir_pekan(), unsafe_allow_html=True)
-            st.markdown(om.perburuan(), unsafe_allow_html=True)
+            if berjalan:
+                st.markdown(om.akhir_pekan(), unsafe_allow_html=True)
+                st.markdown(om.perburuan(), unsafe_allow_html=True)
+            else:
+                st.markdown(om.ringkasan_musim(df, musim), unsafe_allow_html=True)
             with st.container(key="baris-pekan-form"):
                 kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
                 with kiri:
-                    st.markdown(om.pekan_lalu(), unsafe_allow_html=True)
+                    st.markdown(om.pekan_lalu() if berjalan else om.pekan_akhir(df, musim),
+                                unsafe_allow_html=True)
                 with kanan:
-                    st.markdown(om.form_dan_xg(df), unsafe_allow_html=True)
+                    st.markdown(om.form_dan_xg(df, musim), unsafe_allow_html=True)
+        elif laga_klub(sub, klub).empty:
+            st.markdown(_data_tidak_ada(df, klub, musim), unsafe_allow_html=True)
         else:
-            st.markdown(_pemberitahuan_absen(df, df_aktif, klub) + om.kepala_klub(df, klub)
-                        + om.kpi_klub(df, klub), unsafe_allow_html=True)
-            with st.container(key="baris-proyeksi-xg"):
-                kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
-                with kiri:
-                    st.markdown(om.proyeksi_klub(klub), unsafe_allow_html=True)
-                with kanan:
-                    with st.container(key="panel-gol-xg"):
-                        om.gol_vs_xg(df, klub)
-            with st.container(key="baris-jadwal-tren"):
-                kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
-                with kiri:
-                    st.markdown(om.laga_berikut(klub), unsafe_allow_html=True)
-                with kanan:
+            st.markdown(om.kepala_klub(df, klub, musim) + om.kpi_klub(df, klub, musim), unsafe_allow_html=True)
+            if berjalan:
+                with st.container(key="baris-proyeksi-xg"):
+                    kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
+                    with kiri:
+                        st.markdown(om.proyeksi_klub(klub), unsafe_allow_html=True)
+                    with kanan:
+                        with st.container(key="panel-gol-xg"):
+                            om.gol_vs_xg(df, klub, musim)
+                with st.container(key="baris-jadwal-tren"):
+                    kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
+                    with kiri:
+                        st.markdown(om.laga_berikut(klub), unsafe_allow_html=True)
+                    with kanan:
+                        with st.container(key="panel-posisi"):
+                            om.posisi_per_pekan(df, klub, musim)
+            else:
+                t = om.tabel_klub(df, musim)
+                ada_xg = klub in t.index and pd.notna(t.loc[klub, "total_xg"])
+                if ada_xg:
+                    with st.container(key="baris-jadwal-tren"):
+                        kiri, kanan = st.columns(2, gap="small", vertical_alignment="top")
+                        with kiri:
+                            with st.container(key="panel-posisi"):
+                                om.posisi_per_pekan(df, klub, musim)
+                        with kanan:
+                            with st.container(key="panel-gol-xg"):
+                                om.gol_vs_xg(df, klub, musim)
+                else:  # musim tanpa data xG: grafik posisi selebar penuh
                     with st.container(key="panel-posisi"):
-                        om.posisi_per_pekan(df, klub)
+                        om.posisi_per_pekan(df, klub, musim)
         with st.container(key="klasemen-overview"):
-            musim_kl = pilih_musim(df, "ov_musim_klasemen")
-            st.markdown(panel_klasemen(df, musim_kl, sorot=klub), unsafe_allow_html=True)
+            st.markdown(panel_klasemen(df, musim, sorot=klub), unsafe_allow_html=True)
     _dokumentasi(df)

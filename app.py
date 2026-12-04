@@ -12,7 +12,7 @@ from inti.sesi import JALUR_DATA, JALUR_METRIK, JALUR_MODEL, keterangan_cakupan
 
 MUSIM_BERJALAN = "2026/27"
 # kunci widget yang pilihannya harus bertahan saat pindah halaman
-KUNCI_DIJAGA = ("fokus", "tren_metrik")  # rentang musim dijaga di halaman Overview
+KUNCI_DIJAGA = ("fokus", "tren_metrik", "ov_musim")  # rentang musim dijaga di halaman Overview
 
 
 SEMUA = "Semua klub"  # sama dengan halaman.overview.SEMUA (pilihan klub "Premier League")

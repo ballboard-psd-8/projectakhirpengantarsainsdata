@@ -1539,3 +1539,17 @@ a.lini-tautan:focus-visible { outline: 2px solid var(--teal); outline-offset: 2p
 /* Overview: logo liga atau klub di kiri, setinggi judul dan baris musim */
 .kepala-berlogo { display: flex; align-items: center; gap: 16px; }
 .kepala-berlogo .logo-judul { width: 64px; height: 64px; object-fit: contain; flex: none; }
+
+/* Overview: klub yang tidak main di musim terpilih, dan kartu juara musim lama */
+.ov-tidak-ada { padding: 32px; text-align: center; }
+.ov-tidak-ada b { display: block; font-size: 18px; font-weight: 600; }
+.ov-tidak-ada p { margin: 8px 0 0; font-size: 14px; color: var(--teks-2); }
+.ov-juara { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.ov-juara img { width: 40px; height: 40px; }
+.ov-juara b { font-size: 20px; font-weight: 700; }
+a.ov-hasil { color: inherit; text-decoration: none; }
+
+/* KPI klub: berapa pun jumlah kotaknya (2 di musim tanpa xG, 4 di musim berjalan), barisnya penuh */
+@media (min-width: 901px) {
+  .kpi { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}

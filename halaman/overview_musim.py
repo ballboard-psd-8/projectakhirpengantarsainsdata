@@ -44,9 +44,9 @@ def _xg(sub: pd.DataFrame, sisi: str) -> pd.Series:
     return asli.fillna(api)
 
 
-def tabel_klub(df: pd.DataFrame) -> pd.DataFrame:
+def tabel_klub(df: pd.DataFrame, musim: str = MUSIM_BERJALAN) -> pd.DataFrame:
     """Satu baris per klub musim berjalan: angka per laga untuk KPI dan peringkatnya."""
-    sub = df[df.musim == MUSIM_BERJALAN]
+    sub = df[df.musim == musim]
     potong = []
     for sisi, lawan in (("kandang", "tandang"), ("tandang", "kandang")):
         potong.append(pd.DataFrame({
@@ -58,24 +58,24 @@ def tabel_klub(df: pd.DataFrame) -> pd.DataFrame:
         total_gol=("gol", "sum"), total_xg=("xg", lambda s: s.sum(min_count=1)))
 
 
-def kepala_klub(df: pd.DataFrame, klub: str) -> str:
+def kepala_klub(df: pd.DataFrame, klub: str, musim: str = MUSIM_BERJALAN) -> str:
     from halaman.history import klasemen
     from halaman.klasemen_liga import _form
-    papan = klasemen(df, MUSIM_BERJALAN)
+    papan = klasemen(df, musim)
     if klub not in set(papan.klub):
         return ""
     pos = int(papan.index[papan.klub == klub][0]) + 1
     r = papan[papan.klub == klub].iloc[0]
     k = _baca(str(JALUR_KLASTER))
-    kat = k[(k.musim == MUSIM_BERJALAN) & (k.klub == klub)].kategori if not k.empty else []
+    kat = k[(k.musim == musim) & (k.klub == klub)].kategori if not k.empty else []
     gaya = f'<span class="ov-chip">{escape(kat.iloc[0])}</span>' if len(kat) else ""
-    form = _form(df[df.musim == MUSIM_BERJALAN], klub)
+    form = _form(df[df.musim == musim], klub)
     return (f'<div class="ov-kepala-klub"><span class="ov-pos">{pos}</span>'
             f'<span>Position <b>{pos}</b> · <b>{r.poin}</b> pts · {r.main} games</span>{gaya}<span class="ov-form">{form}</span></div>')
 
 
-def kpi_klub(df: pd.DataFrame, klub: str) -> str:
-    t = tabel_klub(df)
+def kpi_klub(df: pd.DataFrame, klub: str, musim: str = MUSIM_BERJALAN) -> str:
+    t = tabel_klub(df, musim)
     if klub not in t.index:
         return ""
     r, n = t.loc[klub], len(t)
@@ -112,8 +112,8 @@ def proyeksi_klub(klub: str) -> str:
     return _kartu("End of season", "Based on simulating the rest of the season", isi)
 
 
-def gol_vs_xg(df: pd.DataFrame, klub: str) -> None:
-    sub = df[(df.musim == MUSIM_BERJALAN) & ((df.tim_kandang == klub) | (df.tim_tandang == klub))]
+def gol_vs_xg(df: pd.DataFrame, klub: str, musim: str = MUSIM_BERJALAN) -> None:
+    sub = df[(df.musim == musim) & ((df.tim_kandang == klub) | (df.tim_tandang == klub))]
     sub = sub.sort_values("tanggal")
     if sub.empty:
         return
@@ -193,8 +193,8 @@ def perburuan() -> str:
     return '<div class="ov-tiga">' + "".join(kartu) + "</div>"
 
 
-def tajam_boros(df: pd.DataFrame) -> str:
-    t = tabel_klub(df)
+def tajam_boros(df: pd.DataFrame, musim: str = MUSIM_BERJALAN) -> str:
+    t = tabel_klub(df, musim)
     t = t[t.total_xg.notna()].copy()
     if t.empty:
         return ""
@@ -293,9 +293,9 @@ def pekan_lalu() -> str:
     return _kartu(f"Matchweek {pekan} results", "Upset = the model gave that result under 25%", "".join(baris))
 
 
-def form_guide(df: pd.DataFrame, n: int = 5) -> str:
+def form_guide(df: pd.DataFrame, n: int = 5, musim: str = MUSIM_BERJALAN) -> str:
     """Tim terpanas dan terdingin dari poin lima laga terakhir musim ini."""
-    sub = df[df.musim == MUSIM_BERJALAN].sort_values("tanggal")
+    sub = df[df.musim == musim].sort_values("tanggal")
     klub = sorted(set(sub.tim_kandang) | set(sub.tim_tandang))
     poin = {}
     for k in klub:
@@ -313,9 +313,9 @@ def form_guide(df: pd.DataFrame, n: int = 5) -> str:
     return _kartu("Form guide", "Points from the last 5 games", isi)
 
 
-def posisi_per_pekan(df: pd.DataFrame, klub: str) -> None:
+def posisi_per_pekan(df: pd.DataFrame, klub: str, musim: str = MUSIM_BERJALAN) -> None:
     """Posisi klasemen klub setelah setiap pekan musim ini."""
-    sub = df[df.musim == MUSIM_BERJALAN].sort_values("tanggal")
+    sub = df[df.musim == musim].sort_values("tanggal")
     if sub.empty or klub not in set(sub.tim_kandang) | set(sub.tim_tandang):
         return
     klub_semua = sorted(set(sub.tim_kandang) | set(sub.tim_tandang))
@@ -336,7 +336,7 @@ def posisi_per_pekan(df: pd.DataFrame, klub: str) -> None:
         baris.append({"laga": i, "posisi": urut.index(klub) + 1})
     d = pd.DataFrame(baris)
     st.markdown(f'<div class="ov-judul-grafik"><b>League position</b>'
-                f'<span>{escape(klub)} after each game this season</span></div>', unsafe_allow_html=True)
+                f'<span>{escape(klub)} after each game of {escape(musim)}</span></div>', unsafe_allow_html=True)
     grafik = alt.Chart(d).mark_line(point=True, strokeWidth=2.5, color="#157D7B").encode(
         x=alt.X("laga:Q", title="Game", axis=alt.Axis(tickMinStep=1)),
         y=alt.Y("posisi:Q", title=None, scale=alt.Scale(domain=[20, 1], nice=False),
@@ -349,13 +349,60 @@ def posisi_per_pekan(df: pd.DataFrame, klub: str) -> None:
 
 
 
-def form_dan_xg(df: pd.DataFrame) -> str:
+def form_dan_xg(df: pd.DataFrame, musim: str = MUSIM_BERJALAN) -> str:
     """Form guide dan Sharpest vs most wasteful dalam satu kartu, dipisah garis tipis."""
     def isi_dari(html: str) -> str:
+        if not html:
+            return ""
         a = html.index('<div class="ov-isi">') + len('<div class="ov-isi">')
         return html[a:html.rindex("</div></div></div>")]
-    bagian = [("Form guide", "Points from the last 5 games", isi_dari(form_guide(df))),
-              ("Sharpest vs most wasteful", "Goals compared with xG", isi_dari(tajam_boros(df)))]
+    akhir = "" if musim == MUSIM_BERJALAN else " of the season"
+    bagian = [("Form guide", f"Points from the last 5 games{akhir}", isi_dari(form_guide(df, musim=musim))),
+              ("Sharpest vs most wasteful", "Goals compared with xG", isi_dari(tajam_boros(df, musim)))]
     isi = "".join(f'<div class="ov-bagian"><div class="judul">{j}</div><div class="ket">{k}</div>{h}</div>'
-                  for j, k, h in bagian)
+                  for j, k, h in bagian if h)
     return f'<div class="kartu ov-gabung">{isi}</div>'
+
+
+# ------------------------------------------------------- musim lama (bukan musim berjalan)
+
+def ringkasan_musim(df: pd.DataFrame, musim: str) -> str:
+    """Pengganti Title race untuk musim yang sudah selesai: juara, empat besar, degradasi."""
+    from halaman.history import klasemen
+    from halaman.klasemen_liga import POTONGAN
+    papan = klasemen(df, musim)
+    if papan.empty:
+        return ""
+    for (m, klub), kurang in POTONGAN.items():
+        if m == musim:
+            papan.loc[papan.klub == klub, "poin"] -= kurang
+    papan = papan.sort_values(["poin", "selisih", "gol_memasukkan"], ascending=False).reset_index(drop=True)
+
+    def daftar(bagian: pd.DataFrame, awal: int) -> str:
+        return "".join(f'<div class="ov-jadwal"><span>{i}. {_logo(r.klub)} {escape(r.klub)}</span><b>{r.poin} pts</b></div>'
+                       for i, r in enumerate(bagian.itertuples(), awal))
+    juara = papan.iloc[0]
+    kartu = [
+        _kartu("Champions", f"{juara.poin} points, {juara.menang} wins",
+               f'<div class="ov-juara">{_logo(juara.klub)}<b>{escape(juara.klub)}</b></div>'
+               f'<div class="ov-jadwal"><span>Runners-up: {_logo(papan.klub[1])} {escape(papan.klub[1])}</span>'
+               f'<b>{papan.poin[1]} pts</b></div>'),
+        _kartu("Top four", "", daftar(papan.head(4), 1)),
+        _kartu("Relegated", "", daftar(papan.tail(3), len(papan) - 2)),
+    ]
+    return '<div class="ov-tiga">' + "".join(kartu) + "</div>"
+
+
+def pekan_akhir(df: pd.DataFrame, musim: str, n: int = 10) -> str:
+    """Hasil laga terakhir musim itu (biasanya hari terakhir liga)."""
+    sub = df[df.musim == musim].sort_values("tanggal").tail(n)
+    if sub.empty:
+        return ""
+    baris = "".join(
+        f'<a class="ov-hasil ov-jadwal-tautan" href="?buka=analisis&laga={i}" target="_self">'
+        f'<span class="k">{escape(r.tim_kandang)}{_logo(r.tim_kandang)}</span>'
+        f'<b>{int(r.gol_kandang)}-{int(r.gol_tandang)}</b>'
+        f'<span class="t">{_logo(r.tim_tandang)}{escape(r.tim_tandang)}</span></a>'
+        for i, r in sub.iterrows())
+    t = sub.tanggal.max()
+    return _kartu("Final day results", f"Last {len(sub)} games, up to {_tgl(t)}", baris)
