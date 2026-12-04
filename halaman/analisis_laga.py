@@ -614,12 +614,16 @@ def tampil() -> None:
     sim = st.session_state.pop("buka_sim", None)
     if sim and sim[0] in klub20 and sim[1] in klub20:
         st.session_state["analisis"] = {"mode": "sim", "k": sim[0], "t": sim[1]}
+        st.session_state["sim_kandang"], st.session_state["sim_tamu"] = sim[0], sim[1]
         st.session_state["ma_musim"] = MUSIM_BERJALAN
     buka = st.session_state.pop("buka_laga", None)
     if buka is not None and buka in df.index:
         st.session_state["ma_musim"] = df.loc[buka, "musim"]
         st.session_state["ma_klub"] = SEMUA_KLUB
         st.session_state["analisis"] = {"mode": "laga", "id": buka}
+        k, t = df.loc[buka, "tim_kandang"], df.loc[buka, "tim_tandang"]
+        if k in klub20 and t in klub20:  # kotak Simulate ikut pasangan laga yang dibuka
+            st.session_state["sim_kandang"], st.session_state["sim_tamu"] = k, t
         st.session_state["ma_batas"] = max(JUMLAH_AWAL, int((df.musim == df.loc[buka, "musim"]).sum()))
 
     st.markdown(

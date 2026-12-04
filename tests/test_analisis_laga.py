@@ -60,7 +60,9 @@ def test_skor_di_atas_batas_digabung_dan_faktor_netral_tanpa_data(df):
 
 
 def test_catatan_laga_paling_banyak_tiga_dan_menyebut_klub(df):
-    r = df.iloc[-1]
+    # laga yang tembakannya timpang (Liverpool 27-10 Sunderland); laga yang tembakannya
+    # seimbang cukup memberi catatan "Even on shots" tanpa nama klub
+    r = df.iloc[-2]
     catatan = catatan_laga(r)
     assert 1 <= len(catatan) <= 3
     assert any(r["tim_kandang"] in c or r["tim_tandang"] in c for c in catatan)

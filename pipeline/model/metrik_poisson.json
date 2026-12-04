@@ -8,14 +8,14 @@
     "2026/27"
   ],
   "uji": {
-    "laga": 490,
-    "akurasi_hasil": 0.4857,
-    "log_loss": 1.0227,
-    "mae_gol": 0.9025,
-    "mae_statistik": 2.1583,
-    "skor_tepat": 0.1224,
-    "akurasi_bandar": 0.4918,
-    "log_loss_bandar": 1.0173
+    "laga": 509,
+    "akurasi_hasil": 0.4872,
+    "log_loss": 1.022,
+    "mae_gol": 0.8962,
+    "mae_statistik": 2.1558,
+    "skor_tepat": 0.1257,
+    "akurasi_bandar": 0.4931,
+    "log_loss_bandar": 1.0176
   },
   "per_musim": {
     "2003/04": {
@@ -217,14 +217,14 @@
       "log_loss_bandar": 1.0153
     },
     "2026/27": {
-      "laga": 110,
-      "akurasi_hasil": 0.4727,
-      "log_loss": 1.0366,
-      "mae_gol": 0.9641,
-      "mae_statistik": 2.2542,
-      "skor_tepat": 0.1182,
-      "akurasi_bandar": 0.4818,
-      "log_loss_bandar": 1.0242
+      "laga": 129,
+      "akurasi_hasil": 0.4806,
+      "log_loss": 1.0318,
+      "mae_gol": 0.9299,
+      "mae_statistik": 2.2298,
+      "skor_tepat": 0.1318,
+      "akurasi_bandar": 0.4884,
+      "log_loss_bandar": 1.0244
     }
   },
   "statistik_tambahan": [
@@ -238,60 +238,60 @@
   ],
   "evaluasi_tambahan": {
     "penguasaan_bola_kandang": {
-      "laga": 110,
-      "mae": 7.691,
-      "mae_tebakan_rata_rata": 10.81,
-      "perbaikan": 0.2885,
-      "rata_rata_asli": 50.98
+      "laga": 129,
+      "mae": 7.626,
+      "mae_tebakan_rata_rata": 10.789,
+      "perbaikan": 0.2931,
+      "rata_rata_asli": 50.83
     },
     "umpan_kandang": {
-      "laga": 110,
-      "mae": 77.788,
-      "mae_tebakan_rata_rata": 112.105,
-      "perbaikan": 0.3061,
-      "rata_rata_asli": 456.5
+      "laga": 129,
+      "mae": 74.646,
+      "mae_tebakan_rata_rata": 109.611,
+      "perbaikan": 0.319,
+      "rata_rata_asli": 453.54
     },
     "umpan_tandang": {
-      "laga": 110,
-      "mae": 74.843,
-      "mae_tebakan_rata_rata": 99.122,
-      "perbaikan": 0.2449,
-      "rata_rata_asli": 436.04
+      "laga": 129,
+      "mae": 74.72,
+      "mae_tebakan_rata_rata": 99.639,
+      "perbaikan": 0.2501,
+      "rata_rata_asli": 436.61
     },
     "akurasi_umpan_kandang": {
-      "laga": 110,
-      "mae": 3.879,
-      "mae_tebakan_rata_rata": 5.393,
-      "perbaikan": 0.2808,
-      "rata_rata_asli": 81.43
+      "laga": 129,
+      "mae": 3.756,
+      "mae_tebakan_rata_rata": 5.243,
+      "perbaikan": 0.2837,
+      "rata_rata_asli": 81.08
     },
     "akurasi_umpan_tandang": {
-      "laga": 110,
-      "mae": 4.299,
-      "mae_tebakan_rata_rata": 5.321,
-      "perbaikan": 0.192,
-      "rata_rata_asli": 80.37
+      "laga": 129,
+      "mae": 4.389,
+      "mae_tebakan_rata_rata": 5.596,
+      "perbaikan": 0.2156,
+      "rata_rata_asli": 79.95
     },
     "penyelamatan_kiper_kandang": {
-      "laga": 110,
-      "mae": 1.279,
-      "mae_tebakan_rata_rata": 1.276,
-      "perbaikan": -0.0023,
-      "rata_rata_asli": 2.6
+      "laga": 129,
+      "mae": 1.262,
+      "mae_tebakan_rata_rata": 1.273,
+      "perbaikan": 0.0087,
+      "rata_rata_asli": 2.56
     },
     "penyelamatan_kiper_tandang": {
-      "laga": 110,
-      "mae": 1.595,
-      "mae_tebakan_rata_rata": 1.63,
-      "perbaikan": 0.0214,
-      "rata_rata_asli": 3.25
+      "laga": 129,
+      "mae": 1.605,
+      "mae_tebakan_rata_rata": 1.637,
+      "perbaikan": 0.0192,
+      "rata_rata_asli": 3.29
     },
     "penguasaan_bola_tandang": {
-      "laga": 110,
-      "mae": 7.691,
-      "mae_tebakan_rata_rata": 10.81,
-      "perbaikan": 0.2885,
-      "rata_rata_asli": 49.02
+      "laga": 129,
+      "mae": 7.626,
+      "mae_tebakan_rata_rata": 10.789,
+      "perbaikan": 0.2931,
+      "rata_rata_asli": 49.17
     }
   },
   "simulasi": 20000
