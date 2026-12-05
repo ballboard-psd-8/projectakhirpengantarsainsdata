@@ -412,6 +412,14 @@ def _insight(f: dict) -> str:
 </section>'''
 
 
+def _latar() -> str:
+    """Latar landing: gumpalan warna lembut dan bola kecil yang bergerak dengan kecepatan berbeda
+    saat halaman digulir (parallax). Warnanya dari tema dashboard: teal, mint, limau, navy."""
+    gumpal = "".join(f'<i class="lp-gumpal g{i}"></i>' for i in range(1, 6))
+    bola = "".join(f'<i class="lp-bola o{i}"></i>' for i in range(1, 5))
+    return f'<div class="lp-latar" aria-hidden="true">{gumpal}{bola}</div>'
+
+
 def _kaki() -> str:
     """Kaki halaman: "© Kelompok 8" dengan daftar anggota saat disorot, sama seperti di dashboard."""
     return (
@@ -432,7 +440,7 @@ def tampil() -> None:
     _panaskan_modul(df)
     st.markdown(f"<style>{padatkan_css(_CSS.read_text(encoding='utf-8'))}</style>", unsafe_allow_html=True)
     st.markdown(
-        '<div class="landing">'
+        '<div class="landing">' + _latar()
         + _nav(logo) + _hero(f, lambang) + _overview() + _dataset(f) + _praproses(f)
         + _modelling(perbandingan, metrik) + _insight(f) + _kaki()
         + "</div>",

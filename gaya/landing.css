@@ -356,6 +356,45 @@
 .lp-gelap { background: rgba(10, 44, 63, 0.9); border: 1px solid rgba(255, 255, 255, 0.3); }
 .lp-sorotan { background: radial-gradient(120% 140% at 100% 0%, rgba(20, 80, 111, 0.9) 0%, rgba(14, 58, 82, 0.93) 55%, rgba(10, 44, 63, 0.96) 100%); border: 1px solid rgba(255, 255, 255, 0.3); }
 
+/* ---- Latar berlapis (gumpalan warna dan bola) dengan parallax ----
+   Lapisan tetap di belakang seluruh landing (.landing memakai isolation, jadi z-index -1 tetap di
+   atas latar .stApp tetapi di bawah isi). Gumpalan memakai radial-gradient, bukan filter blur,
+   supaya ringan saat digulir. Tiap lapisan bergeser sejauh --jarak selama halaman digulir dari
+   atas sampai bawah: gumpalan besar lambat, bola kecil cepat, sehingga kedalamannya terasa. */
+.landing { position: relative; isolation: isolate; }
+.stApp [data-testid="stMain"]:has(.landing) { scroll-timeline: --lp-halaman block; }
+.lp-latar { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.lp-latar i { position: absolute; display: block; border-radius: 50%; will-change: translate; }
+.lp-gumpal { width: var(--u); height: var(--u); }
+.lp-gumpal.g1 { --u: 62vmax; left: -18vmax; top: -16vmax; --jarak: 18vh;
+  background: radial-gradient(circle, rgba(127, 214, 207, 0.55) 0%, rgba(127, 214, 207, 0) 68%); }
+.lp-gumpal.g2 { --u: 48vmax; right: -14vmax; top: 6vh; --jarak: -26vh;
+  background: radial-gradient(circle, rgba(139, 212, 62, 0.32) 0%, rgba(139, 212, 62, 0) 66%); }
+.lp-gumpal.g3 { --u: 54vmax; left: 22vw; top: 70vh; --jarak: -48vh;
+  background: radial-gradient(circle, rgba(21, 125, 123, 0.30) 0%, rgba(21, 125, 123, 0) 66%); }
+.lp-gumpal.g4 { --u: 44vmax; right: -10vmax; top: 120vh; --jarak: -80vh;
+  background: radial-gradient(circle, rgba(20, 80, 111, 0.22) 0%, rgba(20, 80, 111, 0) 66%); }
+.lp-gumpal.g5 { --u: 40vmax; left: -12vmax; top: 160vh; --jarak: -110vh;
+  background: radial-gradient(circle, rgba(159, 211, 230, 0.45) 0%, rgba(159, 211, 230, 0) 66%); }
+/* bola kecil padat, seperti titik ungu pada contoh, dengan kilap di kiri atas */
+.lp-bola { width: var(--u); height: var(--u); box-shadow: 0 24px 40px -18px rgba(14, 58, 82, 0.45); }
+.lp-bola.o1 { --u: 72px; right: 9vw; top: 30vh; --jarak: -70vh;
+  background: radial-gradient(circle at 32% 30%, #7FD6CF 0%, #157D7B 62%, #0E5F5D 100%); }
+.lp-bola.o2 { --u: 28px; left: 7vw; top: 62vh; --jarak: -120vh;
+  background: radial-gradient(circle at 32% 30%, #D6F5B0 0%, #8BD43E 60%, #5E9F22 100%); }
+.lp-bola.o3 { --u: 44px; left: 46vw; top: 112vh; --jarak: -150vh;
+  background: radial-gradient(circle at 32% 30%, #6FA4C0 0%, #14506F 62%, #0A2C3F 100%); }
+.lp-bola.o4 { --u: 18px; right: 22vw; top: 150vh; --jarak: -190vh;
+  background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #9FD3E6 70%); }
+@supports (animation-timeline: scroll()) {
+  .lp-latar i {
+    animation: lp-px-latar linear both; animation-timeline: --lp-halaman;
+  }
+  .lp-gumpal.g2, .lp-gumpal.g4 { animation-name: lp-px-latar-putar; }
+}
+@keyframes lp-px-latar { to { translate: 0 var(--jarak, -20vh); } }
+@keyframes lp-px-latar-putar { to { translate: 0 var(--jarak, -20vh); scale: 1.15; } }
+
 /* ---- Gerak: satu rangkaian masuk di hero, bagian lain muncul saat digulir ---- */
 .lp-masuk { animation: lp-naik 700ms var(--lp-kurva) both; animation-delay: calc(150ms + var(--d, 0) * 110ms); }
 @keyframes lp-hero-masuk { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
