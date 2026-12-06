@@ -341,10 +341,16 @@ def main() -> None:
     peluang, skor_utama, peluang_skor, alternatif = [], [], [], []
     for r in fitur[ada].itertuples():
         m = matriks_skor(r.duga_gol_kandang, r.duga_gol_tandang, rho)
-        peluang.append(peluang_hasil(m))
+        ph = peluang_hasil(m)
+        peluang.append(ph)
         urut = np.dstack(np.unravel_index(np.argsort(-m.ravel()), m.shape))[0][:5]
-        skor_utama.append(f"{urut[0][0]}-{urut[0][1]}")
-        peluang_skor.append(round(float(m[urut[0][0], urut[0][1]]), 4))
+        # skor dugaan diambil dari hasil yang paling mungkin (menang kandang, seri, menang tandang),
+        # supaya skor tidak bertentangan dengan peluang yang ditampilkan
+        h = int(np.argmax(ph))
+        saring = np.tril(np.ones_like(m), -1) if h == 0 else np.eye(len(m)) if h == 1 else np.triu(np.ones_like(m), 1)
+        x, y = np.unravel_index((m * saring).argmax(), m.shape)
+        skor_utama.append(f"{x}-{y}")
+        peluang_skor.append(round(float(m[x, y]), 4))
         alternatif.append(json.dumps({f"{a}-{b}": round(float(m[a, b]), 4) for a, b in urut}))
     peluang = np.array(peluang)
     for k in ("peluang_menang_kandang", "peluang_seri", "peluang_menang_tandang", "peluang_skor_dugaan"):

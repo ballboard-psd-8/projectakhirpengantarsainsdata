@@ -212,8 +212,9 @@ def _ringkas_model(k: str, t: str, gk: int, gt: int, ens: dict) -> str:
     nama = {"k": f"{escape(k)} menang", "s": "seri", "t": f"{escape(t)} menang"}
     skor = ens.get("skor_dugaan")
     tepat = tebak == asli
+    skor_tepat = skor == f"{gk}-{gt}"
     tanda = (f'<span class="tanda-model {"tepat" if tepat else "meleset"}">'
-             f'{"Correct" if tepat else "Wrong"}{", exact score" if skor == f"{gk}-{gt}" else ""}</span>')
+             f'Result {"right" if tepat else "wrong"} · Score {"right" if skor_tepat else "wrong"}</span>')
     return (
         f'<div class="ringkas-model"><div class="stat-judul">Pre-match prediction{tanda}</div>'
         f'<p>{escape(k)} <b>{round(100 * pk)}%</b> · Draw <b>{round(100 * ps)}%</b> · '
@@ -607,8 +608,11 @@ def tampil_simulasi(df: pd.DataFrame, klub_k: str, klub_t: str, jadwal: str | No
 
 # -------------------------------------------------------------------- tampil
 
-def _pilih(pilihan: dict) -> None:
+def _pilih(pilihan: dict, sim: tuple[str, str] | None = None) -> None:
+    """Buka laga atau simulasi; kotak Simulate a match ikut pasangan tim itu (kalau musim ini)."""
     st.session_state["analisis"] = pilihan
+    if sim is not None:
+        st.session_state["sim_kandang"], st.session_state["sim_tamu"] = sim
 
 
 def _tambah_batas() -> None:
@@ -661,7 +665,7 @@ def _laga_mendatang(klub: str, pilihan: dict, n: int = 5) -> None:
                             unsafe_allow_html=True)
                 st.button(f"Simulate {r.tim_kandang} vs {r.tim_tandang}", key=f"pilih-laga-m{r.Index}",
                           on_click=_pilih, args=({"mode": "sim", "k": r.tim_kandang, "t": r.tim_tandang,
-                                                  "jadwal": jadwal},))
+                                                  "jadwal": jadwal}, (r.tim_kandang, r.tim_tandang)))
 
 
 def _daftar_laga(df: pd.DataFrame, klub_saya: str) -> pd.DataFrame:
@@ -703,7 +707,9 @@ def _daftar_laga(df: pd.DataFrame, klub_saya: str) -> pd.DataFrame:
                     st.markdown(_kartu_laga(r, r.Index == aktif_id, i), unsafe_allow_html=True)
                     st.button(f"Open {r.tim_kandang} vs {r.tim_tandang}",
                               key=f"pilih-laga-{r.Index}", on_click=_pilih,
-                              args=({"mode": "laga", "id": int(r.Index)},))
+                              args=({"mode": "laga", "id": int(r.Index)},
+                                    (r.tim_kandang, r.tim_tandang)
+                                    if {r.tim_kandang, r.tim_tandang} <= set(klub_musim(df, MUSIM_BERJALAN)) else None))
         if len(laga) > batas:
             st.button(f"Show {min(JUMLAH_AWAL, len(laga) - batas)} more",
                       key="tambah-laga", on_click=_tambah_batas, width="stretch")
