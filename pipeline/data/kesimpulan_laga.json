@@ -1521,8 +1521,8 @@
  "2026/27|Brighton|Man City": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man City is slightly favored to win with a 38% probability compared to Brighton's 36%. Given the recent form of MKMMK for Brighton and MKKKS for Man City, the model predicts a 1-1 draw. The expected stats show both teams recording 12 shots and 4 shots on target. Man City is projected to hold 54% possession with 500 passes, while Brighton is expected to make 422 passes.",
-  "sidik": "ee3172df66d0",
+  "teks": "Brighton is favored to win this match on 23-01-2027 with a 38% probability compared to 36% for Man City. The model predicts a 1-0 scoreline based on recent form and Elo ratings. Brighton is expected to have 46% possession and 13 shots, while Man City should record 54% possession and 11 shots. Both teams are projected to finish with 4 shots on target and 5 corners each.",
+  "sidik": "ef7c951cdcc1",
   "bahasa": "en"
  },
  "2026/27|Arsenal|Newcastle": {
@@ -1535,8 +1535,8 @@
  "2026/27|Fulham|Aston Villa": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Fulham hosts Aston Villa on 23-01-2027 with a slight edge in the model's win probability at 39 percent compared to 35 percent for the visitors. Despite Fulham's recent form of MSSSK and Villa's SSSSM, the match is expected to end in a 1-1 draw. Both teams are projected to finish with 4 shots on target each while Fulham holds a marginal advantage in possession at 51 percent.",
-  "sidik": "fc899e70a5ab",
+  "teks": "Fulham is favored to win this match with a 39 percent probability despite their recent MSSSK form compared to Aston Villa's SSSSM record. The model predicts a 2-1 scoreline for the home side. Fulham is expected to control 51 percent of possession and take 14 shots. Both teams are projected to record 4 shots on target and 2 yellow cards each in this week 22 fixture.",
+  "sidik": "c9f38dcc001d",
   "bahasa": "en"
  },
  "2026/27|Liverpool|Everton": {
@@ -1556,50 +1556,50 @@
  "2026/27|Newcastle|Brighton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton is favored to win this match with a 44% probability, as they hold a higher Elo rating of 1606 compared to Newcastle at 1535. The model predicts a 1-1 draw as the most likely scoreline. Statistics suggest Brighton will control 59% of possession and record 15 shots, while Newcastle is expected to have 41% possession and 11 shots.",
-  "sidik": "77625b558423",
+  "teks": "Brighton is favored to win this match with a 44% probability, as they hold a higher Elo rating of 1606 compared to Newcastle's 1535. The model predicts a 0-1 final score for the visitors. Expected statistics suggest Brighton will dominate with 59% possession, 15 shots, and 497 passes. Newcastle enters this week 23 fixture with recent form of KSSMM, while Brighton follows a record of MMKKS.",
+  "sidik": "4692ed385a3b",
   "bahasa": "en"
  },
  "2026/27|Man City|Arsenal": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man City hosts Arsenal on 30-01-2027 with recent form of KKSSM against Arsenal's MMSSS. Despite the lower Elo rating of 1684 compared to 1715, the model favors Man City with a 49% win probability. The predicted score is 1-1, with Man City expected to hold 52% possession and record 14 shots. Both teams are projected to finish with 12 fouls and 2 yellow cards each.",
-  "sidik": "03522a31fc3c",
+  "teks": "Man City holds a 49% chance to win this upcoming match against Arsenal due to their home advantage despite Arsenal having a stronger recent form of MMSSS compared to KKSSM. The model predicts a 2-1 scoreline for the hosts. Man City is expected to edge the stats with 52% possession and 14 shots compared to 11 for Arsenal. Both teams are projected to finish with 12 fouls and 2 yellow cards each.",
+  "sidik": "f0f498fdc64a",
   "bahasa": "en"
  },
  "2026/27|Hull|Crystal Palace": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Hull faces Crystal Palace on January 30, 2027, with the home side favored to win due to their SKMMS form compared to the visitors' five consecutive losses. The model gives Hull a 55% chance of victory, though the most likely final score is a 1-1 draw. Expected stats show Hull taking 15 shots to Crystal Palace's 11, while the visitors are projected to hold 54% of possession.",
-  "sidik": "0730ca646bf0",
+  "teks": "Hull is favored to win on January 30, 2027, given their recent form of SKMMS compared to the five consecutive losses for Crystal Palace. The model predicts a 1-0 victory for the home side with a 55% win probability. Hull is expected to record 15 shots and 6 corners, while Crystal Palace is projected to hold 54% of the ball.",
+  "sidik": "66da9bbebec2",
   "bahasa": "en"
  },
  "2026/27|Coventry|Leeds": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Leeds holds a higher Elo rating of 1555 compared to Coventry at 1468, making them the slight favorites with a 39% win probability. The model predicts a 1-1 draw for this match. Both teams are expected to record 13 shots and 4 shots on target. Leeds should edge the possession with 55% against Coventry's 45%.",
-  "sidik": "40d4d251a439",
+  "teks": "Leeds are the favorites to win this match with a 39 percent probability compared to 34 percent for Coventry. Leeds hold a higher Elo rating of 1555 and are expected to win 0-1. The model predicts Leeds will control 55 percent of possession and complete 450 passes. Both teams are expected to finish with 13 shots and 4 shots on target.",
+  "sidik": "cc6dfaecd705",
   "bahasa": "en"
  },
  "2026/27|Chelsea|Nott'm Forest": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Chelsea are the favorites with a 50% chance of winning given their slightly higher Elo rating of 1515 compared to 1512. The model predicts a 1-1 draw as the most likely outcome. Chelsea are expected to control 59% of possession with 15 shots, while Nott'm Forest should record 11 shots. The match is projected to feature 541 completed passes for the home side and 371 for the visitors.",
-  "sidik": "e7ac2fb5733a",
+  "teks": "Chelsea face Nott'm Forest on 30-01-2027 with a slight edge in Elo ratings and recent form. The model favors Chelsea with a 50% win probability and predicts a 2-1 final score. Expect Chelsea to dominate possession with 59% and record 15 shots compared to 11 for the visitors. Overall, Chelsea are expected to complete 541 passes with 84% accuracy against 371 passes from Nott'm Forest.",
+  "sidik": "788f61421093",
   "bahasa": "en"
  },
  "2026/27|Brentford|Man United": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brentford is favored to win this match on January 30, 2027, due to a stronger Elo rating of 1602 compared to 1492 and better recent form. The model predicts a 1-1 draw with a 46% chance for a home win. Both teams are expected to have 14 shots and 4 shots on target, with Brentford holding 51% of the possession.",
-  "sidik": "88ea756f95e0",
+  "teks": "Brentford is favored to win this match on January 30, 2027, due to their superior Elo rating of 1602 and better recent form compared to Man United. The model predicts a 2-1 victory for Brentford, with a 46% win probability. Both teams are expected to record 14 shots and 4 shots on target, while Brentford maintains a slight edge with 51% possession and 448 completed passes.",
+  "sidik": "753d238017e0",
   "bahasa": "en"
  },
  "2026/27|Bournemouth|Fulham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Bournemouth is favored to win this match with a 54% probability due to their superior form of MMMMS compared to Fulham's MSSSK and a higher Elo rating of 1606. The model predicts a 1-1 draw as the most likely outcome. Bournemouth is expected to take 16 shots with 5 on target, while Fulham should manage 10 shots with 3 on target. Both teams are projected to have 81% pass accuracy.",
-  "sidik": "7f29aed0ce63",
+  "teks": "Bournemouth enters this match in stronger form with four wins and a draw compared to Fulham's recent slump. The model favors Bournemouth with a 54% chance of winning, predicting a 1-0 result. Bournemouth is expected to record 16 shots and 5 shots on target, while Fulham should see slightly more possession at 51%. Both teams are projected to finish with 2 yellow cards each in this week 23 fixture.",
+  "sidik": "3a84d87535b8",
   "bahasa": "en"
  },
  "2026/27|Aston Villa|Ipswich": {
@@ -1611,58 +1611,58 @@
  },
  "2026/27|Sunderland|Aston Villa": {
   "status": "mendatang",
-  "sumber": "template",
-  "teks": "The model favours Aston Villa for Sunderland vs Aston Villa: home win 29%, draw 25%, away win 46%. Most likely score 1-1.",
-  "sidik": "ef2ea7d3a1cc",
+  "sumber": "gemini",
+  "teks": "Aston Villa is the favorite to win this match on 06-02-2027 due to their superior Elo rating of 1557 and a stronger recent form of SSSSM compared to Sunderland's KMSKK. The model predicts a 1-2 scoreline for the visitors. Aston Villa is expected to dominate possession with 61 percent and maintain an 85 percent passing accuracy. Both teams are projected to finish with 14 and 13 shots respectively.",
+  "sidik": "1113f0dc309c",
   "bahasa": "en"
  },
  "2026/27|Nott'm Forest|Brentford": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Nott'm Forest faces Brentford on 06-02-2027 with a model favoring the home side at 41% due to their recent form of KMKMS compared to the visitors' MKMMS. The predicted score is 1-1, with Nott'm Forest expected to have 46% possession and 16 shots against 54% possession and 11 shots for Brentford. Both teams are projected to earn 5 corners and receive 2 yellow cards each during this week 24 match.",
-  "sidik": "fd0d8db95d1c",
+  "teks": "Nott'm Forest faces Brentford on 06-02-2027 with a recent form of KMKMS compared to Brentford's MKMMS. The model favors Nott'm Forest with a 41% win probability, predicting a 1-0 scoreline. Expected statistics include 16 shots for the home side against 11 for the visitors, with 46% ball possession for Nott'm Forest and 54% for Brentford.",
+  "sidik": "c34062659b17",
   "bahasa": "en"
  },
  "2026/27|Man United|Chelsea": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man United host Chelsea on 06-02-2027 with the model favoring the home side at 40% to win despite their recent KSKKK form compared to Chelsea's MKKKM. The predicted score is 1-1. The match is expected to see Chelsea control 56% of possession and 518 passes, while Man United are projected to record 15 shots and 6 shots on target.",
-  "sidik": "acaf25a9075b",
+  "teks": "Man United hosts Chelsea on 06-02-2027 with the model favoring the home side at 40 percent despite their recent KSKKK form compared to Chelsea's MKKKM. The predicted score is 2-1 with Man United expected to record 15 shots and 44 percent possession against Chelsea. Chelsea is projected to have 56 percent possession and 12 shots in this week 24 match.",
+  "sidik": "78d2cb34e58e",
   "bahasa": "en"
  },
  "2026/27|Leeds|Bournemouth": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Bournemouth holds a higher Elo rating of 1606 compared to 1555 for Leeds, but the model favors a home win for Leeds with a 39 percent probability. The predicted score is 1-1, with both teams expected to have 4 shots on target. Leeds is projected to have 49 percent possession and 13 total shots, while Bournemouth should manage 51 percent possession and 12 shots.",
-  "sidik": "86654e852762",
+  "teks": "Leeds hosts Bournemouth on 06-02-2027 with the model favoring the home side despite their recent KMMMK form compared to the visitors' MMMMS run. The model gives Leeds a 39% chance of winning with a predicted score of 1-0. Expected stats include 49% possession for Leeds and 51% for Bournemouth, with both teams projected to record 4 shots on target.",
+  "sidik": "d16673c20141",
   "bahasa": "en"
  },
  "2026/27|Ipswich|Tottenham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Tottenham is favored to win this match with a 55% probability, supported by their stronger recent form of MMKMM compared to Ipswich's SKKSK. The model predicts a 1-1 scoreline with Tottenham expected to dominate possession at 63% to 37%. Tottenham should record 15 shots and 581 passes, while Ipswich is expected to manage 12 shots and 339 passes.",
-  "sidik": "1ac860b75ab9",
+  "teks": "Tottenham are favored to win this match due to their superior Elo rating of 1512 and a recent form of MMKMM compared to Ipswich's SKKSK. The model predicts a 1-2 scoreline with Tottenham expected to control possession at 63 percent. We anticipate 15 shots from the visitors against 12 from the hosts, with Tottenham maintaining an 88 percent pass accuracy.",
+  "sidik": "6663bff8e40a",
   "bahasa": "en"
  },
  "2026/27|Fulham|Man City": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man City is favored to win this match with a 49% probability, given their higher Elo rating of 1684 compared to Fulham's 1500. The model predicts a 1-1 draw as the most likely scoreline. Man City is expected to control the game with 57% possession and 13 shots, while Fulham is projected to have 43% possession and 11 shots.",
-  "sidik": "8949ce622e55",
+  "teks": "Man City enters this match as the favorite with a 49% win probability due to their higher Elo rating of 1684 compared to Fulham at 1500. The predicted final score is 0-1 for the visitors. Man City is expected to control the game with 57% possession and 563 passes, while Fulham will likely record 11 shots and 43% possession.",
+  "sidik": "3217cba7597b",
   "bahasa": "en"
  },
  "2026/27|Everton|Newcastle": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Everton faces Newcastle on 06-02-2027 with the model favoring the home side at 40% win probability compared to 34% for the visitors. Recent form shows Everton with MMKSK and Newcastle with KSSMM. The predicted score is 1-1, with expected stats including 15 shots for Everton and 13 for Newcastle. Both teams are expected to record 5 corners and 11 fouls each during the match.",
-  "sidik": "b95b51c5d073",
+  "teks": "Everton faces Newcastle on 06-02-2027 with recent forms of MMKSK and KSSMM respectively. The model favors Everton to win with a 40% probability compared to 34% for Newcastle. The predicted score is 2-1 with Everton expected to record 15 shots and 5 shots on target. Newcastle is projected to edge possession at 51% and complete 439 passes throughout the match.",
+  "sidik": "7b7aa8890d3d",
   "bahasa": "en"
  },
  "2026/27|Crystal Palace|Coventry": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Coventry is favored to win this match due to their superior Elo rating of 1468 and better recent form compared to Crystal Palace. The model predicts a 1-1 draw, with Coventry holding a 41% chance of victory against 32% for the home side. Both teams are expected to record 14 shots and 5 corners during the game. Crystal Palace enters this fixture following five consecutive losses, while Coventry has recorded two wins in their last five matches.",
-  "sidik": "b2190b45bf95",
+  "teks": "Coventry is favored to win this match with a 41% probability compared to 32% for Crystal Palace. While Crystal Palace has lost their last five games, Coventry enters with a mixed recent record of win, loss, win, loss, and win. The model predicts a 0-1 victory for the visitors. Both teams are expected to record 14 shots and 5 corners, with Crystal Palace holding 52% possession.",
+  "sidik": "398d27f7329b",
   "bahasa": "en"
  },
  "2026/27|Brighton|Hull": {
@@ -1675,29 +1675,29 @@
  "2026/27|Arsenal|Liverpool": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Arsenal faces Liverpool on 06-02-2027 with a higher Elo rating of 1715 compared to 1631. The model favors Arsenal with a 49% win probability, though a 1-1 draw is the most likely score. Expected stats include 15 shots for Arsenal and 12 for Liverpool, with 51% possession for the hosts. Both teams have shown mixed recent form, with Arsenal recording MMSSS and Liverpool KMMSM in their last five matches.",
-  "sidik": "e24384ae33d0",
+  "teks": "Arsenal are the favourites for the match on 06-02-2027 based on their higher Elo rating of 1715 compared to 1631. The model predicts a 2-1 win for Arsenal with a 49% win probability. Expected stats for the match include 15 shots and 5 shots on target for the hosts, while the visitors are projected to have 12 shots and 4 shots on target.",
+  "sidik": "bb6df24d72b2",
   "bahasa": "en"
  },
  "2026/27|Tottenham|Man City": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man City is favored to win this match with a 41% probability compared to 33% for Tottenham, despite their recent form of KKSSM versus Tottenham's MMKMM. The model predicts a 1-1 draw as the most likely score. Both teams are expected to record 12 shots and 4 shots on target, while sharing 50% possession each. Man City holds a higher Elo rating of 1684 against Tottenham's 1512.",
-  "sidik": "ff6feb1efeb0",
+  "teks": "Man City is favored to win this match with a 41% probability compared to 33% for Tottenham, given their higher Elo rating of 1684. The model predicts a 1-2 victory for the visitors. Both teams are expected to finish with 12 shots and 4 shots on target, while sharing 50% of the possession.",
+  "sidik": "6e7a52a73c76",
   "bahasa": "en"
  },
  "2026/27|Newcastle|Chelsea": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Chelsea is the slight favorite to win this match with a 38% probability compared to 36% for Newcastle, given their recent form of MKKKM versus KSSMM. The model predicts a 1-1 draw as the most likely scoreline. Expected stats include 12 shots for Newcastle and 13 for Chelsea, with ball possession projected at 45% for the hosts and 55% for the visitors.",
-  "sidik": "0b77776b6e33",
+  "teks": "Chelsea are slight favorites to win this match on February 10, 2027, given their 38% win probability compared to 36% for Newcastle. The model predicts a 1-2 scoreline with Chelsea expected to hold 55% possession and record 13 shots. While Newcastle have better recent form with KSSMM versus Chelsea's MKKKM, the visitors lead the Elo ratings with 1515 points against 1535. Both teams are expected to earn 5 corners each during the game.",
+  "sidik": "e47d1c41c787",
   "bahasa": "en"
  },
  "2026/27|Man United|Brighton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton are the favorites for this match on 10-02-2027 with a 41% win probability, as they hold a higher Elo rating of 1606 compared to Man United's 1492. While Man United have lost four of their last five games, the model predicts a 1-1 draw. The expected stats show Brighton dominating possession with 60% and 524 passes, while both teams are predicted to have 14 shots and 5 shots on target.",
-  "sidik": "448c31f9b0f7",
+  "teks": "Brighton is favored to win this match with a 41% probability compared to 34% for Man United, largely due to their superior recent form and higher Elo rating. The model predicts a 1-2 scoreline in favor of Brighton. Expected statistics suggest Brighton will control 60% of possession and complete 524 passes, while both teams are predicted to record 14 shots and 5 shots on target.",
+  "sidik": "b5938036df22",
   "bahasa": "en"
  },
  "2026/27|Ipswich|Arsenal": {
@@ -1710,57 +1710,57 @@
  "2026/27|Hull|Sunderland": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Hull are favored to win this match on February 10, 2027, due to their superior Elo rating of 1526 compared to Sunderland's 1442 and their stronger recent form of SKMMS. The model predicts a 1-1 draw with a 51 percent chance of a home victory. Expected stats include 15 shots for Hull and 11 for Sunderland, with both teams likely committing 11 fouls. Hull is expected to hold 49 percent possession while Sunderland manages 51 percent.",
-  "sidik": "4c13d9e4070a",
+  "teks": "Hull are the favorites to win this match on February 10, 2027, due to their superior Elo rating of 1526 and better recent form of SKMMS compared to Sunderland's KMSKK. The model predicts a 1-0 victory for Hull, with a 51% chance of a home win. Expected stats include 15 shots for Hull and 11 for Sunderland, with both teams likely committing 11 fouls each.",
+  "sidik": "87ac67839d7c",
   "bahasa": "en"
  },
  "2026/27|Fulham|Nott'm Forest": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Fulham are the slight favorites to win at 43 percent despite their recent MSSSK form compared to Nott'm Forest's KMKMS record. The model predicts a 1-1 draw as the most likely outcome. Fulham are expected to control 58 percent of possession and attempt 13 shots, while Nott'm Forest should manage 12 shots. Both teams are projected to have 4 shots on target and receive 2 yellow cards each.",
-  "sidik": "4439402726fb",
+  "teks": "Fulham is favored to win this match with a 43% probability despite their recent MSSSK form compared to Nott'm Forest's KMKMS. The model predicts a 1-0 victory for the home side. Fulham is expected to control 58% of possession and complete 543 passes, while both teams are predicted to record 4 shots on target.",
+  "sidik": "7ae8719c983e",
   "bahasa": "en"
  },
  "2026/27|Everton|Leeds": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Leeds are slight favourites to win this match with a 38% probability compared to 35% for Everton, as they hold a higher Elo rating of 1555. The most likely outcome is a 1-1 draw. Expected stats show an even contest with 13 shots for Everton and 14 for Leeds. Both teams are predicted to have 4 shots on target and 5 corners each in this upcoming week 25 fixture.",
-  "sidik": "5a37ace3f765",
+  "teks": "Leeds enters this match as the slight favorite with a 38% chance of winning compared to Everton's 35%. While Everton’s recent form is MMKSK and Leeds stands at KMMMK, the higher Elo rating of 1555 favors the visitors. The model predicts a 0-1 scoreline with Leeds expected to control 52% of possession. Both teams are projected to finish with 4 shots on target and 5 corners each.",
+  "sidik": "5c5c5ca2c7d2",
   "bahasa": "en"
  },
  "2026/27|Crystal Palace|Brentford": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brentford are the favorites to win this match with a 51% probability compared to 25% for Crystal Palace. While Brentford have recent form of MKMMS and a higher Elo rating of 1602, the model predicts a 1-1 scoreline. The expected stats suggest Brentford will control more possession at 56% and record 15 shots. Crystal Palace enter the game after five consecutive losses and hold an Elo rating of 1409.",
-  "sidik": "7f2d6cf4e846",
+  "teks": "Brentford is favored to win this match with a 51% probability due to their superior recent form compared to Crystal Palace. The model predicts a 1-2 scoreline for the visitors. Brentford is expected to control the game with 56% possession and 15 shots, while Crystal Palace will likely manage 44% possession and 13 shots. Both teams are projected to commit 10 fouls and receive 2 yellow cards each.",
+  "sidik": "e727d5f307c3",
   "bahasa": "en"
  },
  "2026/27|Coventry|Liverpool": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Liverpool is favoured to win this match with a 57% probability compared to Coventry's 21% chance, largely due to their higher Elo rating of 1631. The model predicts a 1-1 draw as the most likely scoreline despite the visitor's advantage. Expected stats suggest Liverpool will control possession at 62% and record 17 shots, while Coventry is projected to manage 38% possession and 12 shots.",
-  "sidik": "681a5fff472c",
+  "teks": "Liverpool is the favorite to win this match with a 57% probability due to their higher Elo rating of 1631 compared to Coventry at 1468. The model predicts a 1-2 scoreline with Liverpool expected to dominate possession at 62% and record 17 shots. Coventry will likely struggle to keep pace with only 38% possession and 12 shots expected. Both teams are predicted to receive 2 yellow cards each during this week 25 fixture on 10-02-2027.",
+  "sidik": "267bcfbef391",
   "bahasa": "en"
  },
  "2026/27|Aston Villa|Bournemouth": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Aston Villa faces Bournemouth on 10-02-2027 with the model favoring the home side at 39% win probability compared to 36% for the visitors. Given the recent form of SSSSM for Aston Villa and MMMMS for Bournemouth, the model predicts a 1-1 draw. Expected stats include 53% possession for the hosts and 14 shots against 13 for Bournemouth. Both teams are expected to earn 5 corners each during the match.",
-  "sidik": "aecf9196171e",
+  "teks": "Aston Villa is slightly favoured to win this match with a 39% probability despite Bournemouth having a stronger recent form of MMMMS compared to SSSSM. The model predicts a 2-1 victory for the home side. Aston Villa is expected to record 53% possession and 14 shots, while Bournemouth is projected to have 13 shots and 47% possession. Both teams are anticipated to earn 5 corners each during the game.",
+  "sidik": "868f0c41875d",
   "bahasa": "en"
  },
  "2026/27|Sunderland|Everton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Everton holds a slightly higher Elo rating and better recent form than Sunderland, making them the narrow favorites for this match. The model predicts a 1-1 draw with a 37% chance of an away win. Both teams are expected to finish with 4 shots on target and 5 corners each. Everton is projected to command 54% possession and complete 465 passes throughout the game.",
-  "sidik": "dc581afb6eff",
+  "teks": "Everton is the slight favorite to win this match on 20-02-2027 based on their superior Elo rating of 1505 and stronger recent form of MMKSK compared to Sunderland's KMSKK. The model predicts a 0-1 victory for the visitors with a 37% win probability. Expected stats suggest a close game with 14 shots for Sunderland and 13 for Everton, while Everton should control more of the ball with 54% possession.",
+  "sidik": "58baec859f6b",
   "bahasa": "en"
  },
  "2026/27|Nott'm Forest|Man United": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Nott'm Forest is favored to win this match with a 42% probability due to their superior Elo rating of 1512 and better recent form of KMKMS compared to Man United's KSKKK. The model predicts a 1-1 draw as the most likely outcome. Expected stats include 15 shots for Nott'm Forest and 12 for Man United, with both teams likely recording 4 shots on target.",
-  "sidik": "6224da12a5e7",
+  "teks": "Nott'm Forest is favored to win this match due to their higher ELO rating of 1512 compared to 1492 and better recent form. The model predicts a 2-1 victory for the home side with a 42 percent win probability. Expected stats include 15 shots for Nott'm Forest and 12 for Man United, with both teams likely to record 4 shots on target.",
+  "sidik": "591af247f494",
   "bahasa": "en"
  },
  "2026/27|Man City|Newcastle": {
@@ -1772,16 +1772,16 @@
  },
  "2026/27|Liverpool|Hull": {
   "status": "mendatang",
-  "sumber": "template",
-  "teks": "The model favours Liverpool for Liverpool vs Hull: home win 67%, draw 19%, away win 13%. Most likely score 2-0.",
+  "sumber": "gemini",
+  "teks": "Liverpool is favored to win this match on February 20, 2027, due to their higher Elo rating of 1631 compared to Hull's 1526. The model predicts a 2-0 scoreline with a 67% chance of a home victory. Liverpool is expected to dominate possession with 68% and record 20 shots, while Hull is projected to manage 32% possession and 9 shots.",
   "sidik": "0922777fd559",
   "bahasa": "en"
  },
  "2026/27|Leeds|Aston Villa": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Leeds faces Aston Villa on 20-02-2027 with recent form showing KMMMK for the hosts and SSSSM for the visitors. The model favors Leeds with a 45% win probability despite similar Elo ratings. The predicted score is 1-1, with Leeds expected to have 47% possession and 15 shots compared to 11 for Aston Villa. Expected stats include 6 corners for Leeds and 4 for Aston Villa with 395 and 464 total passes respectively.",
-  "sidik": "bd67b3544bcc",
+  "teks": "Leeds hosts Aston Villa on 20-02-2027 with the model favoring the home side at 45% despite their recent KMMMK form compared to Aston Villa's SSSSM. The predicted score is 2-1 with Leeds expected to have 47% possession and 15 shots. Aston Villa is projected to have 53% possession and 11 shots. Both teams are closely matched in Elo ratings at 1555 and 1557 respectively.",
+  "sidik": "6f843f6a7e95",
   "bahasa": "en"
  },
  "2026/27|Chelsea|Ipswich": {
@@ -1794,15 +1794,15 @@
  "2026/27|Brighton|Tottenham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton holds a higher Elo rating of 1606 compared to Tottenham at 1512, making the home side the favorite with a 49% chance of winning. Despite the recent form of MMKKS for Brighton and MMKMM for Tottenham, the model predicts a 1-1 draw. The match is expected to see Brighton record 16 shots and 6 corners, while Tottenham is projected to control 54% of possession with 471 passes.",
-  "sidik": "1a5454256c4f",
+  "teks": "Brighton are favored to win this match against Tottenham due to their higher Elo rating of 1606 compared to 1512. The model gives the home side a 49% chance of victory and predicts a 1-0 scoreline. Expected stats for the match include 16 shots for Brighton against 10 for Tottenham, with the visitors likely to hold 54% of possession.",
+  "sidik": "2180c5f81cbb",
   "bahasa": "en"
  },
  "2026/27|Brentford|Coventry": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brentford holds a higher Elo rating of 1602 compared to Coventry at 1468, leading the model to favor the home side with a 53% win probability. The match is expected to end in a 1-1 draw. Brentford is projected to control 58% of possession and record 16 shots, while Coventry is expected to have 12 shots. Both teams are predicted to commit 11 fouls and receive 2 yellow cards each.",
-  "sidik": "d5f4f8f08673",
+  "teks": "Brentford is the favorite for this match on 20-02-2027 due to their higher Elo rating of 1602 compared to Coventry's 1468. The model gives the home side a 53% chance of winning, with a predicted score of 1-0. Brentford is expected to control 58% of possession and record 16 shots throughout the game. Recent form shows Brentford with MKMMS and Coventry with MKMKM leading into this week 26 fixture.",
+  "sidik": "a3aaafe63cc9",
   "bahasa": "en"
  },
  "2026/27|Bournemouth|Crystal Palace": {
@@ -1822,78 +1822,78 @@
  "2026/27|Tottenham|Liverpool": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Liverpool is favored to win with a 41% probability compared to 34% for Tottenham, as they hold a higher Elo rating of 1631. The model predicts a 1-1 draw as the most likely scoreline. Expected stats for the match include 14 shots for Tottenham and 13 for Liverpool, with both teams projected to have 4 shots on target. Tottenham is expected to have 53% possession and complete 475 passes.",
-  "sidik": "cf81198b42d3",
+  "teks": "Liverpool is favored to win this match with a 41% probability, compared to 34% for Tottenham, due to their higher Elo rating of 1631. The model predicts a 1-2 victory for the visitors. Expected stats show Tottenham holding 53% possession and recording 14 shots, while Liverpool is projected to have 13 shots and 47% possession. Both teams are expected to finish with 4 shots on target and 5 corners each.",
+  "sidik": "ea7fa061903f",
   "bahasa": "en"
  },
  "2026/27|Newcastle|Brentford": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Newcastle faces Brentford on 27-02-2027 with the model favoring the home side at 38% to win compared to 36% for the visitors. While Brentford holds a higher ELO rating, Newcastle enters the match with two consecutive wins. The predicted score is 1-1, with both teams expected to have 50% possession and 4 shots on target each.",
-  "sidik": "b7c8df41b111",
+  "teks": "Newcastle hosts Brentford on 27-02-2027 with both teams showing mixed recent form. The model favors Newcastle to win with a 38% probability compared to 36% for Brentford. The predicted score is 1-0, with expected stats including 15 shots for the home side and 13 for the visitors. Both teams are expected to finish with an equal share of 50% ball possession.",
+  "sidik": "7384a596b0fe",
   "bahasa": "en"
  },
  "2026/27|Man United|Arsenal": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Arsenal are favoured to win this match on February 27, 2027, given their superior Elo rating of 1715 and better recent form compared to Man United. The model predicts a 1-1 draw, with Arsenal holding 59% possession and completing 507 passes. Both teams are expected to record 14 shots and 5 shots on target. Man United have a 28% chance of winning, while Arsenal hold a 48% probability of victory.",
-  "sidik": "a703c6d1dd17",
+  "teks": "Arsenal are favored to win this match on February 27, 2027, given their recent form of MMSSS compared to Man United's KSKKK and a higher Elo rating of 1715. The model predicts a 1-2 scoreline with Arsenal holding 59% possession. Expected stats include 14 shots for both sides and 507 passes for the visitors. Overall, the model gives Arsenal a 48% chance of victory, while Man United has a 28% chance.",
+  "sidik": "5d854b6ea695",
   "bahasa": "en"
  },
  "2026/27|Ipswich|Brighton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton are the favorites for this match on February 27, 2027, with a 59% chance of winning compared to Ipswich's 19% probability. The model predicts a 1-1 draw as the most likely outcome, despite the difference in recent form and Elo ratings. Brighton are expected to dominate with 62% possession and 17 total shots. Ipswich will likely record 38% possession and 11 shots throughout the match.",
-  "sidik": "31eb0977fbae",
+  "teks": "Brighton is favored to win this match with a 59% probability due to their superior Elo rating of 1606 and better recent form compared to Ipswich. The model predicts a 1-2 scoreline for the visitors. Expect Brighton to dominate with 62% possession and 17 total shots, while Ipswich is projected to manage 38% possession and 11 shots.",
+  "sidik": "dabf3443edfa",
   "bahasa": "en"
  },
  "2026/27|Fulham|Leeds": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Fulham hosts Leeds on February 27, 2027, with the model favoring the home side due to their higher win probability of 39 percent. Despite Fulham’s recent MSSSK form and Leeds’ KMMMK record, the most likely outcome is a 1-1 draw. The match is expected to be closely contested with 13 shots for Fulham and 12 for Leeds. Fulham is projected to control 55 percent of possession while both teams record 4 shots on target.",
-  "sidik": "bf383c22e4b6",
+  "teks": "Fulham are the slight favorites to win this match despite Leeds having a higher Elo rating of 1555. The model gives the home side a 39 percent chance of victory, with a 1-0 scoreline being the most likely outcome. Fulham are expected to control 55 percent of possession and attempt 13 shots. Both teams are predicted to finish with four shots on target and five corners each.",
+  "sidik": "f3a60f323c24",
   "bahasa": "en"
  },
  "2026/27|Crystal Palace|Sunderland": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Crystal Palace hosts Sunderland on 27-02-2027 with the model favoring the home side at 38% despite their five recent losses. Sunderland holds a higher Elo rating of 1442 compared to 1409 for the hosts. The predicted score is 1-1 with both teams expected to have 4 shots on target. Crystal Palace is projected to lead possession with 53% while Sunderland maintains 47%.",
-  "sidik": "fad4c0705a35",
+  "teks": "Crystal Palace hosts Sunderland on 27-02-2027 with both teams struggling in their last five matches. The model slightly favors Crystal Palace with a 38% win probability despite their five consecutive losses and lower Elo rating. The predicted score is 1-0, with the home side expected to control 53% of possession. Both teams are projected to finish with 14 and 13 shots respectively and 4 shots on target each.",
+  "sidik": "3b545c382c1c",
   "bahasa": "en"
  },
  "2026/27|Everton|Nott'm Forest": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Everton and Nott'm Forest face each other on 27-02-2027 with similar recent forms of MMKSK and KMKMS. The model slightly favors Everton to win at 38 percent compared to 35 percent for the visitors. A 1-1 draw is the most likely outcome, with both teams expected to record 4 shots on target and 5 corners each. Everton is predicted to hold 51 percent possession and complete 445 passes.",
-  "sidik": "eb43969cd5ea",
+  "teks": "Everton is favored to win this match with a 38 percent probability compared to 35 percent for Nott'm Forest. The model predicts a 1-0 scoreline based on the current Elo ratings of 1505 and 1512. Everton is expected to control 51 percent of possession and complete 445 passes. Both teams are projected to record 4 shots on target and 5 corners during the game.",
+  "sidik": "4a85634ce2f7",
   "bahasa": "en"
  },
  "2026/27|Coventry|Bournemouth": {
   "status": "mendatang",
-  "sumber": "gemini",
-  "teks": "Bournemouth is the favorite to win this match on February 27 because they have a stronger ELO rating of 1606 and a better recent form of MMMMS compared to Coventry. The model gives the visitors a 45 percent chance of winning, though the most likely score is a 1-1 draw. Expected stats show Bournemouth controlling 57 percent of possession with 14 shots, while Coventry is predicted to have 43 percent possession and 12 shots.",
-  "sidik": "c5d19c56d368",
+  "sumber": "template",
+  "teks": "The model favours Bournemouth for Coventry vs Bournemouth: home win 28%, draw 26%, away win 45%. Most likely score 0-1.",
+  "sidik": "857ca6375cf8",
   "bahasa": "en"
  },
  "2026/27|Aston Villa|Chelsea": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Aston Villa holds a higher Elo rating of 1557 compared to 1515 for Chelsea, leading the model to favor the home side with a 42% win probability. The most likely outcome for this match is a 1-1 draw. Expected stats show a close contest with 14 shots for Aston Villa and 13 for Chelsea. Both teams are projected to finish with 5 corners and 3 yellow cards each.",
-  "sidik": "ff449f6445b4",
+  "teks": "Aston Villa are favored to win this match on February 27 with a 42% probability compared to 33% for Chelsea, thanks to their stronger recent form of SSSSM. The model predicts a 2-1 victory for Aston Villa. Expected stats include 14 shots for the hosts and 13 for the visitors, with both teams likely to record 5 corners each.",
+  "sidik": "33b20e93896b",
   "bahasa": "en"
  },
  "2026/27|Hull|Man City": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man City is the favorite to win this match on February 27, 2027, given their higher Elo rating of 1684 compared to Hull at 1526. The model gives the visitors a 55% chance of victory and predicts a 1-1 draw as the most likely score. Expected stats include 71% ball possession for Man City and 15 total shots, while Hull is expected to record 29% possession and 10 shots.",
-  "sidik": "2bc80304ba4b",
+  "teks": "Man City is favoured to win this match with a 55% probability against Hull. Given the higher Elo rating and recent form, the model predicts a 0-1 victory for the visitors. Man City is expected to dominate with 71% possession and 15 shots compared to 10 for Hull. The match will likely see 674 passes from the away side versus 275 from the home team.",
+  "sidik": "92e208f4d7e5",
   "bahasa": "en"
  },
  "2026/27|Sunderland|Man United": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man United is the favorite to win this match with a 44% probability despite their recent form of KSKKK compared to Sunderland's KMSKK. The model predicts a 1-1 draw as the most likely scoreline. Man United is expected to control the game with 58% possession and 15 shots, while Sunderland is projected to have 42% possession and 12 shots. Both teams are expected to finish with 5 corners each.",
-  "sidik": "9a3c0b5feda3",
+  "teks": "Man United is favored to win this match on 03-03-2027 with a 44% probability compared to Sunderland's 31%. The model predicts a 1-2 scoreline based on the current Elo ratings and recent form. Man United is expected to control 58% of possession and record 15 shots throughout the game. Sunderland will likely finish with 12 shots and 42% possession as they struggle to overcome their recent run of losses.",
+  "sidik": "5c19d43a0d84",
   "bahasa": "en"
  },
  "2026/27|Arsenal|Crystal Palace": {
@@ -1906,8 +1906,8 @@
  "2026/27|Bournemouth|Tottenham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Bournemouth are favored to win this match due to their superior Elo rating of 1606 and stronger recent form of MMMMS. The model predicts a 1-1 draw with a 46% chance of a home victory. Expected stats include 14 shots for Bournemouth and 11 for Tottenham, with the visitors likely to control 57% of possession.",
-  "sidik": "6ced213a193b",
+  "teks": "Bournemouth are favored to beat Tottenham on March 3rd due to their stronger Elo rating of 1606 and superior recent form of MMMMS. The model predicts a 1-0 win for the home side with a 46% win probability. Bournemouth are expected to have 14 shots compared to 11 for Tottenham, despite having less possession at 43%. Overall, the match is projected to be a tight contest with 5 shots on target for the hosts and 3 for the visitors.",
+  "sidik": "04182f5fb5fc",
   "bahasa": "en"
  },
  "2026/27|Brentford|Ipswich": {
@@ -1927,15 +1927,15 @@
  "2026/27|Chelsea|Coventry": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Chelsea faces Coventry on March 3, 2027, with the model favoring the home side due to their higher Elo rating of 1515. The match is expected to end in a 1-1 draw, despite Chelsea holding 63% possession and recording 17 shots. Chelsea enters the game with MKKKM form compared to Coventry's MKMKM. The predicted stats include 6 shots on target for Chelsea and 4 for Coventry, with both teams likely receiving 2 yellow cards.",
-  "sidik": "8c35f7d1fe34",
+  "teks": "Chelsea are favored to win this match with a 56% probability based on their higher Elo rating of 1515 compared to Coventry's 1468. The model predicts a 2-1 victory for the home side. Chelsea are expected to control the game with 63% possession and 17 shots, while Coventry should manage 10 shots and 37% possession.",
+  "sidik": "6c94d4477fb8",
   "bahasa": "en"
  },
  "2026/27|Leeds|Hull": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Leeds faces Hull on 03-03-2027 with a slightly higher Elo rating of 1555 compared to 1526. The model favors Leeds to win with a 53% probability, though the most likely score is a 1-1 draw. Leeds is expected to control the game with 61% possession and 15 shots. Hull enters the match with a stronger recent form of SKMMS against the KMMMK record of Leeds.",
-  "sidik": "575ccbf8ab55",
+  "teks": "Leeds are favored to win this match with a 53% probability due to their higher Elo rating of 1555 compared to Hull at 1526. The model predicts a 1-0 scoreline with Leeds expected to control possession at 61% and record 15 shots. While Leeds have a recent form of KMMMK and Hull have SKMMS, the expected stats favor the home side with 5 shots on target and 520 completed passes.",
+  "sidik": "d2209d4123d7",
   "bahasa": "en"
  },
  "2026/27|Liverpool|Aston Villa": {
@@ -1955,15 +1955,15 @@
  "2026/27|Nott'm Forest|Newcastle": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Nott'm Forest faces Newcastle on March 3, 2027, with the model favoring the home side at 47% to win despite their mixed KMKMS form compared to Newcastle's KSSMM. The predicted score is 1-1, with Nott'm Forest expected to have 17 shots and 48% possession. Newcastle is projected to record 440 passes with 77% accuracy. Both teams are expected to receive 2 yellow cards each during the match.",
-  "sidik": "3a0b12d0f005",
+  "teks": "Nott'm Forest is favored to win this match with a 47% probability despite Newcastle having better recent form. The model predicts a 1-0 victory for the home side. Nott'm Forest is expected to record 17 shots and 5 shots on target compared to 10 shots and 3 on target for Newcastle. The predicted possession split is 48% for the home team and 52% for the visitors.",
+  "sidik": "f9020152ac10",
   "bahasa": "en"
  },
  "2026/27|Man United|Everton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man United is favored to win this match on March 13, 2027, despite their poor recent form of KSKKK compared to Everton's MMKSK. The model gives the home side a 49% chance of victory and predicts a 1-1 draw as the most likely score. Man United is expected to control possession with 53% and record 19 shots throughout the game.",
-  "sidik": "0951896efd67",
+  "teks": "Man United hosts Everton on 13-03-2027 despite a poor form of KSKKK compared to the visitors' MMKSK. The model favors Man United to win with a 49% probability, predicting a final score of 2-1. The home side is expected to control 53% of possession and record 19 shots against 12 from Everton. Both teams are projected to finish with 11 fouls and 2 yellow cards each.",
+  "sidik": "dcbf6bc90e6c",
   "bahasa": "en"
  },
  "2026/27|Liverpool|Ipswich": {
@@ -1976,99 +1976,99 @@
  "2026/27|Tottenham|Nott'm Forest": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Tottenham are favored to win this match with a 52% probability given their recent form of MMKMM compared to Nott'm Forest's KMKMS. The model predicts a 1-1 draw as the most likely scoreline. Tottenham are expected to control possession with 64% and record 15 shots, while Nott'm Forest are projected to have 11 shots. The match is scheduled for 13-03-2027 during week 29.",
-  "sidik": "011702ec52e1",
+  "teks": "Tottenham are favored to win this match with a 52% probability because they have won four of their last five games compared to only one win for Nott'm Forest. The model predicts a 1-0 scoreline with Tottenham expected to control 64% of possession and record 15 shots. Both teams are projected to finish with two yellow cards and similar foul counts.",
+  "sidik": "0b69b3014490",
   "bahasa": "en"
  },
  "2026/27|Sunderland|Brentford": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brentford are the favorites to win this match with a 44% probability given their stronger recent form of MKMMS compared to Sunderland's KMSKK. The model predicts a 1-1 draw as the most likely outcome. Brentford are expected to control 59% of possession and complete 492 passes. Both teams are projected to finish with 14 shots and 4 shots on target.",
-  "sidik": "b84b2d34b0c5",
+  "teks": "Brentford is favored to win this match with a 44% probability due to their stronger recent form compared to Sunderland. The model predicts a 0-1 victory for the visitors. Expected stats show Brentford controlling 59% of possession and completing 492 passes with 81% accuracy. Both teams are projected to record 14 shots and 4 shots on target during the game.",
+  "sidik": "0e3c68c87d55",
   "bahasa": "en"
  },
  "2026/27|Leeds|Brighton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton holds a higher Elo rating of 1606 compared to Leeds at 1555. Although Leeds has a slight 37% edge in win probability, the model predicts a 1-1 draw. Expected stats include 41% ball possession for Leeds and 59% for Brighton, with both teams recording 4 shots on target.",
-  "sidik": "e2d236e2af97",
+  "teks": "Leeds faces Brighton on 13-03-2027 with the model narrowly favoring the home side at 37% win probability compared to 36% for the visitors. Recent form shows Leeds with KMMMK and Brighton with MMKKS, while Brighton holds a higher Elo rating of 1606. The predicted score is 1-0, with expected stats including 41% ball possession for Leeds and 59% for Brighton. Both teams are projected to record 4 shots on target and 5 corners each.",
+  "sidik": "6168d4274c14",
   "bahasa": "en"
  },
  "2026/27|Coventry|Man City": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man City is favored to win this match with a 57% probability due to their higher Elo rating of 1684 compared to Coventry's 1468. The model predicts a 1-1 scoreline despite the visitor's advantage. Expected stats suggest Man City will dominate possession with 66% and 15 total shots, while Coventry is expected to have 34% possession and 10 shots. Both teams are projected to receive 2 yellow cards each.",
-  "sidik": "18d4276e99c7",
+  "teks": "Man City is favored to win this match with a 57% probability compared to 20% for Coventry. The model predicts a 0-1 final score, with the visitors expected to dominate possession at 66% and complete 618 passes. Coventry will likely struggle to create chances, recording only 3 shots on target against 5 for Man City.",
+  "sidik": "291605816ae4",
   "bahasa": "en"
  },
  "2026/27|Crystal Palace|Fulham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Fulham is favored to win this match with a 47% probability compared to 27% for Crystal Palace, largely due to their superior Elo rating and recent form. The model predicts a 1-1 draw as the most likely outcome. Fulham is expected to control the game with 59% possession and 547 completed passes. The match will likely see 26 total shots and 11 total corners between the two sides.",
-  "sidik": "d0233b7d2b2d",
+  "teks": "Fulham is favored to win this match with a 47% probability compared to 27% for Crystal Palace, largely due to the visitors' superior ELO rating and better recent form. The model predicts a 0-1 scoreline for the away side. Fulham is expected to dominate with 59% possession and 547 passes, while Crystal Palace will likely manage only 12 shots and 41% possession.",
+  "sidik": "a1959846fb7b",
   "bahasa": "en"
  },
  "2026/27|Chelsea|Arsenal": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Arsenal are the favourites for this match on 13-03-2027 with a 44% win probability compared to 31% for Chelsea, reflecting their stronger recent form of MMSSS against MKKKM. The model predicts a 1-1 draw as the most likely score. Expected stats include 47% ball possession for Chelsea and 53% for Arsenal, with both teams recording 13 shots each. Arsenal are expected to have a slight edge in pass accuracy at 85% versus 82% for Chelsea.",
-  "sidik": "8e85088314b6",
+  "teks": "Arsenal are favored to win this match on March 13, 2027, due to their superior Elo rating of 1715 and more consistent recent form of MMSSS compared to Chelsea’s MKKKM. The model predicts a 1-2 victory for the visitors with a 44% win probability. Arsenal are expected to edge the possession at 53% and record 5 shots on target against Chelsea's 4.",
+  "sidik": "98e95210271e",
   "bahasa": "en"
  },
  "2026/27|Bournemouth|Newcastle": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Bournemouth is favored to win this match on March 13, 2027, given their strong recent form of MMMMS compared to Newcastle's KSSMM and a higher Elo rating of 1606. The model predicts a 1-1 draw, with Bournemouth holding 54 percent possession and 17 shots. Expected stats include 5 shots on target for the hosts and 3 for the visitors, along with 6 corners for Bournemouth and 4 for Newcastle.",
-  "sidik": "80369c2c52d9",
+  "teks": "Bournemouth are favored to win this match due to their strong form of MMMMS compared to Newcastle's KSSMM and a higher Elo rating of 1606. The model predicts a 1-0 home victory with a 56% chance of success. Bournemouth are expected to control the game with 54% possession and 17 shots. Overall, the match should see the hosts edge out their opponents with 5 shots on target against 3 from Newcastle.",
+  "sidik": "99eebd3a050a",
   "bahasa": "en"
  },
  "2026/27|Aston Villa|Hull": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Aston Villa are slight favorites for this match with a 51% win probability due to their higher Elo rating of 1557 compared to Hull at 1526. The model predicts a 1-1 draw with Villa expected to control 65% of possession and record 16 shots. While Villa have recent form of SSSSM, Hull enter the game with SKMMS. Expect 6 corners for the hosts and 4 for the visitors in this week 29 encounter.",
-  "sidik": "99d2841baf3b",
+  "teks": "Aston Villa is favored to win this match against Hull on 13-03-2027 due to their higher Elo rating of 1557 and recent unbeaten form. The model predicts a 2-1 victory for the home side with a 51% win probability. Aston Villa is expected to dominate possession with 65% and record 16 shots compared to 11 from Hull.",
+  "sidik": "53a077de27e1",
   "bahasa": "en"
  },
  "2026/27|Newcastle|Leeds": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Newcastle hosts Leeds on March 20, 2027, with the model favoring the home side at 37% win probability compared to 36% for Leeds. Recent form shows Newcastle at KSSMM and Leeds at KMMMK, leading to a predicted 1-1 draw. Both teams are expected to record 13 shots and 4 shots on target, while Newcastle maintains a slight edge in projected possession at 51% against 49%.",
-  "sidik": "c89f0f7f2f16",
+  "teks": "Newcastle faces Leeds on March 20, 2027, with the model favoring the home side at 37% win probability due to their recent form of two wins and two draws. The predicted final score is 1-0, with both teams expected to record 13 shots and 4 shots on target. Newcastle is projected to edge possession at 51% compared to 49% for Leeds.",
+  "sidik": "28a41a3ffc3c",
   "bahasa": "en"
  },
  "2026/27|Man City|Man United": {
   "status": "mendatang",
-  "sumber": "template",
-  "teks": "The model favours Man City for Man City vs Man United: home win 67%, draw 18%, away win 14%. Most likely score 2-1.",
+  "sumber": "gemini",
+  "teks": "Man City is favored to win this match on March 20, 2027, given their superior Elo rating of 1684 compared to 1492 for Man United. The model predicts a 67% chance of a home victory with a most likely score of 2-1. Man City is expected to control 60% of possession and record 17 shots, while Man United will likely manage 10 shots and 40% possession.",
   "sidik": "bbaf51e9c3db",
   "bahasa": "en"
  },
  "2026/27|Ipswich|Crystal Palace": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Ipswich are the favorites for this match on 20-03-2027 because they have better recent form than Crystal Palace, who have lost five straight games. The model predicts a 1-1 draw with a 44 percent chance for an Ipswich win. Ipswich are expected to control 53 percent of possession and take 15 shots compared to 13 for Crystal Palace. Both teams are projected to receive 2 yellow cards each during the match.",
-  "sidik": "0074b93ccc96",
+  "teks": "Ipswich is favored to win this match with a 44% probability compared to 31% for Crystal Palace, given their recent form of SKKSK versus KKKKK. The model predicts a 2-1 victory for Ipswich. Expected stats include 53% possession for the hosts and 15 shots, while the visitors are projected to have 13 shots and 47% possession.",
+  "sidik": "d07596a3fa77",
   "bahasa": "en"
  },
  "2026/27|Hull|Chelsea": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Chelsea are slight favorites to win this match with a 41% probability despite their recent form of MKKKM compared to Hull's SKMMS. The model predicts a 1-1 draw as the most likely scoreline. Chelsea are expected to control possession at 65% and record 13 shots, while Hull should manage 35% possession and 12 shots. Both teams are projected to earn 5 corners each in this week 30 fixture.",
-  "sidik": "073b7c2aeb21",
+  "teks": "Chelsea is favored to win this match with a 41% probability despite Hull having a higher Elo rating of 1526 compared to 1515. Recent form shows Hull with SKMMS and Chelsea with MKKKM. The model predicts a 1-2 scoreline with Chelsea expected to dominate possession at 65% and complete 598 passes. Both teams are expected to record 5 corners each while Chelsea edges the shot count 13 to 12.",
+  "sidik": "227413bab155",
   "bahasa": "en"
  },
  "2026/27|Nott'm Forest|Aston Villa": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Nott'm Forest faces Aston Villa on 20-03-2027 with recent form of KMKMS and SSSSM respectively. The model favors Nott'm Forest with a 40% win probability due to their higher projected shot volume of 16 against 11. The predicted score is 1-1, with Aston Villa expected to hold 57% possession. Expected stats include 5 corners for each side and 374 passes for Nott'm Forest compared to 500 for Aston Villa.",
-  "sidik": "1391693526ba",
+  "teks": "Nott'm Forest faces Aston Villa on 20-03-2027 with a recent form of KMKMS compared to the visitors' SSSSM. Despite the lower Elo rating, the model favors the home side with a 40% win probability. The predicted score is 2-1 with Nott'm Forest expected to record 16 shots against 11 from Aston Villa. Possession is projected at 43% for the hosts and 57% for the away team.",
+  "sidik": "839ece83d533",
   "bahasa": "en"
  },
  "2026/27|Everton|Tottenham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Tottenham are favored to win this match on March 20, 2027, due to their stronger recent form of MMKMM compared to Everton's MMKSK and a higher Elo rating. The model predicts a 1-1 draw with a 44% chance of an away win. Expected stats include 37% possession for Everton against 63% for Tottenham, with both teams recording 4 shots on target.",
-  "sidik": "d3b6446f1206",
+  "teks": "Tottenham are favored to win this match with a 44% probability compared to 30% for Everton, based on their stronger recent form of MMKMM versus MMKSK. The model predicts a 1-2 scoreline for the visitors. Tottenham are expected to control the game with 63% possession and 576 passes, while Everton will likely manage 37% possession and 343 passes. Both teams are projected to record 4 shots on target each.",
+  "sidik": "5afffacdb623",
   "bahasa": "en"
  },
  "2026/27|Brighton|Coventry": {
@@ -2081,8 +2081,8 @@
  "2026/27|Brentford|Bournemouth": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Bournemouth is the slight favorite with an Elo rating of 1606 against Brentford at 1602. The model predicts a 1-1 draw, with Brentford holding a 38% chance of winning compared to 36% for Bournemouth. Expected stats show an even match with 50% possession for both sides and 4 shots on target each.",
-  "sidik": "f0d12261d4a1",
+  "teks": "Bournemouth enters this match with better recent form than Brentford, though the model narrowly favors the home side with a 38% win probability. The predicted final score is 1-0. Both teams are expected to be evenly matched with 50% possession and 4 shots on target each.",
+  "sidik": "d2f764e4fb14",
   "bahasa": "en"
  },
  "2026/27|Arsenal|Sunderland": {
@@ -2095,29 +2095,29 @@
  "2026/27|Fulham|Liverpool": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Liverpool is favored to win this match with a 50% probability compared to Fulham's 26% chance, largely due to their higher Elo rating of 1631. The model predicts a 1-1 draw as the most likely scoreline. Expected statistics suggest a competitive game with Liverpool holding 53% possession and recording 15 shots to Fulham's 12. Both teams are expected to finish with 2 yellow cards each.",
-  "sidik": "cd4deac5e244",
+  "teks": "Liverpool are favored to win this match with a 50% probability compared to Fulham's 26% chance, largely due to their superior Elo rating of 1631 and stronger recent form of KMMSM. The predicted final score is 1-2. Liverpool are expected to control 53% of possession and record 15 shots throughout the game. Fulham will likely struggle to keep pace as they enter this fixture following a recent loss.",
+  "sidik": "119690a21fb2",
   "bahasa": "en"
  },
  "2026/27|Tottenham|Brentford": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Tottenham holds a 47% chance to win this match due to their recent form of MMKMM compared to Brentford's MKMMS. The model predicts a 1-1 draw as the most likely outcome. Tottenham is expected to control 59% of possession with 17 shots, while Brentford is projected to record 11 shots and 41% possession. Both teams are expected to finish with 2 yellow cards each.",
-  "sidik": "1d2b488c02a5",
+  "teks": "Tottenham are favored to win this match with a 47% probability despite Brentford having a higher Elo rating. The model predicts a 1-0 victory for the home side. Tottenham are expected to control the game with 59% possession and 17 shots compared to 11 for Brentford. The match is projected to feature 6 corners for the hosts and 4 for the visitors.",
+  "sidik": "702c535d8a4d",
   "bahasa": "en"
  },
  "2026/27|Sunderland|Ipswich": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Sunderland faces Ipswich on 10-04-2027 with a higher Elo rating of 1442 compared to 1392. The model favors Sunderland with a 45% win probability, though a 1-1 draw is the most likely score. Expected stats include 15 shots for the hosts against 12 for the visitors, with 47% and 53% possession respectively. Both teams have struggled recently, with Sunderland recording KMSKK and Ipswich posting SKKSK in their last five matches.",
-  "sidik": "5475143d1300",
+  "teks": "Sunderland hosts Ipswich on April 10, 2027, with the model favoring a home win due to their higher Elo rating of 1442. The predicted score is 1-0, with Sunderland holding a 45% chance of victory compared to 28% for the visitors. Expect a close match with 15 shots for Sunderland against 12 for Ipswich, while Ipswich is projected to control 53% of the possession.",
+  "sidik": "0a2011d163d5",
   "bahasa": "en"
  },
  "2026/27|Man United|Hull": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man United faces Hull on 10-04-2027 with poor form of KSKKK compared to Hull's SKMMS. Despite a lower Elo rating of 1492 against 1526, the model favors the home side with a 47% win probability. The predicted score is 1-1. Man United is expected to control possession with 59% and record 18 shots, while Hull is projected to have 11 shots and 41% ball possession.",
-  "sidik": "539865d3c678",
+  "teks": "Man United hosts Hull on 10-04-2027 despite their poor recent form of KSKKK compared to Hull's SKMMS. The model favors Man United with a 47% win probability based on their higher expected possession and shot volume. The predicted score is 2-1 with Man United expected to record 18 shots and 59% ball possession. Hull holds a higher Elo rating of 1526, but the match statistics suggest a home win.",
+  "sidik": "82a8ffd41810",
   "bahasa": "en"
  },
  "2026/27|Liverpool|Newcastle": {
@@ -2130,57 +2130,57 @@
  "2026/27|Leeds|Nott'm Forest": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Leeds are the favorites to win this match with a 47% probability due to their higher Elo rating of 1555 compared to 1512 for Nott'm Forest. The model predicts a 1-1 draw as the most likely outcome. Leeds are expected to have 53% possession and 14 shots, while Nott'm Forest should manage 11 shots and 47% possession. Both teams are projected to finish with 4 shots on target and 2 yellow cards each.",
-  "sidik": "80647b41dd8e",
+  "teks": "Leeds are the favorites to beat Nott'm Forest on April 10, 2027, due to their higher Elo rating of 1555 compared to 1512. The model predicts a 1-0 win for Leeds with a 47% win probability. Expected stats for the match include 53% possession for Leeds and 14 total shots, while Nott'm Forest is expected to have 11 shots and 47% possession.",
+  "sidik": "c128b986f680",
   "bahasa": "en"
  },
  "2026/27|Coventry|Arsenal": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Arsenal is favored to win on April 10, 2027, with a 56% probability compared to Coventry's 20% chance. The model predicts a 1-1 draw as the most likely scoreline despite the visitor's superior Elo rating of 1715. Arsenal is expected to dominate with 64% possession and 16 shots, while Coventry will likely focus on defense with 36% possession and 11 shots.",
-  "sidik": "b9d5c1c7070f",
+  "teks": "Arsenal are the favorites to win this match with a 56% probability due to their superior Elo rating of 1715 compared to Coventry's 1468. The model predicts a 0-1 final score. Arsenal are expected to dominate with 64% possession, 16 shots, and 546 passes. Coventry enter the game with recent form of MKMKM, while Arsenal arrive with MMSSS.",
+  "sidik": "8fc865d6239c",
   "bahasa": "en"
  },
  "2026/27|Chelsea|Fulham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Chelsea faces Fulham on 10-04-2027 with a slightly higher Elo rating of 1515 compared to 1500. The model favors Chelsea with a 48% chance of winning given their recent form of MKKKM against Fulham's MSSSK. The most likely score is a 1-1 draw. Expected stats include 51% possession for Chelsea and 49% for Fulham, with 15 and 11 total shots respectively.",
-  "sidik": "f1a1dab698d1",
+  "teks": "Chelsea are the favorites to win this match against Fulham on 10-04-2027 due to their higher Elo rating of 1515. The model predicts a 2-1 victory for Chelsea with a 48 percent chance of winning. Chelsea are expected to record 15 shots and 51 percent possession, while Fulham are projected to have 11 shots and 49 percent possession.",
+  "sidik": "f25237e31646",
   "bahasa": "en"
  },
  "2026/27|Bournemouth|Man City": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man City is favoured to win with a 40% probability despite Bournemouth having a stronger recent form of MMMMS compared to KKSSM. The model predicts a 1-1 draw as the most likely score. Expected stats show Man City will hold 58% possession and complete 549 passes, while Bournemouth is projected to have 12 shots and 4 shots on target. Both teams are expected to receive 2 yellow cards each during this match on 10-04-2027.",
-  "sidik": "ef1a1728d20d",
+  "teks": "Man City is favoured to win this match with a 40% probability despite Bournemouth having a stronger recent form of MMMMS compared to KKSSM. The model predicts a 0-1 victory for the visitors. Expected stats include 42% ball possession for Bournemouth and 58% for Man City, with both teams recording 12 shots and 4 shots on target. Man City is also expected to lead in passing with 549 completed passes at an 84% accuracy rate.",
+  "sidik": "3f206384e7a1",
   "bahasa": "en"
  },
  "2026/27|Aston Villa|Brighton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton are the favourites to win this match with a 41% probability, despite Aston Villa being unbeaten in their last five games with form SSSSM. The model predicts a 1-1 draw as the most likely outcome. Expect Brighton to control possession with 55% and register 15 shots compared to 13 for Aston Villa. The visitors are also expected to make 474 passes with 82% accuracy in this upcoming fixture on 10-04-2027.",
-  "sidik": "21902f6466d0",
+  "teks": "Brighton is favored to win this match with a 41% probability compared to 34% for Aston Villa, largely due to their higher Elo rating of 1606. The model predicts a 1-2 final score. Expected stats include 45% possession for the home side and 55% for the visitors, with 13 and 15 total shots respectively. Brighton is also expected to lead in passes with 474 compared to 392 for Aston Villa.",
+  "sidik": "f0925e56ce19",
   "bahasa": "en"
  },
  "2026/27|Crystal Palace|Everton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Everton is favored to win this match with a 46% probability compared to 29% for Crystal Palace, largely due to their superior Elo rating of 1505 and better recent form. The model predicts a 1-1 draw as the most likely scoreline. Expected statistics include 14 shots for Crystal Palace and 15 for Everton, with both teams projected to have 5 corners and 11 fouls each.",
-  "sidik": "89938e1bca58",
+  "teks": "Everton is favored to win this match with a 46% probability compared to 29% for Crystal Palace, given their stronger recent form of MMKSK versus five consecutive losses. The model predicts a 1-2 scoreline for the visitors. Statistically, Everton is expected to have 52% possession and 15 shots, while Crystal Palace should manage 48% possession and 14 shots. Both teams are projected to finish with five corners and 11 fouls each.",
+  "sidik": "560dad67b7cb",
   "bahasa": "en"
  },
  "2026/27|Ipswich|Man United": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man United is favored to win this match with a 50% probability despite recent form of KSKKK compared to Ipswich's SKKSK. The model predicts a 1-1 draw with Man United expected to have 53% possession and 17 shots. Both teams are projected to finish with 5 corners and 12 fouls each. Man United holds a higher Elo rating of 1492 against 1392 for Ipswich.",
-  "sidik": "766952be5b73",
+  "teks": "Man United is favoured to win this match with a 50% probability based on their higher Elo rating of 1492 compared to Ipswich at 1392. The model predicts a 1-2 scoreline with Man United expected to have 53% possession and 17 shots. Ipswich enters this week 32 fixture with form of SKKSK, while Man United holds a KSKKK record. Both teams are expected to record 5 corners and 12 fouls during the game.",
+  "sidik": "cf3cf0b6f462",
   "bahasa": "en"
  },
  "2026/27|Newcastle|Tottenham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Tottenham are favoured to win this upcoming match on April 17, 2027, as they hold a 41% chance of victory compared to Newcastle's 33% based on recent form. The model predicts a 1-1 draw as the most likely scoreline. Statistics suggest Newcastle will have 40% possession while Tottenham controls 60%, with both teams expected to record 13 shots and 4 shots on target each.",
-  "sidik": "e98134e9b775",
+  "teks": "Tottenham is favored to win this match with a 41% probability compared to Newcastle's 33% chance. While Newcastle has a higher Elo rating of 1535, Tottenham holds better recent form with four wins in their last five games. The model predicts a 1-2 scoreline with Tottenham expected to control 60% of possession. Both teams are projected to finish with 13 shots and 4 shots on target.",
+  "sidik": "5c6334bd70b7",
   "bahasa": "en"
  },
  "2026/27|Man City|Crystal Palace": {
@@ -2193,36 +2193,36 @@
  "2026/27|Hull|Coventry": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Hull holds a higher Elo rating of 1526 compared to 1468 for Coventry, making the home side the favorite to win with a 44% probability. The model predicts a 1-1 draw as the most likely scoreline. Hull is expected to record 15 shots and 6 corners, while Coventry is projected to maintain 53% ball possession. Both teams are expected to commit 11 fouls and receive 2 yellow cards each during the match on 17-04-2027.",
-  "sidik": "6758ef734411",
+  "teks": "Hull are the favorites for this match on 17-04-2027 due to their superior Elo rating of 1526 compared to Coventry's 1468 and their stronger recent form of SKMMS. The model predicts a 1-0 win for Hull with a 44% win probability. Expected stats include 15 shots for Hull and 12 for Coventry, while possession is projected at 47% for the hosts and 53% for the visitors.",
+  "sidik": "878ec5f289be",
   "bahasa": "en"
  },
  "2026/27|Nott'm Forest|Liverpool": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Liverpool is favored to win this match with a 49% probability compared to 27% for Nottingham Forest, based on their stronger recent form and higher Elo rating. The most likely score is a 1-1 draw. Expected statistics suggest Liverpool will hold 60% of possession and complete 528 passes, while Nottingham Forest is projected to record 13 shots and 4 shots on target.",
-  "sidik": "c2d198388c83",
+  "teks": "Liverpool are favoured to win this match with a 49% probability compared to 27% for Nottingham Forest, based on their stronger recent form and higher Elo rating. The model predicts a 1-2 scoreline. Liverpool are expected to control 60% of possession and complete 528 passes, while Nottingham Forest will likely register 13 shots and 4 shots on target. Both teams are projected to commit 11 fouls and receive 2 yellow cards each.",
+  "sidik": "2d2562e4c4b0",
   "bahasa": "en"
  },
  "2026/27|Everton|Bournemouth": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Bournemouth are the favorites to win this match on April 17, 2027, given their superior Elo rating of 1606 and stronger recent form of MMMMS compared to Everton's MMKSK. The model predicts a 1-1 draw, with Bournemouth holding 54% possession and recording 15 shots. Overall, the visitors have a 45% chance of winning, while the hosts have a 29% chance. Expect 5 corners each and 2 yellow cards for both sides throughout the game.",
-  "sidik": "84c09631a42d",
+  "teks": "Bournemouth are the favorites to win this match with a 45% probability compared to Everton's 29% chance. Given Bournemouth's strong form of MMMMS versus Everton's MMKSK, the model predicts a 0-1 away victory. The expected stats suggest Bournemouth will control 54% of possession and record 15 shots to Everton's 12. Both teams are expected to finish with 5 corners and 2 yellow cards each.",
+  "sidik": "89985a7f4350",
   "bahasa": "en"
  },
  "2026/27|Brighton|Chelsea": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton are the favorites for this match on 17-04-2027 due to their higher Elo rating of 1606 compared to Chelsea's 1515. The model predicts a 1-1 draw, with Brighton holding a 52 percent chance of winning. Expected stats include 16 shots for Brighton and 10 for Chelsea, along with 52 percent possession for the home side.",
-  "sidik": "52ffd48139eb",
+  "teks": "Brighton enters this match with a higher Elo rating of 1606 compared to Chelsea at 1515. The model favors Brighton to win with a 52 percent probability and a predicted score of 2-1. Expected stats suggest Brighton will control 52 percent of possession and record 16 shots. Chelsea is expected to finish with 10 shots and 48 percent possession as both teams look to improve on their recent form.",
+  "sidik": "157557bac6fe",
   "bahasa": "en"
  },
  "2026/27|Brentford|Leeds": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brentford is favored to win this match with a 44% probability due to their superior Elo rating of 1602 compared to Leeds at 1555. The model predicts a 1-1 draw with both sides expected to record 4 shots on target and 5 corners each. Brentford is projected to hold 52% possession and complete 433 passes in this week 32 fixture.",
-  "sidik": "856472ca7710",
+  "teks": "Brentford holds a higher Elo rating of 1602 compared to 1555 for Leeds, making the home side the favorite to win this week 32 match. The model gives Brentford a 44% chance of victory and predicts a 1-0 scoreline. Expected stats for the match include 52% possession for Brentford and 48% for Leeds, with both teams likely to record 4 shots on target.",
+  "sidik": "6b8857b1e8e7",
   "bahasa": "en"
  },
  "2026/27|Arsenal|Aston Villa": {
@@ -2235,15 +2235,15 @@
  "2026/27|Fulham|Sunderland": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Fulham are favored to win this match with a 55% probability because they hold a higher Elo rating of 1500 compared to Sunderland at 1442. Despite this, the most likely score is a 1-1 draw. The model expects Fulham to dominate possession with 63% and record 16 shots, while Sunderland is projected to manage 10 shots with 37% possession. Both teams are expected to finish with 2 yellow cards each.",
-  "sidik": "0c4cccce8c5a",
+  "teks": "Fulham are the favourites to win this match on 17-04-2027 due to their superior Elo rating of 1500 compared to Sunderland's 1442. The model gives the home side a 55% chance of victory with a predicted score of 1-0. Fulham are expected to control the game with 63% possession and 16 shots. Sunderland face a difficult task as they struggle with their recent form of K-M-S-K-K.",
+  "sidik": "0a4cbfd2baed",
   "bahasa": "en"
  },
  "2026/27|Tottenham|Hull": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Tottenham faces Hull on 24-04-2027 for matchweek 33. Although Hull has a higher Elo rating of 1526, the model favors Tottenham with a 56% chance of winning due to their recent form. The most likely score is a 1-1 draw. Expected stats include 71% possession for Tottenham and 16 total shots, while Hull is projected to have 29% possession and 9 shots.",
-  "sidik": "c5fcbd60bb3d",
+  "teks": "Tottenham is favoured to win this match on 24-04-2027 with a 56% probability despite Hull having a slightly higher Elo rating. The model predicts a 1-0 scoreline for the home side. Tottenham is expected to control the game with 71% possession and 16 shots compared to 9 from Hull. Overall, the hosts are projected to complete 671 passes with 90% accuracy while the visitors manage 279 passes at 70% accuracy.",
+  "sidik": "c27b16705522",
   "bahasa": "en"
  },
  "2026/27|Nott'm Forest|Sunderland": {
@@ -2256,8 +2256,8 @@
  "2026/27|Newcastle|Ipswich": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Newcastle is favored to win this match with a 57% probability due to their recent form of KSSMM compared to Ipswich's SKKSK. The model predicts a 1-1 draw as the most likely scoreline. Newcastle is expected to hold 55% possession and record 16 shots, while Ipswich is projected to have 11 shots. Both teams are expected to commit 12 fouls and receive 2 yellow cards each.",
-  "sidik": "4596db81190d",
+  "teks": "Newcastle are favored to win this match with a 57% probability due to their superior Elo rating of 1535 and recent form of KSSMM compared to Ipswich's SKKSK. The model predicts a 2-1 victory for the home side. Newcastle is expected to control 55% of possession and record 16 shots, while Ipswich is projected to manage 11 shots throughout the game.",
+  "sidik": "8d700352e07a",
   "bahasa": "en"
  },
  "2026/27|Man United|Crystal Palace": {
@@ -2270,43 +2270,43 @@
  "2026/27|Leeds|Liverpool": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Liverpool is favored to win with a 44% probability compared to 31% for Leeds, as they hold a higher Elo rating of 1631 against 1555. The model predicts a 1-1 draw as the most likely scoreline for this match. Expected stats show Liverpool controlling 57% of possession with 14 shots, while Leeds is expected to have 43% possession and 13 shots. Both teams are projected to finish with 4 shots on target and 5 corners each.",
-  "sidik": "04e4255380f2",
+  "teks": "Liverpool is favored to win this match with a 44% probability compared to 31% for Leeds, as they hold a higher Elo rating of 1631. The model predicts a 1-2 scoreline for the visiting side. Liverpool is expected to control 57% of possession and complete 488 passes, while both teams are projected to record 4 shots on target. This week 33 fixture takes place on 24-04-2027.",
+  "sidik": "48722e8d64de",
   "bahasa": "en"
  },
  "2026/27|Chelsea|Man City": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man City enters this match as the favorite with a 45% win probability compared to 30% for Chelsea, largely due to their higher Elo rating of 1684. The model predicts a 1-1 draw with Man City holding 55% possession. Both teams are expected to record 12 to 13 shots and 5 corners each during the game on 24-04-2027.",
-  "sidik": "201a4dce0ab3",
+  "teks": "Man City are the favorites for this match on 24-04-2027 due to their higher Elo rating of 1684 compared to Chelsea's 1515. The model gives the visitors a 45% chance of winning, predicting a 1-2 scoreline. Man City are expected to hold 55% of the possession and record 13 shots. Chelsea enter the game with mixed form of MKKKM, while Man City have recorded KKSSM in their last five matches.",
+  "sidik": "2e250cadac61",
   "bahasa": "en"
  },
  "2026/27|Brentford|Fulham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brentford has a higher Elo rating of 1602 compared to Fulham at 1500, leading the model to favor the home side with a 47% win probability. Despite this, the most likely outcome for the match on 24-04-2027 is a 1-1 draw. The model expects Brentford to record 14 shots and 6 corners, while Fulham is projected to hold 53% possession with 475 completed passes.",
-  "sidik": "45ac53f0a36d",
+  "teks": "Brentford are the favorites for this match on 24-04-2027 due to their higher Elo rating of 1602 compared to Fulham's 1500. The model gives the home side a 47% chance of winning, with a predicted score of 1-0. Expected stats include 14 shots for Brentford against 12 for Fulham, with both teams likely to record 4 shots on target.",
+  "sidik": "a022be36cac3",
   "bahasa": "en"
  },
  "2026/27|Bournemouth|Arsenal": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Arsenal is slightly favored to win this match with a 37 percent probability compared to 36 percent for Bournemouth. Given the recent form of MMMMS for the hosts and MMSSS for the visitors, the model predicts a 1-1 draw. The expected stats suggest a close game with 13 shots for Bournemouth and 12 for Arsenal. Both teams are projected to have 4 shots on target and 5 corners each.",
-  "sidik": "3d48d48ad1d8",
+  "teks": "Arsenal are slight favourites to win this match with a 37% probability compared to 36% for Bournemouth, despite the hosts having a stronger recent form of MMMMS versus MMSSS. The model predicts a 0-1 scoreline. Arsenal are expected to control 56% of possession and complete 466 passes, while Bournemouth are projected to record 13 shots and 14 fouls during the game.",
+  "sidik": "78a09f52ead6",
   "bahasa": "en"
  },
  "2026/27|Aston Villa|Coventry": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Aston Villa enters this match with a stronger recent form of SSSSM compared to Coventry's MKMKM. With a higher Elo rating of 1557, the model favors Aston Villa with a 54% chance of winning. The most likely final score is 1-1. The game is expected to see Aston Villa dominate with 61% possession and 18 total shots against Coventry's 11 shots.",
-  "sidik": "17a81a69ce3a",
+  "teks": "Aston Villa are favored to win this match with a 54% probability, supported by their recent form of SSSSM compared to Coventry's MKMKM. The model predicts a 2-1 final score with Aston Villa controlling 61% of possession and recording 18 shots. Expect the hosts to complete 519 passes with 86% accuracy while Coventry manages 11 shots and 327 passes throughout the game.",
+  "sidik": "3c7d864b6422",
   "bahasa": "en"
  },
  "2026/27|Everton|Brighton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton is favored to win this match with a 48% probability compared to Everton's 27% chance, largely due to their higher Elo rating of 1606. The model predicts a most likely score of 1-1. Expected statistics suggest Brighton will dominate possession with 61% and 16 total shots, while Everton is projected to have 39% possession and 12 shots.",
-  "sidik": "8b79327b41f8",
+  "teks": "Brighton is favored to win this match with a 48% probability compared to 27% for Everton, based on their higher Elo rating of 1606. The model predicts a 0-1 scoreline with Brighton expected to dominate possession at 61% and record 16 shots. Everton is projected to manage 39% possession and 12 shots during this week 33 fixture.",
+  "sidik": "8a47b7d91d67",
   "bahasa": "en"
  },
  "2026/27|Man City|Brentford": {
@@ -2326,64 +2326,64 @@
  "2026/27|Ipswich|Leeds": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Leeds are the favorites to win this match with a 50% probability due to their superior Elo rating of 1555 compared to Ipswich at 1392. The model predicts a 1-1 draw as the most likely scoreline. Expected stats for the match include 12 shots for Ipswich and 15 for Leeds, with ball possession split at 48% and 52%. Both teams are expected to receive 2 yellow cards each.",
-  "sidik": "72bed26e7aa3",
+  "teks": "Leeds are favored to win this match with a 50% probability due to their superior ELO rating of 1555 compared to Ipswich at 1392. The model predicts a 0-1 scoreline with Leeds expected to hold 52% possession. Leeds should finish with 15 shots and 5 on target, while Ipswich is projected to manage 12 shots and 4 on target.",
+  "sidik": "37c3172d9f2d",
   "bahasa": "en"
  },
  "2026/27|Hull|Bournemouth": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Bournemouth is favoured to win this match with a 44% probability due to their stronger recent form compared to Hull. The model predicts a 1-1 draw as the most likely scoreline. Bournemouth is expected to dominate possession with 62% and complete 523 passes, while Hull will likely focus on a defensive approach with 38% possession and 12 total shots.",
-  "sidik": "7ae7e866ec9e",
+  "teks": "Bournemouth are the favorites to win this match with a 44% probability due to their superior recent form of MMMMS compared to Hull's SKMMS. The model predicts a 0-1 victory for the visitors. Bournemouth are expected to dominate with 62% possession and 523 completed passes. Both teams are projected to have 5 corners, while Hull will likely record 12 shots and 4 shots on target.",
+  "sidik": "fa81069c81c8",
   "bahasa": "en"
  },
  "2026/27|Sunderland|Newcastle": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Newcastle are the slight favorites to win this match with a 39% probability compared to Sunderland's 35%, largely due to their superior Elo rating of 1535 and stronger recent form of KSSMM. The model predicts a 1-1 draw as the most likely outcome. Expected stats include 57% possession for Newcastle and 43% for Sunderland, with both teams recording 4 shots on target and 5 corners each.",
-  "sidik": "47847259656c",
+  "teks": "Newcastle are the favorites to win this match with a 39 percent probability, as they enter the game in better form than Sunderland. The model predicts a 0-1 victory for the visitors. Newcastle are expected to control 57 percent of possession and complete 472 passes, while Sunderland will likely manage 14 shots compared to Newcastle's 13. Both teams are projected to finish with 4 shots on target and 5 corners each.",
+  "sidik": "f02c7f6e6fe1",
   "bahasa": "en"
  },
  "2026/27|Crystal Palace|Aston Villa": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Aston Villa is favored to win this match with a 53% probability due to their superior Elo rating of 1557 and better recent form compared to Crystal Palace. The model predicts a 1-1 draw and expects Aston Villa to dominate possession with 59% and 516 passes. Crystal Palace enters the game after five consecutive losses and carries a 23% chance of winning. Both teams are expected to record 13 and 15 shots respectively.",
-  "sidik": "d7d550fffd60",
+  "teks": "Aston Villa are favoured to win this match with a 53% probability given their superior Elo rating of 1557 and stronger recent form of SSSSM compared to Crystal Palace's KKKKK. The model predicts a 1-2 scoreline for the visitors. Aston Villa are expected to control the game with 59% possession and 516 passes, while Crystal Palace will likely manage 13 shots and 41% possession.",
+  "sidik": "c504d6075881",
   "bahasa": "en"
  },
  "2026/27|Coventry|Man United": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man United is favored to win this match with a 39 percent probability despite their recent form of KSKKK compared to Coventry's MKMKM. The model predicts a 1-1 draw as the most likely score. Expected stats include 13 shots for Coventry and 15 for Man United, with ball possession split at 45 percent and 55 percent respectively.",
-  "sidik": "9af66a907e69",
+  "teks": "Man United is favored to win this match with a 39 percent probability despite their recent form of KSKKK compared to Coventry's MKMKM. The model predicts a 1-2 scoreline for the visitors. Man United is expected to control 55 percent of possession and record 15 shots throughout the game. Both teams are projected to finish with 5 corners and 2 yellow cards each.",
+  "sidik": "912823eb5d5b",
   "bahasa": "en"
  },
  "2026/27|Brighton|Nott'm Forest": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton is favored to win this match on May 1 with a 57% probability against Nott'm Forest's 19% chance. The model predicts a 1-1 scoreline despite Brighton having a higher Elo rating of 1606. Brighton is expected to control 60% of possession and record 16 shots compared to 10 for the visitors. Both teams are projected to finish with two yellow cards each as Brighton looks to improve on their recent MMKKS form.",
-  "sidik": "f3fde5807d1f",
+  "teks": "Brighton enters this match as the favorite with a 57% chance of winning compared to 19% for Nott'm Forest. The model predicts a 1-0 win for the home side based on their higher Elo rating of 1606. Brighton is expected to control the game with 60% possession, 16 shots, and 528 completed passes. Nott'm Forest will likely struggle to keep pace with only 40% possession and 10 expected shots.",
+  "sidik": "8dd5d98ee527",
   "bahasa": "en"
  },
  "2026/27|Arsenal|Tottenham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Arsenal hosts Tottenham on 01-05-2027 with a higher Elo rating of 1715 compared to 1512. The model favors Arsenal with a 59% win probability, though the most likely final score is 1-1. Expected stats include 16 shots for Arsenal and 10 for Tottenham, with 48% and 52% ball possession respectively. Arsenal has recent form of MMSSS while Tottenham has MMKMM.",
-  "sidik": "7e48cfd32b01",
+  "teks": "Arsenal is favored to win this match with a 59% probability given their superior Elo rating of 1715 compared to 1512 for Tottenham. The model predicts a 2-1 scoreline for the hosts. Expected stats show Arsenal taking 16 shots to Tottenham's 10, despite Tottenham holding 52% possession. Arsenal enters the game with form of MMSSS, while Tottenham arrives with MMKMM.",
+  "sidik": "52edd7b98ab9",
   "bahasa": "en"
  },
  "2026/27|Fulham|Everton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Fulham is favored to win this match with a 47% probability despite their recent form of MSSSK compared to Everton's MMKSK. The model predicts a 1-1 draw as the most likely scoreline. Fulham is expected to control 58% of possession and record 16 shots, while Everton is projected to finish with 11 shots and 401 completed passes.",
-  "sidik": "e87ab9ad90c2",
+  "teks": "Fulham are slight favorites to beat Everton on May 1st with a 47% chance of winning. The model predicts a 1-0 scoreline, with Fulham controlling 58% of possession and recording 16 shots to Everton's 11. Fulham enters the match with form of MSSSK, while Everton holds a record of MMKSK. Both teams are expected to finish with 2 yellow cards each.",
+  "sidik": "f7cb353ed75b",
   "bahasa": "en"
  },
  "2026/27|Tottenham|Chelsea": {
   "status": "mendatang",
-  "sumber": "template",
-  "teks": "The model favours Tottenham for Tottenham vs Chelsea: home win 47%, draw 25%, away win 28%. Most likely score 1-1.",
-  "sidik": "079ee77b1068",
+  "sumber": "gemini",
+  "teks": "Tottenham are the favorites to win this match with a 47% probability due to their superior recent form of MMKMM compared to Chelsea’s MKKKM. The model predicts a 2-1 scoreline with Tottenham expected to control 56% of possession. They are projected to record 14 shots with 5 on target, while Chelsea is expected to register 11 shots and 4 on target.",
+  "sidik": "e45587377f0e",
   "bahasa": "en"
  },
  "2026/27|Nott'm Forest|Crystal Palace": {
@@ -2396,29 +2396,29 @@
  "2026/27|Newcastle|Coventry": {
   "status": "mendatang",
   "sumber": "template",
-  "teks": "The model favours Newcastle for Newcastle vs Coventry: home win 47%, draw 26%, away win 27%. Most likely score 1-1.",
-  "sidik": "6885edbc5336",
+  "teks": "The model favours Newcastle for Newcastle vs Coventry: home win 47%, draw 26%, away win 27%. Most likely score 1-0.",
+  "sidik": "98ac45f1d83c",
   "bahasa": "en"
  },
  "2026/27|Man City|Liverpool": {
   "status": "mendatang",
-  "sumber": "template",
-  "teks": "The model favours Man City for Man City vs Liverpool: home win 50%, draw 23%, away win 27%. Most likely score 1-1.",
-  "sidik": "3555045cbd71",
+  "sumber": "gemini",
+  "teks": "Man City holds a higher Elo rating of 1684 compared to Liverpool at 1631, leading the model to favor the home side despite their recent KKSSM form versus Liverpool's KMMSM. The model predicts a 2-1 win for Man City with a 50% win probability. Expected stats include 54% possession and 15 shots for the hosts, while Liverpool is projected to have 12 shots and 46% possession.",
+  "sidik": "99359a9988c0",
   "bahasa": "en"
  },
  "2026/27|Leeds|Arsenal": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Arsenal are the favourites for this match with a 42% chance of winning compared to 31% for Leeds, based on their stronger Elo rating of 1715. The model predicts a 1-1 draw as the most likely scoreline. Arsenal are expected to control 58% of possession and complete 486 passes, while Leeds will likely rely on 12 shots and 14 fouls to disrupt the game.",
-  "sidik": "62314a99c620",
+  "teks": "Arsenal is favored to win this match with a 42% probability compared to 31% for Leeds, largely due to their higher Elo rating of 1715. The model predicts a 0-1 final score. Expected stats suggest Arsenal will control 58% of possession and complete 486 passes, while Leeds will likely record 12 shots and 14 fouls. Both teams are expected to finish with 4 shots on target and 5 corners each.",
+  "sidik": "07d42dd805f3",
   "bahasa": "en"
  },
  "2026/27|Fulham|Ipswich": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Fulham is favored to win this match with a 59 percent probability given their higher Elo rating of 1500 compared to Ipswich at 1392. Despite the model predicting a 1-1 draw, Fulham is expected to control 59 percent of possession and attempt 17 shots. The match statistics suggest Fulham will make 564 passes with 87 percent accuracy, while Ipswich is expected to record 10 shots and 394 passes.",
-  "sidik": "e858793d019d",
+  "teks": "Fulham are the favorites to win this match due to their higher Elo rating of 1500 compared to 1392 for Ipswich. The model gives Fulham a 59% chance of victory and predicts a 1-0 scoreline. Fulham are expected to control the game with 59% possession and 17 shots. Overall, the home side holds a significant advantage over Ipswich, whose recent form is weaker.",
+  "sidik": "20ca99feecf6",
   "bahasa": "en"
  },
  "2026/27|Brighton|Sunderland": {
@@ -2431,22 +2431,22 @@
  "2026/27|Brentford|Aston Villa": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brentford is favored to win this match on 08-05-2027 with a 44% probability due to their higher Elo rating of 1602 compared to Aston Villa. The model predicts a 1-1 draw as the most likely scoreline. Expected statistics include 15 shots for Brentford against 13 for Aston Villa, with both teams projected to have 4 shots on target and 5 corners each.",
-  "sidik": "845e0af2c236",
+  "teks": "Brentford are favored to win this match with a 44% probability due to their higher Elo rating of 1602 compared to Aston Villa's 1557. The model predicts a 2-1 scoreline with Brentford expected to record 15 shots and 48% possession. Aston Villa enters the game after a run of SSSSM, while Brentford holds a form of MKMMS. The match is expected to feature 5 corners for each side and 4 shots on target for both teams.",
+  "sidik": "c8d983a44759",
   "bahasa": "en"
  },
  "2026/27|Bournemouth|Man United": {
   "status": "mendatang",
-  "sumber": "template",
-  "teks": "The model favours Bournemouth for Bournemouth vs Man United: home win 53%, draw 24%, away win 23%. Most likely score 1-1.",
-  "sidik": "5eac30bfa888",
+  "sumber": "gemini",
+  "teks": "Bournemouth is favored to win this match on 08-05-2027 due to their superior form of MMMMS compared to Man United's KSKKK and higher Elo rating of 1606. The model predicts a 2-1 victory for the home side with a 53% win probability. Expected stats include 53% possession and 15 shots for Bournemouth, while Man United is projected to have 47% possession and 12 shots.",
+  "sidik": "4ed83004bc25",
   "bahasa": "en"
  },
  "2026/27|Everton|Hull": {
   "status": "mendatang",
-  "sumber": "gemini",
-  "teks": "Everton are favored to win this match with a 42% probability despite Hull holding a higher Elo rating of 1526. The model predicts a 1-1 draw as the most likely outcome. Everton are expected to control the game with 58% possession and 14 shots, while Hull should manage 12 shots and 42% possession. Both teams are projected to finish with 5 corners and 2 yellow cards each.",
-  "sidik": "c55ed5516e7e",
+  "sumber": "template",
+  "teks": "The model favours Everton for Everton vs Hull: home win 42%, draw 27%, away win 32%. Most likely score 1-0.",
+  "sidik": "6f647d2e42e0",
   "bahasa": "en"
  },
  "2026/27|Ipswich|Man City": {
@@ -2459,50 +2459,50 @@
  "2026/27|Man United|Leeds": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Man United faces Leeds on 15-05-2027 with poor recent form of KSKKK compared to the visitor's KMMMK. Despite the lower Elo rating, the model favors Man United with a 42% win probability due to home advantage. The predicted score is 1-1, with both teams expected to have 50% possession. Man United is projected to record 16 shots and 5 shots on target, while Leeds is expected to have 12 shots and 4 on target.",
-  "sidik": "1ae4ee46f44a",
+  "teks": "Man United hosts Leeds on 15-05-2027 for week 36. Despite Man United's poor form of KSKKK and Leeds' superior ELO rating of 1555, the model favors the home side with a 42% win probability. The predicted score is 2-1 with both teams expected to have 50% possession. Man United is projected to record 16 shots and 5 shots on target compared to 12 shots and 4 shots on target for Leeds.",
+  "sidik": "d2146b5cd020",
   "bahasa": "en"
  },
  "2026/27|Liverpool|Brentford": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Liverpool are favored to win this match with a 61% probability due to their higher Elo rating of 1631 compared to Brentford's 1602. Despite the win probability, the most likely score is a 1-1 draw. The model expects Liverpool to control 57% of possession and record 20 shots, while Brentford is predicted to have 10 shots and 43% possession. Both teams are expected to receive 2 yellow cards each during this week 36 fixture.",
-  "sidik": "8079908102db",
+  "teks": "Liverpool are favored to win this match with a 61% probability due to their superior Elo rating of 1631 compared to Brentford at 1602. The model predicts a 2-1 victory for the hosts. Liverpool are expected to control the game with 57% possession and 20 shots, while Brentford should manage 10 shots and 43% possession.",
+  "sidik": "5bf9498f9f43",
   "bahasa": "en"
  },
  "2026/27|Hull|Fulham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Hull heads into this match as the slight favorite with a 39% win probability due to their higher Elo rating of 1526 compared to 1500. The model predicts a 1-1 draw, with Fulham expected to control possession at 64% despite Hull taking 13 shots to their 12. Both teams are projected to finish with 4 shots on target and 5 corners each in this week 36 fixture.",
-  "sidik": "ee23b7499586",
+  "teks": "Hull are favored to win this match with a 39 percent probability compared to 34 percent for Fulham, as Hull hold a higher Elo rating of 1526. The model predicts a 1-0 win for the home side. Expect Hull to have 36 percent possession and 13 shots, while Fulham are projected to control 64 percent of the ball and record 12 shots. Both teams are expected to finish with 4 shots on target and 5 corners.",
+  "sidik": "732311995589",
   "bahasa": "en"
  },
  "2026/27|Sunderland|Bournemouth": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Bournemouth is favored to win this match due to their strong form of MMMMS compared to Sunderland's KMSKK. The model predicts a 1-1 draw, with Bournemouth holding a 50% chance of victory against Sunderland's 24%. Expected stats show Bournemouth dominating possession with 60% and 14 shots, while Sunderland is projected to have 40% possession and 11 shots. Both teams are expected to record 2 yellow cards each.",
-  "sidik": "403d986dd58d",
+  "teks": "Bournemouth are the favorites to win this match with a 50% chance given their strong form compared to Sunderland’s recent struggles. The model predicts a 0-1 victory for the visitors. Bournemouth are expected to dominate with 60% possession and 14 shots, while Sunderland will likely manage 11 shots and 40% possession.",
+  "sidik": "006a7447964d",
   "bahasa": "en"
  },
  "2026/27|Coventry|Tottenham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Tottenham is favored to win this match with a 45% probability compared to Coventry's 29% chance, largely due to their superior Elo rating of 1512 and stronger recent form. The model predicts a 1-1 draw as the most likely scoreline. Expected statistics suggest Tottenham will dominate possession with 66% and complete 589 passes, while Coventry is expected to register 12 shots and 4 on target.",
-  "sidik": "6a3975762849",
+  "teks": "Tottenham are favored to win this match with a 45% probability due to their superior Elo rating of 1512 and stronger recent form of MMKMM compared to Coventry's MKMKM. The model predicts a 0-1 victory for the visitors. Tottenham are expected to dominate possession with 66% and maintain an 88% passing accuracy, while Coventry will likely attempt 12 shots throughout the game.",
+  "sidik": "955a6feaae7c",
   "bahasa": "en"
  },
  "2026/27|Chelsea|Everton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Chelsea faces Everton on 15-05-2027 with a slightly higher Elo rating of 1515 compared to 1505. The model favors Chelsea with a 54% chance to win, though the most likely result is a 1-1 draw. Chelsea is expected to control 59% of possession and record 17 shots. Everton enters the match with a recent form of MMKSK, while Chelsea holds a record of MKKKM.",
-  "sidik": "25f9df85c852",
+  "teks": "Chelsea faces Everton on 15-05-2027 with a slightly higher Elo rating of 1515 compared to 1505. The model favors Chelsea to win with a 54% probability due to their recent form and home advantage. The predicted score is 2-1, with Chelsea expected to control 59% of possession and record 17 shots. Overall, Chelsea is projected to lead in most attacking metrics, including 6 shots on target and 549 successful passes.",
+  "sidik": "23cf6d5a10ae",
   "bahasa": "en"
  },
  "2026/27|Aston Villa|Newcastle": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Aston Villa is favored to win this match with a 51% probability due to their superior Elo rating of 1557 and recent unbeaten form. The model predicts a 1-1 draw, with Aston Villa expected to control 55% of possession and record 17 shots. Newcastle is projected to finish with 12 shots and 45% possession. Overall, the match is expected to be closely contested with 6 corners for the hosts and 5 for the visitors.",
-  "sidik": "74b6772e369d",
+  "teks": "Aston Villa is favored to win this match with a 51% probability based on their stronger Elo rating and recent form of SSSSM compared to Newcastle's KSSMM. The model predicts a 2-1 scoreline for the home side. Aston Villa is expected to control 55% of possession and record 17 shots throughout the game. Newcastle is projected to finish with 12 shots and 45% possession.",
+  "sidik": "a77e0472abe6",
   "bahasa": "en"
  },
  "2026/27|Arsenal|Nott'm Forest": {
@@ -2515,15 +2515,15 @@
  "2026/27|Crystal Palace|Brighton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton is favoured to win this match due to their higher Elo rating of 1606 and superior recent form compared to Crystal Palace. The model gives Brighton a 60% chance of victory and predicts a 1-1 draw as the most likely score. Brighton is expected to dominate possession with 64% and record 17 shots throughout the game.",
-  "sidik": "76a16aaa3974",
+  "teks": "Brighton is favored to win this match due to their higher Elo rating of 1606 and stronger recent form compared to Crystal Palace. The model predicts a 0-2 victory for Brighton with a 60% win probability. Brighton is expected to dominate with 64% ball possession and 17 total shots. Crystal Palace enters the game after five consecutive losses and holds only an 18% chance of winning.",
+  "sidik": "14fcbfcc799f",
   "bahasa": "en"
  },
  "2026/27|Newcastle|Crystal Palace": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Newcastle enters this match as the favorite with a 57% win probability due to their superior Elo rating of 1535 and recent form of KSSMM compared to Crystal Palace's KKKKK. Despite the home advantage, the model predicts a 1-1 draw. The expected stats suggest Newcastle will control 56% of possession and record 16 shots, while Crystal Palace is projected to have 11 shots and 44% possession.",
-  "sidik": "d1ea4463800b",
+  "teks": "Newcastle is favoured to win this match with a 57% probability compared to 19% for Crystal Palace, given their recent form of KSSMM versus KKKKK. The model predicts a 1-0 scoreline for the home side. Newcastle is expected to control the game with 56% possession and 16 shots, while Crystal Palace is projected to manage 44% possession and 11 shots.",
+  "sidik": "edc314efcfee",
   "bahasa": "en"
  },
  "2026/27|Man City|Aston Villa": {
@@ -2550,109 +2550,113 @@
  "2026/27|Tottenham|Man United": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Tottenham are favored to win this match with a 51% probability due to their recent form of MMKMM compared to Man United's KSKKK. The model predicts a 1-1 draw as the most likely outcome. Tottenham are expected to control possession with 60% and record 15 shots, while Man United should manage 12 shots. Both teams are projected to commit 13 fouls and receive 2 yellow cards each.",
-  "sidik": "1bb3ec79819c",
+  "teks": "Tottenham are favored to win this match with a 51% probability due to their superior recent form of MMKMM compared to Man United's KSKKK. The model predicts a 2-1 victory for the home side. Tottenham are expected to control 60% of possession and record 15 shots against 12 from the visitors. Both teams are projected to commit 13 fouls and receive 2 yellow cards each throughout the game.",
+  "sidik": "27adc8d3ef5a",
   "bahasa": "en"
  },
  "2026/27|Everton|Arsenal": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Arsenal are favored to win this match with a 54% probability compared to Everton's 22% chance, largely due to their superior Elo rating of 1715. The model predicts a 1-1 draw as the most likely scoreline. Arsenal are expected to dominate with 61% possession and 16 total shots, while Everton will likely rely on 39% possession and 11 shots. The match is scheduled for May 23, 2027.",
-  "sidik": "a3a94021fb04",
+  "teks": "Arsenal are favored to win this match with a 54% probability compared to 22% for Everton, based on their superior Elo rating of 1715. The model predicts a final score of 0-1. Arsenal are expected to control the game with 61% possession and 16 shots, while Everton will likely manage 39% possession and 11 shots.",
+  "sidik": "1af70a181c42",
   "bahasa": "en"
  },
  "2026/27|Brighton|Liverpool": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brighton faces Liverpool on May 23, 2027, with the model slightly favoring the home side at 39% win probability compared to 36% for the visitors. Recent form shows Brighton with MMKKS and Liverpool with KMMSM, leading to a predicted 1-1 draw. The match is expected to be closely contested with 15 shots for Brighton and 13 for Liverpool. Both teams are projected to share possession equally at 50% each.",
-  "sidik": "e90ea288a93e",
+  "teks": "Brighton are the slight favourites to win this match with a 39% probability compared to Liverpool's 36% chance. Recent form shows Brighton with MMKKS and Liverpool with KMMSM heading into this week 37 fixture. The model predicts a 2-1 scoreline with both teams expected to have 50% possession. Brighton are projected to record 15 shots and 5 shots on target, while Liverpool should manage 13 shots and 4 shots on target.",
+  "sidik": "14c11fa02ee9",
   "bahasa": "en"
  },
  "2026/27|Brentford|Hull": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brentford faces Hull on May 23, 2027, with the model favoring the home side at 51% based on their 1602 Elo rating. While the most likely score is 1-1, Brentford is expected to dominate possession at 62% and record 15 shots. Hull enters the match with a recent form of SKMMS compared to Brentford's MKMMS. Both teams are projected to finish with 2 yellow cards each.",
-  "sidik": "5942f46156f2",
+  "teks": "Brentford is favored to win this match with a 51% probability based on their higher Elo rating of 1602 compared to Hull's 1526. The model predicts a 1-0 scoreline for the hosts. Brentford is expected to control the game with 62% possession and 15 total shots. Overall, the home side holds a clear statistical advantage in passing accuracy and volume heading into this fixture.",
+  "sidik": "55fd790a0233",
   "bahasa": "en"
  },
  "2026/27|Bournemouth|Chelsea": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Bournemouth is favored to win this match due to their strong form of MMMMS compared to Chelsea's mixed record of MKKKM and a higher Elo rating of 1606. The model predicts a 1-1 draw, with Bournemouth holding a 49% chance of winning. Expected stats include 14 shots for Bournemouth and 10 for Chelsea, with 433 and 478 passes respectively. Both teams are expected to receive 2 yellow cards each during the game.",
-  "sidik": "aadb1ed3e51d",
+  "teks": "Bournemouth enters this match in better form than Chelsea with a recent record of MMMMS compared to MKKKM. Because of their higher Elo rating of 1606, the model favors Bournemouth to win with a 49% probability. The predicted score is 1-0, with Bournemouth expected to record 14 shots and 5 shots on target. Chelsea is expected to hold 52% possession while completing 478 passes.",
+  "sidik": "4f0be4e1db05",
   "bahasa": "en"
  },
  "2026/27|Fulham|Coventry": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Fulham holds a higher Elo rating of 1500 compared to Coventry at 1468, leading the model to favor the home side with a 48% win probability. Despite this, the most likely result is a 1-1 draw. The model expects Fulham to control 61% of possession and record 16 shots, while Coventry is projected to have 11 shots. Fulham enters this match with MSSSK form, whereas Coventry has recorded MKMKM in their last five games.",
-  "sidik": "6f1899420573",
+  "teks": "Fulham is favored to win this match with a 48% probability due to their higher Elo rating of 1500 compared to Coventry at 1468. The model predicts a 1-0 victory for the home side. Fulham is expected to dominate possession at 61% and record 16 shots, while Coventry is projected to have 11 shots and 39% possession.",
+  "sidik": "0bfb5625c2bf",
   "bahasa": "en"
  },
  "2026/27|Ipswich|Everton": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Everton is favored to win this match with a 42% probability compared to 32% for Ipswich, largely due to a stronger Elo rating of 1505. The most likely outcome is a 1-1 draw. Both teams are expected to record 14 shots and 5 corners each. Ipswich is predicted to have 51% possession and 446 passes, while Everton maintains 49% possession and 433 passes.",
-  "sidik": "f5f44b8863ae",
+  "teks": "Everton is favored to win this match with a 42% probability based on their superior Elo rating of 1505 compared to Ipswich's 1392. The model predicts a 1-2 scoreline in favor of the visitors. Expected statistics for the game include 14 shots for each side and 51% possession for Ipswich. Both teams are projected to finish with 5 corners, 11 fouls, and 2 yellow cards each.",
+  "sidik": "65872eb9ba20",
   "bahasa": "en"
  },
  "2026/27|Hull|Newcastle": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Hull is favored to win this match with a 41% chance compared to 33% for Newcastle, given their recent form of SKMMS versus KSSMM. The model predicts a 1-1 draw as the most likely outcome. Expected stats include 14 shots for Hull and 12 for Newcastle, with ball possession projected at 41% for the home side and 59% for the visitors.",
-  "sidik": "ce2c29ef7050",
+  "teks": "Hull are favored to win this match with a 41% probability, as they have secured three wins and a draw in their last five games compared to Newcastle's two wins and two draws. The model predicts a 1-0 victory for Hull. Expected stats include 14 shots for Hull against 12 for Newcastle, with both teams recording 5 corners and 11 fouls each. Newcastle is expected to maintain 59% possession despite the predicted loss.",
+  "sidik": "2ca5134463d4",
   "bahasa": "en"
  },
  "2026/27|Liverpool|Bournemouth": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Liverpool hosts Bournemouth on May 30, 2027, with the model favoring the home side at 54% to win despite Bournemouth's superior recent form. The most likely outcome is a 1-1 draw. Liverpool is expected to control 56% of possession and record 17 shots compared to 11 for Bournemouth. Both teams are predicted to commit 12 fouls and receive 2 yellow cards each during the match.",
-  "sidik": "b587e3fce3e3",
+  "teks": "Liverpool are favored to win on May 30 with a 54% probability, despite Bournemouth entering the match in better form. The model predicts a 2-1 victory for the home side. Liverpool are expected to control 56% of possession and record 17 shots compared to 11 for the visitors. With an Elo rating of 1631 against 1606, the hosts hold a slight edge in this final match of the season.",
+  "sidik": "0e8393e410c4",
   "bahasa": "en"
  },
  "2026/27|Crystal Palace|Leeds": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Leeds are favored to win this match with a 51% probability due to their superior Elo rating of 1555 and better recent form of KMMMK compared to Crystal Palace's KKKKK. The model predicts a 1-1 draw as the most likely score. Expected stats include 12 shots for Crystal Palace and 15 for Leeds, with 45% and 55% possession respectively. Both teams are projected to have 2 yellow cards each in this final week 38 fixture.",
-  "sidik": "4580249046b2",
+  "teks": "Leeds are the favorites to win this match against Crystal Palace due to their superior Elo rating of 1555 and better recent form. The model predicts a 0-1 victory for the visitors with a 51 percent win probability. Expected statistics favor Leeds with 55 percent possession, 15 shots, and 458 completed passes. Crystal Palace enters the game after five consecutive losses and holds a 24 percent chance of winning.",
+  "sidik": "3d491ca74d0d",
   "bahasa": "en"
  },
  "2026/27|Man United|Fulham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "The model favors Man United to win this match with a 45% probability despite their recent KSKKK form compared to Fulham's MSSSK. The predicted score is 1-1. Man United is expected to have 45% possession and 17 shots, while Fulham is projected to have 55% possession and 12 shots.",
-  "sidik": "e1628b7e1448",
+  "teks": "Man United enters this match as the favourite with a 45% win probability despite their recent KSKKK form compared to Fulham's MSSSK. The model predicts a 1-0 win for the home side. Expected stats include 17 shots for Man United against 12 for Fulham, with ball possession projected at 45% and 55% respectively.",
+  "sidik": "ba65ef9d108a",
   "bahasa": "en"
  },
  "2026/27|Chelsea|Brentford": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Brentford enters this match with better recent form of MKMMS compared to Chelsea’s MKKKM, though the model favors Chelsea with a 47% win probability. The most likely score is a 1-1 draw. Chelsea is expected to control 55% of possession with 16 shots, while Brentford is projected to record 11 shots and 394 passes.",
-  "sidik": "6698279581cb",
+  "teks": "Chelsea is favored to win this match with a 47% probability despite their recent MKKKM form compared to Brentford's MKMMS record. The model predicts a 2-1 scoreline for the hosts. Chelsea is expected to control 55% of possession and record 16 shots, while Brentford is projected to manage 11 shots. The match will likely feature 6 corners for Chelsea and 5 for Brentford.",
+  "sidik": "f3c1df52e4b3",
   "bahasa": "en"
  },
  "2026/27|Aston Villa|Tottenham": {
   "status": "mendatang",
   "sumber": "gemini",
-  "teks": "Aston Villa lebih diunggulkan dalam laga pekan ke-38 ini berkat rating Elo yang lebih tinggi yaitu 1553 dibandingkan 1494 milik Tottenham. Model memprediksi Aston Villa memiliki peluang menang sebesar 40 persen dengan skor akhir yang paling mungkin adalah 1-1. Dalam laga ini, Tottenham diperkirakan akan mendominasi penguasaan bola sebanyak 55 persen, sementara Aston Villa diprediksi mencatatkan 14 tembakan dan 5 tembakan tepat sasaran.",
-  "sidik": "cc0dec734a7c"
+  "teks": "Aston Villa is favored to win this match due to their higher Elo rating of 1557 compared to Tottenham's 1512. The model predicts a 2-1 victory for the home side with a 40% win probability. Expected stats include 44% possession for Aston Villa and 56% for Tottenham, with 14 shots against 13. While Aston Villa's recent form is SSSSM, Tottenham enters the game with MMKMM.",
+  "sidik": "00eee466f0b9",
+  "bahasa": "en"
  },
  "2026/27|Arsenal|Brighton": {
   "status": "mendatang",
-  "sumber": "template",
-  "teks": "Model mengunggulkan Arsenal pada laga Arsenal melawan Brighton, dengan peluang menang tuan rumah 55%, seri 24%, dan tamu 21%. Skor yang paling mungkin 1-1.",
-  "sidik": "0bd7803d3fb0"
+  "sumber": "gemini",
+  "teks": "Arsenal are favored to win this match with a 54% probability due to their superior Elo rating and more consistent recent form compared to Brighton. The model predicts a 1-0 victory for the home side. Arsenal are expected to record 14 shots with 5 on target, while Brighton should see slightly more possession at 51%.",
+  "sidik": "9e1943a686ba",
+  "bahasa": "en"
  },
  "2026/27|Coventry|Nott'm Forest": {
   "status": "mendatang",
-  "sumber": "template",
-  "teks": "Model mengunggulkan Coventry pada laga Coventry melawan Nott'm Forest, dengan peluang menang tuan rumah 37%, seri 27%, dan tamu 36%. Skor yang paling mungkin 1-1.",
-  "sidik": "97227516af54"
+  "sumber": "gemini",
+  "teks": "Coventry faces Nott'm Forest on 30-05-2027 with a slight edge in the model prediction due to their recent form of MKMKM compared to the visitors' KMKMS. The model favors Coventry with a 37% win probability and predicts a 1-0 scoreline. Expected statistics include 48% possession for Coventry and 52% for Nott'm Forest, with both teams recording 4 shots on target.",
+  "sidik": "fcd325108c5f",
+  "bahasa": "en"
  },
  "2026/27|Sunderland|Man City": {
   "status": "mendatang",
-  "sumber": "template",
-  "teks": "Model mengunggulkan Man City pada laga Sunderland melawan Man City, dengan peluang menang tuan rumah 20%, seri 23%, dan tamu 57%. Skor yang paling mungkin 1-1.",
-  "sidik": "5703bec3c68c"
+  "sumber": "gemini",
+  "teks": "Man City is the favorite to win this match on May 30, 2027, given their superior Elo rating of 1684 compared to Sunderland's 1442. The model gives the visitors a 61% chance of victory and predicts a final score of 0-1. Man City is expected to control the game with 69% possession and 15 total shots. Sunderland enters the final week of the season following a recent form of KMSKK, while Man City holds a record of KKSSM.",
+  "sidik": "ec89510e4cca",
+  "bahasa": "en"
  }
 }
