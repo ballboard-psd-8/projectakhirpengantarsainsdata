@@ -220,7 +220,8 @@ def _overview() -> str:
   <div class="lp-kepala lp-muncul">
     <h2 class="lp-judul-topeng"><span class="lp-topeng"><span>Explore Football Through Data.</span></span></h2>
     <p>Every stat tells a story. Analyse club form, simulate matches, and follow the league
-      through its data.</p>
+      through its data. Understanding game dynamics through up-to-date data is essential for 
+      gaining deeper insights into match performance and competition trends</p>
   </div>
   <div class="lp-tiga">{isi}</div>
 </section>'''
