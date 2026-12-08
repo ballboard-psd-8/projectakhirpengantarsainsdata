@@ -74,3 +74,14 @@ def test_panel_laga_memuat_skor_dan_statistik(df):
     r = df.loc[indeks]
     assert f'<span class="sr">{int(r["gol_kandang"])}</span>' in html
     assert "Shots" in html and "Match stats" in html
+
+
+def test_form_paragraf_lama_jadi_wdl():
+    from halaman.analisis_laga import _form_inggris
+    teks = "Brentford had a form of SMKMM while Arsenal held a record of MMMSS."
+    assert _form_inggris(teks) == "Brentford had a form of DWLWW while Arsenal held a record of WWWDD."
+
+
+def test_jumlah_gol_tunggal():
+    from halaman.analisis_laga import _gol
+    assert _gol(1) == "1 goal" and _gol(2) == "2 goals"

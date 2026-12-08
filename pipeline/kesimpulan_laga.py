@@ -63,14 +63,14 @@ def bentuk_terakhir(laga: pd.DataFrame, tim: str, sebelum: pd.Timestamp, n: int 
     kode = []
     for r in main.itertuples():
         gs, gl = (r.gol_kandang, r.gol_tandang) if r.tim_kandang == tim else (r.gol_tandang, r.gol_kandang)
-        kode.append("M" if gs > gl else "S" if gs == gl else "K")
+        kode.append("W" if gs > gl else "D" if gs == gl else "L")
     return "".join(kode) or "belum ada"
 
 
 def rangkum(r, laga: pd.DataFrame) -> dict:
     d = {"tanggal": r.tanggal.strftime("%d-%m-%Y"), "pekan": _bulat(r.pekan),
          "tuan_rumah": r.tim_kandang, "tamu": r.tim_tandang,
-         "lima_laga_terakhir (M=menang, S=seri, K=kalah, terbaru di kanan)": {
+         "lima_laga_terakhir (W=menang, D=seri, L=kalah, terbaru di kanan)": {
              r.tim_kandang: bentuk_terakhir(laga, r.tim_kandang, r.tanggal),
              r.tim_tandang: bentuk_terakhir(laga, r.tim_tandang, r.tanggal)},
          "rating_elo": {r.tim_kandang: _bulat(r.elo_k), r.tim_tandang: _bulat(r.elo_t)},

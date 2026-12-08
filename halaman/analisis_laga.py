@@ -4,6 +4,7 @@ Kolom kiri berisi dua pintu masuk: kartu "Simulasi match" (pilih dua klub, jalan
 model) dan daftar laga yang bisa diklik. Kolom kanan selalu menampilkan satu hal,
 yaitu pilihan terakhir pengguna dari salah satu pintu itu.
 """
+import re
 from html import escape
 
 import numpy as np
@@ -44,6 +45,18 @@ def _tgl(ts: pd.Timestamp, pendek: bool = False) -> str:
 
 def _koma(v: float, desimal: int = 0) -> str:
     return f"{v:.{desimal}f}"
+
+
+def _gol(n: int) -> str:
+    return f"{n} goal" if n == 1 else f"{n} goals"
+
+
+# huruf form M/S/K (menang/seri/kalah) di paragraf Gemini lama -> W/D/L
+_FORM_ID = re.compile(r"\b[MSK]{3,6}\b")
+
+
+def _form_inggris(teks: str) -> str:
+    return _FORM_ID.sub(lambda m: m.group().translate(str.maketrans("MSK", "WDL")), teks)
 
 
 def _ada(nilai) -> bool:
@@ -329,7 +342,7 @@ def _laporan(df: pd.DataFrame, r: pd.Series) -> str:
     """
     isi = kesimpulan_laga(str(r["musim"]), r["tim_kandang"], r["tim_tandang"])
     if isi and isi.get("status") == "selesai" and isi.get("bahasa") == "en":
-        teks = escape(isi["teks"])
+        teks = escape(_form_inggris(isi["teks"]))
     else:
         teks = laporan_inggris(df, r)
     return f'<div class="kesimpulan"><div class="stat-judul">Match report</div><p>{teks}</p></div>'
@@ -368,7 +381,7 @@ def _pratinjau(df: pd.DataFrame, klub_k: str, klub_t: str, p: dict, tanggal: pd.
     """
     isi = kesimpulan_laga(MUSIM_BERJALAN, klub_k, klub_t)
     if isi and isi.get("status") == "mendatang" and isi.get("bahasa") == "en":
-        teks = escape(isi["teks"])
+        teks = escape(_form_inggris(isi["teks"]))
     else:
         teks = pratinjau_inggris(df, klub_k, klub_t, p, tanggal)
     return f'<div class="kesimpulan"><div class="stat-judul">Preview</div><p>{teks}</p></div>'
@@ -422,10 +435,10 @@ def catatan_laga(r: pd.Series) -> list[str]:
         xk, xt = float(xk), float(xt)
         if gk - xk >= 0.8 or gt - xt >= 0.8:
             nama, g, x = (k, gk, xk) if gk - xk >= gt - xt else (t, gt, xt)
-            catatan.append(f"<b>{nama}</b> clinical: {g} goals from {_koma(x, 2)} xG")
+            catatan.append(f"<b>{nama}</b> clinical: {_gol(g)} from {_koma(x, 2)} xG")
         elif xk - gk >= 0.8 or xt - gt >= 0.8:
             nama, g, x = (k, gk, xk) if xk - gk >= xt - gt else (t, gt, xt)
-            catatan.append(f"<b>{nama}</b> wasteful: {_koma(x, 2)} xG, only {g} goals")
+            catatan.append(f"<b>{nama}</b> wasteful: {_koma(x, 2)} xG, only {_gol(g)}")
     elif pk + pt > 0:
         akurasi_k = 100 * pk / max(tk, 1)
         akurasi_t = 100 * pt / max(tt, 1)
@@ -463,7 +476,7 @@ def panel_laga(df: pd.DataFrame, indeks: int) -> str:
     if _ada(r.get("gol_kandang_babak1")):
         kaki.append(f"Half time {int(r['gol_kandang_babak1'])}-{int(r['gol_tandang_babak1'])}")
     if _ada(r.get("wasit")):
-        kaki.append(f"wasit {escape(str(r['wasit']))}")
+        kaki.append(f"referee {escape(str(r['wasit']))}")
     sorotan = _sorotan(k, t, (int(r["gol_kandang"]), int(r["gol_tandang"])), "Full time", "",
                        meta, ", ".join(kaki))
 

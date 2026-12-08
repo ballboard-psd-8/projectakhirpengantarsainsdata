@@ -331,7 +331,8 @@ def _modelling(perbandingan: dict, metrik: dict) -> str:
     uji = metrik.get("uji", {})
     laga_uji = uji.get("laga", 480)
     musim_uji = " and ".join(metrik.get("musim_uji", ["2025/26", "2026/27"]))
-    akurasi_akhir = 100 * uji.get("akurasi_hasil", 0)
+    # paragraf memakai angka Poisson yang sama dengan tabel di sebelahnya
+    akurasi_akhir = 100 * perbandingan.get("Regresi Poisson", uji).get("akurasi_hasil", 0)
     rho = metrik.get("rho", -0.035)
     simulasi = _ribuan(int(metrik.get("simulasi", 20000)))
     poin = [
